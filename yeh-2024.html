@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="從葉長城（2024）讀美中科技戰、全球半導體銷售與台灣科技公司的供應鏈位置。附原刊頁碼、法規原文與後續統計。">
+  <meta name="description" content="本文以聯發科、台積電與日月光投控為例，探討技術及市場依賴、全球分工位置如何影響企業因應美中科技戰的策略。依下列頁碼可往返期刊原文與三個背景專題。">
   <meta name="theme-color" content="#102330">
-  <title>美中科技戰與台灣半導體供應鏈｜台灣科技供應鏈韌性圖鑑</title>
+  <title>葉長城（2024）閱讀索引｜美中科技戰與台灣半導體研究圖鑑</title>
   <style>
     :root {
       color-scheme: light;
@@ -97,110 +97,79 @@
       .hero .shell, article section { padding: 1rem 0; }
       tr, .chronology li { break-inside: avoid; }
     }
+
+    .masthead .shell { flex-wrap: wrap; }
+    .masthead .brand { color: #f3ede1; text-decoration: none; font-size: .95rem; }
+    .branches { background: #192f39; color: #e7ebe7; }
+    .branches .shell { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+    .branches a { color: #cee0dc; padding: .6rem 0; text-decoration: none; font-size: .9rem; }
+    .branches a:hover, .branches [aria-current="page"] { color: #f8cb79; text-decoration: underline; text-underline-offset: .4em; }
+    .hero .shell { padding-block: clamp(2.4rem, 5vw, 4.3rem); }
+    .hero h1 { text-wrap: balance; }
+    article p + p { margin-top: .65rem; }
+    article h2 a { text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    .tablescroll { overflow-x: auto; }
+    article a, .hero a { overflow-wrap: anywhere; }
+    article .callout { max-width: none; }
+    .credit, figcaption, .source-line { line-height: 1.65; }
+    .source-line a + a { margin-left: .2em; }
+    .rounds { margin: 1rem 0; list-style: none; padding: 0; display: grid; gap: .9rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .rounds li { padding: .65rem .85rem; border-top: 2px solid #8caaa4; background: #f0f1e9; }
+    .rounds strong { display: block; margin-bottom: .15rem; }
+    a.skip { position: absolute; top: .5rem; left: -200vw; z-index: 10; background: white; padding: .35rem .65rem; }
+    a.skip:focus { left: .5rem; }
+    .toc h2 { margin-top: .6em; }
+    @media (max-width: 540px) {
+      .masthead .shell { min-height: 3rem; }
+      .rounds { grid-template-columns: 1fr; gap: .4rem; }
+      .branches .shell { gap: .15rem 1.1rem; }
+      .companies th, .companies td { line-height: 1.65; }
+    }
+    @media print { .branches, a.skip { display: none; } .hero .shell { padding: 1rem 0; } }
   </style>
 </head>
 <body id="top">
-  <header class="masthead">
-    <div class="shell"><span class="brand">台灣科技供應鏈韌性圖鑑</span><a href="https://xax89.github.io/taiwan-tech-supply-chain/">返回圖鑑總覽</a></div>
-  </header>
-  <main>
+  <a class="skip" href="#content">跳至本頁內容</a>
+  <header class="masthead"><div class="shell">
+    <a class="brand" href="index.html">美中科技戰與台灣半導體研究圖鑑</a><a href="index.html">回到總覽</a>
+  </div></header>
+  <nav class="branches" aria-label="三個背景主題"><div class="shell"><a href="policy.html">美中科技戰</a><a href="market.html">半導體市場</a><a href="supply-chain.html">台灣供應鏈</a></div></nav>
+  <main id="content">
     <div class="hero"><div class="shell">
-      <div class="byline">葉長城（2024）文獻導讀</div>
-      <h1>美中科技戰與<br>台灣半導體供應鏈</h1>
-      <p>同一項出口限制，對晶片設計、晶圓代工與封裝測試公司的意義有何不同？葉長城從企業使用的技術、服務的市場，以及它在供應鏈中的位置，解釋三家台灣公司的策略選擇。</p>
-      <p class="credit">〈美中科技戰對台灣跨國半導體企業的地緣經濟影響與其因應策略分析〉，《全球政治評論》第 88 期，2024 年 10 月，頁 63–92。<a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf">閱讀期刊全文（PDF）</a></p>
+      <h1>葉長城（2024）閱讀索引</h1>
+      <p>本文以聯發科、台積電與日月光投控為例，探討技術及市場依賴、全球分工位置如何影響企業因應美中科技戰的策略。依下列頁碼可往返期刊原文與三個背景專題。</p>
+      <p class="credit"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf">閱讀期刊全文（PDF，頁 63–92）</a></p>
     </div></div>
     <div class="shell layout">
-      <nav aria-label="專題目錄" class="toc">
-        <h2>專題目錄</h2>
-        <a href="#policy">美中科技戰的演進</a>
-        <a href="#market">半導體市場發展</a>
-        <a href="#supply-chain">台灣公司的供應鏈</a>
-        <a href="#updates">更新紀錄與引用</a>
+      <nav class="toc" aria-label="本頁目錄"><h2>本頁目錄</h2>
+        <a href="#policy">美中科技戰的發展與演進</a>
+<a href="#market">半導體市場發展概況</a>
+<a href="#supply-chain">台灣公司的供應鏈位置</a>
+<a href="#updates">文獻與作者</a>
       </nav>
-      <article aria-label="政策、市場與公司背景">
+      <article aria-label="葉長城（2024）閱讀索引">
         <section id="policy">
-          <h2>美中科技戰的發展與演進</h2>
-          <p>葉長城將 2018 年以來的措施按出口管制、投資限制與其他制裁整理。下列節點聚焦半導體供應鏈，依原始公告核對日期，並區分關稅成本、交易對象與技術許可三種不同的企業影響。</p>
-          <p class="source-line"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=7">原文第參節，頁 69–71、表一</a></p>
-          <ol class="chronology">
-            <li><h3>2018 年 7 月｜特定進口品面臨關稅成本</h3>
-              <p>美國首批對中國特定產品加徵的 301 關稅於 7 月 6 日生效。判讀這一類措施，應先看產品稅號、原產地與進口地，再談成本由誰吸收。</p>
-              <p class="source-line">延伸背景 · <a href="https://ustr.gov/about-us/policy-offices/press-office/press-releases/2018/july/ustr-releases-product-exclusion">美國貿易代表署公告</a></p></li>
-            <li><h3>2019 年 5 月｜華為列入實體清單</h3>
-              <p>5 月 16 日起，向列名的華為及相關實體出口、再出口或境內移轉受美國出口管理規則管轄的物項，須依規定申請許可。客戶身分成為判斷交易能否進行的條件。</p>
-              <p class="source-line"><a href="https://www.govinfo.gov/content/pkg/FR-2019-05-21/html/2019-10616.htm">美國《聯邦公報》正式文本</a></p></li>
-            <li><h3>2020 年 5 月、8 月｜境外製造也可能受管制</h3>
-              <p>美國兩次調整涉及特定華為實體的外國直接產品規則（FDPR）。海外晶圓廠即使在美國以外生產，也須核對所使用的技術或設備，以及華為在交易中的角色。</p>
-              <p class="source-line">延伸背景 · <a href="https://www.govinfo.gov/content/pkg/FR-2020-05-19/html/2020-10856.htm">5 月修訂</a>、<a href="https://www.govinfo.gov/content/pkg/FR-2020-08-20/html/2020-18213.htm">8 月修訂</a></p></li>
-            <li><h3>2022 年 10 月｜先進運算、製造設備與最終用途</h3>
-              <p>美國商務部產業安全局（BIS）在 10 月 7 日公布新規，依條款於 10 月 7、12 與 21 日分段生效。比對企業時，需要知道晶片規格、製造設施、最終用途及提供何種支援。</p>
-              <p class="source-line"><a href="https://www.govinfo.gov/content/pkg/FR-2022-10-13/html/2022-21658.htm">BIS 規則與分段生效日</a></p></li>
-            <li><h3>2023 年 7–8 月｜中國對鎵、鍺相關物項採出口許可</h3>
-              <p>中國商務部與海關總署於 7 月 3 日公告，8 月 1 日起，出口列明的鎵、鍺相關物項須取得許可。對材料採購端而言，首要問題是哪種材料、以何種形態出口，以及許可程序可能如何影響交期。</p>
-              <p class="source-line">延伸背景 · <a href="https://www.mofcom.gov.cn/zwgk/zcfb/art/2023/art_ee1756db75754420b820d34d4fd3d2d3.html">中國商務部、海關總署第 23 號公告</a></p></li>
-            <li><h3>2023 年 10 月｜修訂運算晶片與製造設備規則</h3>
-              <p>BIS 於 10 月 17 日公布兩項修訂，10 月 25 日刊登，主要條文 11 月 17 日生效。企業需用更新後的規格門檻及適用地區重查產品，前一輪的分類可能已經改變。</p>
-              <p class="source-line"><a href="https://www.govinfo.gov/content/pkg/FR-2023-10-25/html/2023-23055.htm">先進運算及相關用途規則</a>、<a href="https://www.govinfo.gov/content/pkg/FR-2023-10-25/html/2023-23049.htm">製造設備規則</a></p></li>
-            <li><h3>2024 年 4 月｜BIS 澄清及更正 2023 年規則</h3>
-              <p>4 月 4 日刊登的文件釐清並修正兩項 2023 年 10 月規則。追蹤某件晶片或設備時，須確認交易發生當天適用的條文版本。</p>
-              <p class="source-line"><a href="https://www.govinfo.gov/app/details/FR-2024-04-04/2024-07004">BIS 更正與澄清文件</a></p></li>
-          </ol>
-        </section>
-        <section id="market">
-          <h2>半導體市場發展概況</h2>
-          <p>世界半導體貿易統計協會（WSTS）的全球銷售額顯示，2021 年大幅成長，2022 年增速放緩，2023 年轉為衰退。同一年，不同產品也可能走向相反方向。葉文表三記載，2023 年記憶體銷售額年減 28.88%，邏輯 IC 則年增 1.14%。公司營收與政策事件同時變動時，產品景氣是必須一併考慮的解釋。</p>
-          <p class="source-line"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=10">原文第肆節第一部分，頁 72–75、表二與表三</a></p>
-          <figure>
-            <table class="numbers">
-              <caption>全球半導體年度銷售額（十億美元）</caption>
-              <thead><tr><th scope="col">年度</th><th scope="col">葉文表二所載值</th><th scope="col">後續公布實績</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">2020</th><td>440.389</td><td>—</td></tr>
-                <tr><th scope="row">2021</th><td>555.893</td><td>—</td></tr>
-                <tr><th scope="row">2022</th><td>574.084</td><td>—</td></tr>
-                <tr><th scope="row">2023</th><td>526.885</td><td>—</td></tr>
-                <tr><th scope="row">2024</th><td>611.231（預測）</td><td>630.5</td></tr>
-                <tr><th scope="row">2025</th><td>687.380（預測）</td><td>795.6</td></tr>
-              </tbody>
-            </table>
-            <figcaption>中欄為葉文引述的 WSTS 2024 年春季版本，2020–2023 為當時已公布數，2024–2025 為當時預測。右欄僅補對應預測年度的結算；橫線表示該年未列入此次對照。WSTS 於 2026 年 3 月 6 日公布 2025 年全球銷售年增 26.2%。<a href="https://www.wsts.org/76/103/Global-Semiconductor-Market-grows-26-in-2025-to-796B">WSTS 年度結算公告</a></figcaption>
-          </figure>
-          <p class="source-line"><a href="https://www.wsts.org/esraCMS/extension/media/f/WST/6558/WSTS_FC-Release-2024_05.pdf">WSTS 2024 年春季預測原件</a></p>
-          <h3>台灣的產值用另一種口徑衡量</h3>
-          <p>台灣半導體產業協會（TSIA）彙整的 2024 年台灣 IC 產業產值為新台幣 53,151 億元，其中設計 12,721 億元、製造 34,195 億元、封裝 4,233 億元、測試 2,002 億元。2025 年全產業合計 65,225 億元。這組數字可以比較台灣各環節的規模。用它計算全球市占，須另行對齊產品範圍、各階段交易及幣別。</p>
-          <p class="source-line"><a href="https://www.tsia.org.tw/api/DownloadPage?pageID=880#page=14">TSIA 台灣 IC 產業統計，PDF 第 14 頁</a></p>
-        </section>
-        <section id="supply-chain">
-          <h2>台灣科技公司的供應鏈概況</h2>
-          <p>從晶片設計到封裝測試，每一環購買的投入、交付的產品和服務的客戶不同。以半導體為範圍，葉長城選了三家公司，對照它們對美國技術、不同市場的依賴，以及可以調整的環節。</p>
-          <p class="source-line"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=13">原文第肆節第二部分，頁 75–77、圖一及表四</a> · <a href="https://ic.tpex.org.tw/introduce.php?ic=D000">櫃買中心半導體產業鏈圖</a></p>
-          <table class="companies">
-            <caption>三家公司的供應鏈位置與應對方式</caption>
-            <thead><tr><th scope="col">環節／案例</th><th scope="col">依賴如何形成</th><th scope="col">文中整理的企業策略</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">IC 設計<br>聯發科</th><td>以電子設計自動化工具（EDA）及矽智財（IP）設計晶片，委外製造。中國智慧手機需求會影響其應用處理器業務。</td><td>擴展產品與應用市場、參與技術標準，搭配研發及供應夥伴的合作。<br><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=15">原文頁 77–81</a></td></tr>
-              <tr><th scope="row">晶圓代工<br>台積電</th><td>替設計公司製造晶片，先進製程需要美國、日本、荷蘭等地供應商的專業設備。文中所引期間的營收以北美客戶為主。</td><td>依不同客戶需求發展製程，並調整海外製造布局。技術領先與設備來源集中可以同時存在。<br><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=19">原文頁 81–86</a></td></tr>
-              <tr><th scope="row">封裝測試<br>日月光投控</th><td>承接半導體委外封裝與測試，集團也有電子製造服務（EMS）。集團營收涵蓋多種業務，客戶市場與生產據點各有不同。</td><td>拓展先進封裝訂單與客群、整合不同地區的產能；比較其他封測公司時，需先辨明集團與封測事業的統計範圍。<br><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=24">原文頁 86–90</a></td></tr>
-            </tbody>
-          </table>
-          <p class="source-line">公司補充資料 · <a href="https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/ESG%20Reports/2024-MediaTek-ESG-Report_English.pdf#page=105">聯發科 2024 永續報告</a>、<a href="https://investor.tsmc.com/sites/ir/annual-report/2024/2024%20Annual%20Report.C.pdf#page=9">台積電 2024 年報</a>、<a href="https://www.aseglobal.com/en/pdf/2024-aseh-csr-operating-model.pdf#page=2">日月光投控 2024 營運模式</a></p>
-          <h3>台灣在各環節創造多少附加價值？</h3>
-          <p>按 BCG 與美國半導體產業協會（SIA）估算，2022 年台灣占全球邏輯 IC 設計附加價值的 11%、材料的 28%、晶圓製造的 18%、組裝測試與封裝的 28%。四個百分比的分母分別是該環節在全球創造的附加價值。若改看整條價值鏈，台灣占 11%。</p>
-          <p class="source-line"><a href="https://www.bcg.com/publications/2024/emerging-resilience-in-semiconductor-supply-chain">BCG／SIA，2024 年報告</a> · <a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=14">葉文表四，頁 76–77</a></p>
-          <p class="callout">閱讀公司年報時，先分清客戶總部所在地、終端產品銷售地與製造據點。例如「北美客戶」描述的是客戶地區；要推論其晶片是否銷往中國，仍需產品流向或最終用途的證據。</p>
-        </section>
-        <section id="updates">
-          <h2>更新紀錄與引用</h2>
-          <p><time datetime="2026-12-12">2026 年 12 月 12 日</time> 建立專題，依 2024 年期刊版整理政策沿革、市場統計與三家公司案例，並補列 2024–2025 年全球銷售結算和台灣 IC 產值。表內保留原文當時可見的數字，以便往後追溯每一次修訂。</p>
-          <ul class="editions">
-            <li><strong>引用原文</strong>時可按上方頁碼回到期刊 PDF。作者於出版時署名「中華經濟研究院綠色經濟研究中心助研究員」。<a href="https://www.cier.edu.tw/member/%E8%91%89%E9%95%B7%E5%9F%8E/">中經院作者簡介</a></li>
-            <li><strong>新增政策</strong>時記錄發布日、生效日、管制對象及官方文件。<strong>新增統計</strong>時記錄資料所屬年度、公布日期、單位及實績或預測。<strong>更新公司案例</strong>時補上公司、資料年度、業務範圍及原始出處。</li>
-          </ul>
-        </section>
+<h2>美中科技戰的發展與演進</h2>
+<p>第參節依工具整理美中科技戰。背景頁另按時間比對官方文件，追蹤從華為實體清單到先進運算、製造設備及高頻寬記憶體規則的變化。</p><p class="source-line"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=7">原文頁 69–71、表一</a> · <a href="policy.html">閱讀政策演進 →</a></p>
+</section>
+<section id="market">
+<h2>半導體市場發展概況</h2>
+<p>第肆節先整理全球市場與產品景氣。背景頁保留葉文發表時的 2024–2025 年預測，旁列事後全球銷售結算及台灣 IC 產業產值。</p><p class="source-line"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=10">原文頁 72–75、表二至表三</a> · <a href="market.html">閱讀市場統計 →</a></p>
+</section>
+<section id="supply-chain">
+<h2>台灣公司的供應鏈位置</h2>
+<p>第肆節由全球分工進入三家公司個案。背景頁可依聯發科、台積電和日月光投控分別查找技術依賴、客戶市場與企業策略。</p><p class="source-line"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=13">原文頁 75–90、圖一及表四</a> · <a href="supply-chain.html">閱讀供應鏈與公司案例 →</a></p>
+</section>
+<section id="updates">
+<h2>文獻與作者</h2>
+<p>葉長城（Chang-Chen Yeh），〈美中科技戰對台灣跨國半導體企業的地緣經濟影響與其因應策略分析〉，《全球政治評論》第 88 期，2024 年 10 月，頁 63–92。文章首頁署名為中華經濟研究院綠色經濟研究中心助研究員。作者為國立政治大學政治學系博士，研究領域包括政治經濟學與區域研究。</p><p class="source-line"><a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf">期刊全文 PDF</a> · <a href="https://www.cier.edu.tw/member/%E8%91%89%E9%95%B7%E5%9F%8E/">中經院作者簡介</a> · <a href="https://ah.lib.nccu.edu.tw/item?item_id=168621">作者 2023 年對東北亞半導體貿易的相關研究</a></p>
+</section>
       </article>
     </div>
   </main>
-  <footer><div class="shell"><span>台灣科技供應鏈韌性圖鑑 · 文獻與產業背景</span><a href="#top">回到頁首 ↑</a></div></footer>
+  <footer><div class="shell">
+    <span>整理日期　<time datetime="2026-12-12">2026 年 12 月 12 日</time></span>
+    <a href="index.html">圖鑑總覽</a><a href="#top">回到頁首 ↑</a>
+  </div></footer>
 </body>
 </html>

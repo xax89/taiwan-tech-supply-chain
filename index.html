@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>台灣科技供應鏈韌性圖鑑｜論文背景知識庫</title>
+<title>美中科技戰與台灣半導體研究圖鑑</title>
+<meta name="description" content="從美中科技戰、全球半導體市場與台灣科技供應鏈閱讀產業背景，並查閱公司、供需關係圖與衝擊時間軸。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1a26'/%3E%3Cpath d='M8 22V10h3v9h9v3z' fill='%23e6a23c'/%3E%3Ccircle cx='22' cy='10' r='2.6' fill='%235b9bd5'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap">
 <style>
@@ -51,7 +52,7 @@ body::before{
 }
 .nav{
   max-width:1200px;margin:0 auto;padding:0 22px;
-  display:flex;align-items:center;gap:6px;height:60px;flex-wrap:wrap;
+  display:flex;align-items:center;gap:6px;min-height:54px;
 }
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:900;font-size:16px;letter-spacing:.5px;}
 .brand .chip{width:30px;height:30px;border-radius:7px;background:var(--bg-3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;}
@@ -62,6 +63,14 @@ body::before{
 }
 .nav a:hover{color:var(--ink);background:var(--bg-3);}
 .nav a.active{color:var(--gold-soft);background:rgba(230,162,60,.12);}
+.nav .brand{padding:4px 0;color:var(--ink);font-size:16px;}
+.nav .brand.active{color:var(--ink);background:transparent;}
+.branch-nav{display:flex;align-items:center;}
+.tool-strip{border-top:1px solid var(--line);}
+.tool-nav{min-height:42px;overflow-x:auto;scrollbar-width:thin;}
+.tool-nav a{font-size:13px;flex:none;padding:6px 10px;}
+.tool-nav .tool-label{font-size:12px;color:var(--gold-soft);margin-right:10px;white-space:nowrap;}
+a:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px;}
 
 /* ===== 通用版面 ===== */
 .section{padding:64px 0 72px;}
@@ -72,26 +81,27 @@ body::before{
 .gold-line{width:56px;height:4px;background:var(--gold);border-radius:2px;margin-top:14px;}
 
 /* ===== Hero ===== */
-.hero{padding:96px 0 88px;position:relative;overflow:hidden;}
+.hero{padding:clamp(38px,6vw,74px) 0 64px;position:relative;overflow:hidden;}
 .hero .glow{position:absolute;width:480px;height:480px;border-radius:50%;filter:blur(120px);opacity:.16;pointer-events:none;}
 .hero .glow.g1{background:var(--up);top:-140px;right:-80px;}
 .hero .glow.g2{background:var(--gold);bottom:-200px;left:-100px;}
-.hero .tag{display:inline-block;font-size:13px;color:var(--gold-soft);border:1px solid rgba(230,162,60,.4);padding:6px 14px;border-radius:30px;margin-bottom:22px;letter-spacing:1px;}
-.hero h1{font-family:var(--font-serif);font-size:44px;font-weight:900;line-height:1.25;max-width:860px;}
-.hero h1 .hl{color:var(--gold-soft);}
-.hero .sub{color:var(--ink-dim);font-size:17px;max-width:700px;margin-top:20px;}
-.hero .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;}
-.btn{
-  display:inline-flex;align-items:center;gap:9px;text-decoration:none;
-  padding:13px 24px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;
-}
-.btn-primary{background:var(--gold);color:#1a1205;}
-.btn-primary:hover{background:var(--gold-soft);transform:translateY(-1px);}
-.btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--bg-3);}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft);}
+.hero h1{font-family:var(--font-serif);font-size:clamp(32px,4.5vw,52px);font-weight:900;line-height:1.26;text-wrap:balance;}
+.hero .sub{color:var(--ink-dim);font-size:17px;max-width:720px;margin-top:14px;}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;}
+.topic{--accent:var(--gold-soft);position:relative;display:block;padding:22px 42px 22px 20px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);color:var(--ink);text-decoration:none;}
+.topic:nth-child(2){--accent:#92c3ef;}
+.topic:nth-child(3){--accent:#8fd4b2;}
+.topic:hover,.topic:focus-visible{background:var(--bg-3);border-color:var(--accent);}
+.topic::after{content:"→";position:absolute;top:22px;right:15px;color:var(--accent);}
+.topic strong{display:block;font:700 clamp(18px,2vw,24px)/1.4 var(--font-serif);}
+.topic span{display:block;margin-top:8px;color:var(--ink-dim);font-size:14px;}
+.guide-tools{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);}
+.guide-tools h2{font-family:var(--font-serif);font-size:21px;}
+.guide-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:7px 0 0;}
+.guide-links a, footer a{color:var(--gold-soft);text-underline-offset:3px;}
 
 /* ===== 統計條 ===== */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px;}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;}
 .stat .num{font-size:30px;font-weight:900;color:var(--gold-soft);font-variant-numeric:tabular-nums;}
 .stat .lbl{font-size:13px;color:var(--ink-dim);margin-top:4px;}
@@ -205,21 +215,31 @@ footer .note{margin-top:10px;font-size:12px;opacity:.72;}
 @media(max-width:860px){
   .hero h1{font-size:30px;}
   .stats{grid-template-columns:repeat(2,1fr);}
-  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:2px;}
-  .nav::-webkit-scrollbar{display:none;}
-  .nav .brand{flex:none;margin-right:14px;}
-  .nav a{flex:none;padding:8px 10px;font-size:13.5px;}
+  .nav{gap:2px;}
+  .branch-nav a{padding:8px 10px;font-size:13.5px;}
   .section{padding:48px 0;}
   .sec-title{font-size:25px;}
   #chainChart{height:720px;}
 }
+@media(max-width:660px){
+  .nav-primary{align-items:flex-start;flex-direction:column;gap:0;padding-top:5px;}
+  .branch-nav{width:100%;justify-content:space-between;gap:6px;}
+  .branch-nav a{padding:4px 0 7px;}
+  .tool-nav{min-height:36px;}
+  .tool-nav .tool-label{display:none;}
+  .topics{grid-template-columns:1fr;gap:9px;margin-top:20px;}
+  .topic{padding:12px 34px 12px 14px;border-top:1px solid var(--line);border-left:3px solid var(--accent);}
+  .topic::after{top:10px;}
+  .topic span{margin-top:2px;}
+}
 @media(max-width:560px){
   .hero h1{font-size:27px;}
   .stat .lbl{font-size:13.5px;}
-  .hero .tag{font-size:12.5px;}
   .chart-hint{font-size:12px;}
   .stats{grid-template-columns:1fr 1fr;}
-  .hero{padding:64px 0;}
+  .hero{padding:26px 0 40px;}
+  .hero .sub{font-size:15px;margin-top:8px;}
+  .guide-tools{margin-top:26px;}
   .comp-grid{grid-template-columns:1fr;}
   .timeline{grid-template-columns:86px 20px 1fr;gap:0 10px;}
 }
@@ -229,19 +249,27 @@ footer .note{margin-top:10px;font-size:12px;opacity:.72;}
 
 <!-- ===== 頂部導航 ===== -->
 <header class="topbar">
-  <nav class="nav">
-    <div class="brand">
-      <span class="chip"><svg viewBox="0 0 24 24"><path d="M3 5h2V3h2v2h2v2H7v2H5V7H3zM13 5h8v2h-8zM3 13h2v2h2v2H5v2H3v-2H1v-2h2zM17 13h4v2h-4zM13 13h2v6h-2zM7 13h2v6H7zM11 9h2v2h-2z"/></svg></span>
-      台灣科技供應鏈韌性圖鑑
+  <nav class="nav nav-primary" aria-label="研究圖鑑">
+    <a class="brand active" href="#home" data-view="home" aria-label="美中科技戰與台灣半導體研究圖鑑首頁" aria-current="page">
+      <span class="chip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h2V3h2v2h2v2H7v2H5V7H3zM13 5h8v2h-8zM3 13h2v2h2v2H5v2H3v-2H1v-2h2zM17 13h4v2h-4zM13 13h2v6h-2zM7 13h2v6H7zM11 9h2v2h-2z"/></svg></span>
+      美中科技戰與台灣半導體研究圖鑑
+    </a>
+    <div class="branch-nav">
+      <a href="policy.html">美中科技戰</a>
+      <a href="market.html">半導體市場</a>
+      <a href="supply-chain.html">台灣供應鏈</a>
     </div>
-    <a data-view="home" class="active">總覽</a>
-    <a data-view="chain">供應鏈關係圖</a>
-    <a data-view="companies">公司資料庫</a>
-    <a data-view="resilience">衝擊時間軸</a>
-    <a data-view="themes">韌性主題</a>
-    <a href="yeh-2024.html">政策與產業背景</a>
-    <a data-view="sources">資料與來源</a>
   </nav>
+  <div class="tool-strip">
+    <nav class="nav tool-nav" aria-label="供應鏈圖鑑工具">
+      <span class="tool-label">供應鏈工具</span>
+      <a href="#chain" data-view="chain">供應鏈關係圖</a>
+      <a href="#companies" data-view="companies">公司資料庫</a>
+      <a href="#resilience" data-view="resilience">衝擊時間軸</a>
+      <a href="#themes" data-view="themes">韌性主題</a>
+      <a href="#sources" data-view="sources">資料與來源</a>
+    </nav>
+  </div>
 </header>
 
 <!-- ===== 首頁 ===== -->
@@ -249,20 +277,25 @@ footer .note{margin-top:10px;font-size:12px;opacity:.72;}
   <div class="hero">
     <div class="glow g1"></div><div class="glow g2"></div>
     <div class="wrap">
-      <span class="tag">碩士論文背景知識庫 · 供應鏈韌性 × 台灣科技業</span>
-      <h1>台灣科技供應鏈韌性圖鑑<br><span class="hl">從晶圓到整機的關鍵公司與關係</span></h1>
-      <p class="sub">本研究《供應鏈韌性對台灣科技公司績效之影響（重大衝擊情境）》的背景知識補充：以產業環節為軸，收錄台灣主要科技公司、彼此供需關係、重大衝擊事件時間軸與韌性主題，供文獻探討與個案研究參考。</p>
-      <div class="cta">
-        <a class="btn btn-primary" data-goto="chain">探索供應鏈關係圖</a>
-        <a class="btn btn-ghost" data-goto="companies">瀏覽公司資料庫</a>
-        <a class="btn btn-ghost" href="yeh-2024.html">閱讀科技戰與半導體背景</a>
-      </div>
-      <div class="stats">
+      <h1>美中科技戰與台灣半導體研究圖鑑</h1>
+      <p class="sub">從出口管制的演進、全球半導體銷售的起伏，讀到台灣科技公司在供應鏈的位置。</p>
+      <nav class="topics" aria-label="三個研究主題">
+        <a class="topic" href="policy.html"><strong>美中科技戰</strong><span>沿時間軸查閱政策工具、管制對象與原始公告。</span></a>
+        <a class="topic" href="market.html"><strong>全球半導體市場</strong><span>對照歷年銷售與當時預測，辨認產品需求的波動。</span></a>
+        <a class="topic" href="supply-chain.html"><strong>台灣科技供應鏈</strong><span>從設計、製造到封測，比較公司的技術與市場依賴。</span></a>
+      </nav>
+      <section class="guide-tools" aria-labelledby="tools-heading">
+        <h2 id="tools-heading">供應鏈互動圖鑑</h2>
+        <div class="guide-links">
+          <a href="#chain">探索供需關係</a><a href="#companies">查閱公司資料</a><a href="#resilience">查看歷年衝擊</a>
+        </div>
+        <div class="stats">
         <div class="stat"><div class="num" id="stComp">27</div><div class="lbl">收錄台灣關鍵科技公司</div></div>
         <div class="stat"><div class="num" id="stCat">8</div><div class="lbl">產業環節（IC設計→組裝）</div></div>
         <div class="stat"><div class="num" id="stRel">81</div><div class="lbl">供需關係連結</div></div>
         <div class="stat"><div class="num" id="stEvt">14</div><div class="lbl">重大衝擊事件（2016–2026）</div></div>
-      </div>
+        </div>
+      </section>
     </div>
   </div>
 </main>
@@ -368,8 +401,8 @@ footer .note{margin-top:10px;font-size:12px;opacity:.72;}
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>台灣科技供應鏈韌性圖鑑 · 論文背景知識庫</span>
-      <span>供應鏈韌性 × 台灣科技公司（重大衝擊情境）</span>
+      <span>美中科技戰與台灣半導體研究圖鑑</span>
+      <a href="yeh-2024.html">文獻導讀 · 葉長城（2024）</a>
     </div>
     <div class="note">本頁為論文背景知識彙整，非投資建議。公司資料依公開報導與年報整理，事實標示「已查證」／「一方稱」，若有出入以官方資訊為準。</div>
   </div>
@@ -394,19 +427,22 @@ function showView(name){
     var el = document.getElementById(v);
     if(el) el.classList.toggle("active", v === name);
   });
-  navLinks.forEach(function(a){ a.classList.toggle("active", a.getAttribute("data-view")===name); });
+  navLinks.forEach(function(a){
+    var isActive = a.getAttribute("data-view") === name;
+    a.classList.toggle("active", isActive);
+    if(isActive){ a.setAttribute("aria-current", "page"); }
+    else { a.removeAttribute("aria-current"); }
+  });
   window.scrollTo({top:0, behavior:"smooth"});
   if(name === "chain"){
     if(!chart){ initChart(); }
     else { setTimeout(function(){ chart.resize(); }, 80); }
   }
 }
-navLinks.forEach(function(a){
-  a.addEventListener("click", function(){ showView(a.getAttribute("data-view")); });
-});
-document.querySelectorAll("[data-goto]").forEach(function(a){
-  a.addEventListener("click", function(e){ e.preventDefault(); showView(a.getAttribute("data-goto")); });
-});
+function showLinkedView(){
+  var name = window.location.hash.slice(1);
+  showView(views.indexOf(name) === -1 ? "home" : name);
+}
 
 /* ===== 公司索引 ===== */
 var companyById = {};
@@ -735,8 +771,8 @@ document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeDr
 })();
 
 /* ===== 啟動 ===== */
-/* 初始視圖即為 chain（或刷新後停在關係圖頁）時立即初始化；否則延遲到首次切換 chain 視圖（見 showView） */
-if(document.getElementById("chain").classList.contains("active")){ initChart(); }
+window.addEventListener("hashchange", showLinkedView);
+if(window.location.hash){ showLinkedView(); }
 })();
 </script>
 </body>
