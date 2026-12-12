@@ -11,6 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .capacity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; margin:1rem 0; }
+    .capacity-grid figure { margin:0; padding:.8rem 1rem; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+    .capacity-grid figcaption { color:var(--ink); font-size:1rem; font-weight:700; }
+    .capacity-grid ul { list-style:none; padding:0; }
+    .capacity-grid li { display:grid; grid-template-columns:2.4rem 1fr 3rem; gap:.5rem; align-items:center; padding:.23rem 0; }
+    .capacity-grid .track { background:var(--soft); height:.7rem; border-radius:.2rem; overflow:hidden; }
+    .capacity-grid .bar { display:block; height:100%; background:var(--link); }
+    .capacity-grid .quantity { text-align:right; font-variant-numeric:tabular-nums; }
+  </style>
 </head>
 <body id="top" data-page="regions.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -18,11 +28,20 @@
 <div class="hero"><div class="shell">
   <div class="kicker">國家與區域</div>
   <h1>各國在全球分工中的位置</h1>
-  <p>每個國家或區域整理強項環節、代表公司與產業政策；相關事件與本站收錄的公司會自動帶入。</p>
+  <p>從晶圓廠的位置、公司的分工與政府投資，看七個國家及區域如何參與同一條供應鏈。</p>
 </div></div>
 <div class="shell layout">
-  <nav class="toc" aria-label="本頁目錄" id="toc"><h2>本頁目錄</h2></nav>
-  <article id="regions"><p class="loading">載入中…</p></article>
+  <nav class="toc" aria-label="本頁目錄" id="toc"><h2>本頁目錄</h2><a href="#wafer-capacity">晶圓產能比較</a></nav>
+  <article>
+    <section class="page-section" id="wafer-capacity" aria-labelledby="capacity-title">
+      <h2 id="capacity-title">同是晶圓製造，哪些地方生產哪些晶片？</h2>
+      <p>OECD 依晶圓廠所在地估計營運中產能。台灣在先進邏輯居首，南韓在商品記憶體居首。下圖列出各類別前三名，兩圖使用相同刻度，單位為每月百萬片 8 吋等值晶圓。</p>
+      <div class="capacity-grid" id="capacity-comparison"></div>
+      <p class="small">先進邏輯採報告的 20 奈米以下（不含 20）定義，商品記憶體包含 DRAM 與 NAND。多用途晶圓廠會在各適用類別計入整座廠的產能，跨類加總會重複計數。數值衡量可投產能力，實際產量還受設備利用率影響。</p>
+      <p class="source-line"><a href="https://www.oecd.org/en/publications/the-chip-landscape_02dbd028-en/full-report/component-6.html">OECD（2025），The Chip Landscape，圖 4 與方法說明</a> · <a href="data/regions.csv">下載區域資料與圖表數值（CSV）</a></p>
+    </section>
+    <div id="regions"><p class="loading">載入中…</p></div>
+  </article>
 </div>
 </main>
 <footer id="site-footer"></footer>
@@ -32,6 +51,23 @@
   var S = Site;
   S.loadAll(["regions","events","companies"]).then(function(d){
     document.getElementById("toc").insertAdjacentHTML("beforeend", d.regions.map(function(r){ return '<a href="#r-'+r.id+'">'+S.esc(r.name)+'</a>'; }).join(""));
+    var series = [
+      { key: "oecd_2025_logic_top3", label: "先進邏輯" },
+      { key: "oecd_2025_memory_top3", label: "商品記憶體" }
+    ];
+    var maximum = Math.ceil(Math.max.apply(null, d.regions.map(function(r){
+      return Math.max(Number(r.oecd_2025_logic_top3), Number(r.oecd_2025_memory_top3));
+    })));
+    document.getElementById("capacity-comparison").innerHTML = series.map(function(group) {
+      var rows = d.regions.filter(function(r){ return r[group.key] !== ""; })
+        .sort(function(a,b){ return Number(b[group.key]) - Number(a[group.key]); });
+      return '<figure><figcaption>'+group.label+'</figcaption><ul>' + rows.map(function(r){
+        var value = Number(r[group.key]);
+        return '<li><a href="#r-'+S.esc(r.id)+'">'+S.esc(r.name)+'</a>' +
+          '<span class="track" aria-hidden="true"><span class="bar" style="width:'+100*value/maximum+'%"></span></span>' +
+          '<span class="quantity">'+value.toFixed(2)+'</span></li>';
+      }).join("")+'</ul></figure>';
+    }).join("");
     var missing;
     function field(label, v, col){ if (!v) { missing.push([label, col]); return ""; } return '<dt>'+label+'</dt><dd>'+S.md(v)+'</dd>'; }
     document.getElementById("regions").innerHTML = d.regions.map(function(r){
@@ -48,8 +84,13 @@
         (missing.length ? '<dt>待補</dt><dd><div class="todo">' + missing.map(function(m){ return '<b>'+m[0]+'</b>'; }).join("、") + '　<span class="small">（填在 <code>data/regions.csv</code> 的 ' + missing.map(function(m){ return '<code>'+m[1]+'</code>'; }).join("、") + ' 欄）</span></div></dd>' : '') +
         '</dl></section>';
     }).join("");
-    if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
-  }).catch(function(e){ document.getElementById("regions").innerHTML = '<p class="error">'+e.message+'</p>'; });
+    if (location.hash) {
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { /* A literal percent sign is valid in an ID. */ }
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView();
+    }
+  }).catch(function(e){ document.getElementById("regions").innerHTML = '<p class="error">'+S.esc(e.message)+'</p>'; });
 })();
 </script>
 </body>

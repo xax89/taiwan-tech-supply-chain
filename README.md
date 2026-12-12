@@ -36,9 +36,9 @@ CSV 可以用 Excel、Numbers 或 Google 試算表打開編輯，存檔時選 **
 | 新增政策或事件 | `events.csv` | 一列一則，見下方欄位說明 |
 | 新增公司 | `companies.csv` | `segment_id` 填環節代號，`country` 填國家（要和 `regions.csv` 的 `id` 一致，相關頁面才會自動帶入） |
 | 新增公司事實 | `company_facts.csv` | `company_id` 對應公司的 `id` |
-| 新增供需關係 | `relations.csv` | `from` 供應給 `to`；外部公司先加到 `external_nodes.csv` |
+| 新增公司關係 | `relations.csv` | 具方向的供應關係由 `from` 指向 `to`。合作、平台及待查關係另填類型。外部公司先加到 `external_nodes.csv` |
 | 新增名詞 | `glossary.csv` | |
-| 新增觀察 | `themes.csv` | `companies` 填公司 `id`，用「；」分隔 |
+| 新增觀察 | `themes.csv` | `period` 標記資料期間，`note` 寫來源支持的觀察，`question` 寫待查問題，`sources` 填「標題\|網址」。`companies` 為延伸查閱的公司 ID |
 | 記錄這次更新 | `changelog.csv` | 在最上面加一列，首頁會顯示最新三筆 |
 
 ### 共同規則
@@ -60,6 +60,12 @@ CSV 可以用 Excel、Numbers 或 Google 試算表打開編輯，存檔時選 **
 | `summary` / `impact` / `response` | | 事件內容、影響、企業因應，可留空 |
 | `sources` | `美國商務部說明\|https://...；Baker McKenzie 整理\|https://...` | 「標題\|網址」，多個來源用「；」分隔 |
 
+日期拆解使用兩個選填欄位。`policy_dates` 每個節點寫為「YYYY-MM-DD|性質|說明」，節點間以全形分號分隔。`company_evidence` 記尚須公司原文核對的曝險證據。兩欄可留空，事件仍會列入原時間軸。
+
+區域比較圖從 `regions.csv` 的 `oecd_2025_logic_top3` 與 `oecd_2025_memory_top3` 讀取 OECD 2025 年 9 月原圖所列的前三名數值。空白表示未列入該組圖，不當作零。
+
+關係圖中的箭頭用於有可追查依據的供應方向。平台採用、技術合作、企業沿革及待查線索應標出類型；無來源者保留文字說明。正式公司升格自站外節點時沿用原 ID，並移除 `external_nodes.csv` 中該列。
+
 ### 環節代號（`segment_id`）
 
 `eda-ip` EDA 與矽智財 · `ic-design` IC 設計 · `equipment` 半導體設備 · `materials` 半導體材料 · `foundry` 晶圓製造 · `memory` 記憶體 · `osat` 封裝測試 · `passive` 被動元件 · `power-thermal` 電源與散熱 · `optics` 光學元件 · `pcb` PCB 與載板 · `display` 顯示面板 · `ems` 電子代工 · `brand` 品牌
@@ -69,6 +75,10 @@ CSV 可以用 Excel、Numbers 或 Google 試算表打開編輯，存檔時選 **
 - **改網站名稱或導覽列**：改 `assets/site.js` 最上面的 `SITE`、`NAV`、`UTIL`；各頁 `<title>` 要另外改。
 - **改市場頁數字**：直接改 `market.html` 的表格。
 - **新增閱讀筆記**：複製 `yeh-2024.html` 改名改內容，再到 `notes.html` 加一張卡片。
+
+## 審閱前檢查
+
+執行 `python3 scripts/check_site.py`，驗證 CSV 欄數、公司與環節 ID、關係端點、政策日期及站內連結。實際頁面的圖表分母、引用內容、鍵盤及手機顯示需要另外驗收。網站「來源與更新」的「資料涵蓋與待查」直接由 CSV 計算每批次的完成數。
 
 ## 在自己電腦預覽
 

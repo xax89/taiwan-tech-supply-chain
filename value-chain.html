@@ -11,6 +11,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .share-figure { margin: 1.2rem 0 1.8rem; max-width: 39rem; }
+    .share-figure figcaption { color: var(--ink); font-weight: 700; margin-bottom: .4rem; }
+    .share-figure ul { list-style: none; padding: 0; margin: 0; }
+    .share-figure li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 3.2em; align-items: center; gap: .65rem; }
+    .share-track { height: .62rem; border-radius: .15rem; background: #e2e8e4; overflow: hidden; }
+    .share-track::before { content: ""; display: block; width: var(--share); height: 100%; background: #396e72; }
+    .share-figure .tw .share-track::before { background: #a75a25; }
+    .share-figure .value { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
 </head>
 <body id="top" data-page="value-chain.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -27,13 +37,26 @@
       <h2>怎麼讀這一頁</h2>
       <p>晶片段的順序是：EDA 與矽智財 → IC 設計 → 晶圓製造（加上記憶體）→ 封裝測試，設備與材料則供應給製造和封測。晶片和零組件、面板一起交給電子代工組裝成終端產品，再由品牌銷售。同一家公司可能橫跨多個環節，本站依主要業務歸類。</p>
       <div class="callout"><h3>每個環節的欄位</h3>
-        <p><b>商業模式</b>：怎麼賺錢、成本結構、進入門檻。<b>全球主要玩家</b>：前幾名與市占，附資料年份。<b>各國位置</b>：哪些國家強、為什麼。<b>台灣的角色</b>：台灣公司與強弱項。<b>相關事件</b>：從「政策與事件」自動帶入。</p>
+        <p><b>商業模式</b>：怎麼賺錢、成本結構、進入門檻。<b>全球主要玩家</b>：已取得來源的代表公司。市占排名須有相同年度與產品範圍的統計。<b>各國位置</b>：哪些國家強、為什麼。<b>台灣的角色</b>：台灣公司與強弱項。<b>相關事件</b>：從「政策與事件」自動帶入。</p>
         <p class="small">內容存在 <code>data/segments.csv</code>，用 Excel 或 Google 試算表即可編輯；欄位內可用 <code>**粗體**</code> 和 <code>[文字](網址)</code>。</p>
       </div>
     </section>
     <section class="page-section" id="value-added">
       <h2>各國附加價值占比</h2>
-      <p>BCG 與美國半導體產業協會（SIA）估算，2022 年台灣占全球半導體價值鏈附加價值的 11%。分環節看，材料和封裝測試的台灣占比都達 28%，高於台灣在整體價值鏈的占比。</p>
+      <p>BCG 與美國半導體產業協會（SIA）估算，2022 年美國占全球半導體整體附加價值的 38%，台灣占 11%。將範圍縮小到材料或封裝測試，台灣在這兩個環節各占 28%。</p>
+      <figure class="share-figure">
+        <figcaption>各地區占全球半導體整體附加價值的比率，2022 年</figcaption>
+        <ul>
+          <li><span>美國</span><span class="share-track" style="--share:38%" aria-hidden="true"></span><span class="value">38%</span></li>
+          <li><span>日本</span><span class="share-track" style="--share:12%" aria-hidden="true"></span><span class="value">12%</span></li>
+          <li><span>南韓</span><span class="share-track" style="--share:12%" aria-hidden="true"></span><span class="value">12%</span></li>
+          <li><span>歐盟</span><span class="share-track" style="--share:11%" aria-hidden="true"></span><span class="value">11%</span></li>
+          <li class="tw"><span>台灣</span><span class="share-track" style="--share:11%" aria-hidden="true"></span><span class="value">11%</span></li>
+          <li><span>中國大陸</span><span class="share-track" style="--share:11%" aria-hidden="true"></span><span class="value">11%</span></li>
+          <li><span>其他地區</span><span class="share-track" style="--share:5%" aria-hidden="true"></span><span class="value">5%</span></li>
+        </ul>
+        <p class="small">每條底線代表全球整體附加價值的 100%。數字取自 BCG／SIA 2024 年報告圖 2。</p>
+      </figure>
       <div class="tablescroll"><table style="max-width:34rem">
         <caption>2022 年台灣占各環節全球附加價值的比率</caption>
         <thead><tr><th scope="col">環節</th><th scope="col" class="num">台灣占比</th></tr></thead>
@@ -44,7 +67,7 @@
           <tr><th scope="row"><a href="#seg-osat">組裝、測試與封裝</a></th><td class="num">28%</td></tr>
         </tbody>
       </table></div>
-      <p class="source-line">每列的分母是該環節在全球創造的附加價值，四個百分比的分母不同，不能相加。其他國家的占比待補。<a href="https://www.bcg.com/publications/2024/emerging-resilience-in-semiconductor-supply-chain" target="_blank" rel="noopener">BCG／SIA，2024 年報告</a> · <a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=14" target="_blank" rel="noopener">葉長城（2024）表四，頁 76–77</a></p>
+      <p class="source-line">上圖以整體價值鏈為分母，表格各列以該環節在全球創造的附加價值為分母。原報告對設計、設備及材料按總部所在地歸屬營收，對晶圓製造及封測則按設施所在地歸屬產能。其他地區的分環節比較仍待補。<a href="https://web-assets.bcg.com/25/6e/7a123efd40199020ed1b4114be84/emerging-resilience-in-the-semiconductor-supply-chain-r.pdf#page=10" target="_blank" rel="noopener">BCG／SIA，2024 年報告圖 2</a> · <a href="https://www.bcg.com/publications/2024/emerging-resilience-in-semiconductor-supply-chain" target="_blank" rel="noopener">出版頁</a> · <a href="https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=14" target="_blank" rel="noopener">葉長城（2024）表四，頁 76–77</a></p>
     </section>
     <div id="segments"><p class="loading">載入中…</p></div>
   </article>
@@ -72,7 +95,7 @@
         '　<span class="small">（填在 <code>data/'+file+'</code> 的 ' + missing.map(function(m){ return '<code>'+m[1]+'</code>'; }).join("、") + ' 欄）</span></div></dd>';
     }
     document.getElementById("segments").innerHTML = d.segments.map(function(s){
-      var cos = d.companies.filter(function(c){ return c.segment_id === s.id; });
+      var cos = d.companies.filter(function(c){ return c.segment_id === s.id && c.country === "台灣"; });
       var evs = d.events.filter(function(e){ return S.list(e.segments).indexOf(s.id) > -1; });
       missing = [];
       var tw = (s.taiwan ? S.md(s.taiwan) : "") +
