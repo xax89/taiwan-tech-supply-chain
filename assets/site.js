@@ -4,7 +4,7 @@
 
   /* ===== 網站設定：改名、改導覽只要改這裡 ===== */
   var SITE = {
-    name: "全球科技硬體產業圖鑑",
+    name: "全球科技硬體產業鏈知識庫",
     tagline: "從晶片、零組件到組裝與品牌，看懂全球分工與台灣的位置",
     author: "陳潔緹",
     repo: "https://github.com/xax89/taiwan-tech-supply-chain"
