@@ -1,0 +1,8 @@
+﻿topic,note,companies
+單一客戶集中風險,大立光約 80% 營收來自 Apple；台積電 2025 年 NVIDIA+Apple 合計約 36% 營收；鴻海、和碩高度依賴 Apple 組裝訂單；聯詠逾五成終端需求集中中國面板廠。,largan；tsmc；foxconn；pegatron；novatek
+地理集中風險,全球先進製程（7nm 以下）約 90% 產能在台（台積電）；大立光集中台中、群創集中台南、半導體廠多集中竹科/中科/南科；EMS 原高度集中中國（鄭州、上海、昆山），封城事件後加速分散。,tsmc；largan；innolux；macronix；foxconn
+雙供應商與產能分散策略,聯發科、瑞昱採台積電+聯電雙晶圓代工；台積電赴美（亞利桑那 1650 億美元）、日（熊本）、德（德勒斯登）；世界先進與 NXP 新加坡合資 67 億美元；鴻海、和碩、緯創等 EMS 加速印度/東南亞布局（緯創賣印度廠予 Tata 退出 iPhone）。,mediatek；realtek；tsmc；vis；foxconn；pegatron；wistron
+AI 需求衝擊與 CoWoS 瓶頸,2023-2025 AI GPU 缺貨、台積電 CoWoS 先進封裝供不應求至 2026，NVIDIA 包下約 60-65% 產能，訂單外溢日月光等 OSAT；AI 伺服器組裝（鴻海/廣達/緯創/英業達）與電源（台達/光寶）需求爆發，但高度依賴美國 CSP 資本支出循環。,tsmc；ase；foxconn；quanta；wistron；inventec；delta；liteon
+出口管制與地緣政治,美國 2022-2023 對中晶片/設備出口管制（影響台積電南京廠、AI 晶片輸中禁令）；2019 華為禁令影響聯發科、大立光等華為鏈廠商；2025-2026 關稅戰加速供應鏈重組（EMS 布局印度/墨西哥/越南）。,tsmc；mediatek；largan；foxconn
+記憶體與面板景氣循環,南亞科、華邦、旺宏受記憶體供需循環影響（旺宏的任天堂 ROM 業務與遊戲主機景氣綁定，Switch 2 改用 3D NAND 為策略轉折）；友達、群創受面板 Boom-Bust 循環與中國擴產擠壓，轉型車用/Micro LED 分散風險。,nanya；winbond；macronix；auo；innolux
+AI 伺服器需求與 CSP 資本支出,廣達、英業達、緯創轉型 AI 伺服器後，營收與 NVIDIA GPU 供貨、美國 hyperscaler（Meta/微軟/Google/Amazon）資本支出高度連動，是新的需求面韌性議題。,quanta；inventec；wistron；foxconn

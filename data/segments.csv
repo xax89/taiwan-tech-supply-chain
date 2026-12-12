@@ -1,0 +1,21 @@
+﻿id,band,order,name,name_en,what,business_model,global_players,regions,taiwan,notes
+eda-ip,晶片,1,EDA 與矽智財,EDA & Core IP,設計、驗證晶片用的軟體工具，以及可授權重複使用的電路模組（例如處理器核心、介面）。,,,,,
+ic-design,晶片,2,IC 設計,Chip Design,把產品需求轉成晶片設計，多數公司只做設計、委外製造（Fabless）。,,,,"BCG 與 SIA 估算，2022 年台灣占邏輯 IC 設計全球附加價值的 11%（[BCG／SIA，2024](https://www.bcg.com/publications/2024/emerging-resilience-in-semiconductor-supply-chain)）。
+
+**案例：聯發科**　以 EDA 工具與矽智財設計晶片、委外製造，中國智慧型手機需求會影響其應用處理器業務。葉長城（2024）整理的策略是擴展產品與應用市場、參與技術標準，並與研發及供應夥伴合作（[原文頁 77–81](https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=15)）。",設計公司交給晶圓廠製造，晶片再經封裝與測試才能供下游使用。產業鏈圖可對照[櫃買中心半導體產業鏈圖](https://ic.tpex.org.tw/introduce.php?ic=D000)。
+equipment,晶片,3,半導體設備,Equipment,微影、蝕刻、沉積、量測等晶圓製造與封測機台。,,,,,
+materials,晶片,4,半導體材料,Materials,矽晶圓、光阻、特用氣體與化學品等製造耗材。,,,,BCG 與 SIA 估算，2022 年台灣占材料環節全球附加價值的 28%（[BCG／SIA，2024](https://www.bcg.com/publications/2024/emerging-resilience-in-semiconductor-supply-chain)）。,
+foundry,晶片,5,晶圓製造,Wafer Fabrication,依照設計在晶圓上製作電路。可分為替他人代工的晶圓代工（Foundry），以及自己設計自己製造的整合元件製造商（IDM）。,,,,"BCG 與 SIA 估算，2022 年台灣占晶圓製造全球附加價值的 18%（[BCG／SIA，2024](https://www.bcg.com/publications/2024/emerging-resilience-in-semiconductor-supply-chain)）。
+
+**案例：台積電**　替設計公司製造晶片，先進製程需要美國、日本、荷蘭等地供應商的專業設備；文中所引期間營收以北美客戶為主。葉長城（2024）整理的策略是依不同客戶需求發展製程、調整海外製造布局，並指出技術領先與設備來源集中可以同時存在（[原文頁 81–86](https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=19)）。",
+memory,晶片,6,記憶體,Memory,DRAM、NAND Flash 等儲存資料的晶片，價格與景氣循環波動大。,,,,,
+osat,晶片,7,封裝測試,"Assembly, Test & Packaging",把晶粒封裝、測試成可以上板使用的晶片，包含先進封裝。,,,,"BCG 與 SIA 估算，2022 年台灣占組裝、測試與封裝全球附加價值的 28%（[BCG／SIA，2024](https://www.bcg.com/publications/2024/emerging-resilience-in-semiconductor-supply-chain)）。
+
+**案例：日月光投控**　承接委外封裝與測試，集團也有電子製造服務（EMS）。葉長城（2024）整理的策略是拓展先進封裝訂單與客群、整合不同地區產能；比較其他封測公司時，要先分清楚集團與封測事業的統計範圍（[原文頁 86–90](https://gioip.nchu.edu.tw/File/Userfiles/0000000033/files/%E5%85%A888%20B2_%E8%91%89%E9%95%B7%E5%9F%8Enew.pdf#page=24)）。",
+passive,零組件與面板,8,被動元件,Passive Components,電容（如 MLCC）、電阻、電感等基礎電子元件。,,,,,
+power-thermal,零組件與面板,9,電源與散熱,Power & Thermal,電源供應器、散熱方案與能源管理產品。,,,,,
+optics,零組件與面板,10,光學元件,Optics,手機與車用鏡頭、光學模組。,,,,,
+pcb,零組件與面板,11,PCB 與載板,PCB & Substrates,印刷電路板與 IC 載板（例如 ABF 載板）。,,,,,
+display,零組件與面板,12,顯示面板,Displays,LCD、OLED 等顯示面板。,,,,,
+ems,系統,13,電子代工（EMS／ODM）,EMS / ODM,替品牌組裝終端產品（EMS），或連同設計一起承接（ODM）。,,,,,
+brand,系統,14,品牌,Brands,定義產品、經營市場與通路的終端品牌公司。,,,,,

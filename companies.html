@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102330">
+  <title>公司｜全球科技硬體產業圖鑑</title>
+  <meta name="description" content="全球科技硬體公司資料庫與供需關係圖：核心產品、客戶、供應商與附來源的事實。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102330'/%3E%3Cpath d='M8 22V10h3v9h9v3z' fill='%23f0c26b'/%3E%3Ccircle cx='22' cy='10' r='2.6' fill='%23f0c26b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+</head>
+<body id="top" data-page="companies.html" data-updated="2026-12-13">
+<header id="site-header"></header>
+<main id="content">
+<div class="hero"><div class="shell">
+  <div class="kicker">公司</div>
+  <h1>公司資料庫與供需關係圖</h1>
+  <p>目前收錄 27 家台灣公司，依價值鏈環節排列。點任一家公司可看核心產品、主要客戶與供應商、供需關係，以及附來源的事實陳述。之後新增其他國家的公司，直接在資料表加列即可。</p>
+</div></div>
+<div class="shell">
+  <section class="page-section" id="graph">
+    <h2>供需關係圖</h2>
+    <p class="lead">由左到右依價值鏈排列：晶片 → 零組件與面板 → 系統。拖曳可移動、滾輪可縮放，點公司開啟詳細資料；箭頭方向為「供應給」。</p>
+    <div class="filters" id="gBand"><span class="label">篩選</span></div>
+    <div class="filters"><button class="chip" id="toggleExt" aria-pressed="false">顯示外部客戶／供應商</button></div>
+    <div class="graph-wrap"><div id="chainChart" role="img" aria-label="供需關係圖"></div><div class="legend" id="legend"></div></div>
+  </section>
+  <section class="page-section" id="list">
+    <h2>公司列表</h2>
+    <div class="filters"><input class="search" id="q" type="search" placeholder="搜尋公司、產品、客戶…" aria-label="搜尋公司"></div>
+    <div class="filters" id="fBand"><span class="label">價值鏈</span></div>
+    <div class="filters" id="fCountry"><span class="label">國家／地區</span></div>
+    <div class="grid" id="cards"><p class="loading">載入中…</p></div>
+  </section>
+  <section class="page-section" id="tips">
+    <h2>查公司原始資料時要注意</h2>
+    <p>先確認揭露的是客戶總部、終端產品銷售地，還是製造據點。例如台積電提到北美客戶時，這個分類只描述客戶地區；要追蹤晶片最後在哪個市場售出，還需要終端產品流向或最終用途的資料。</p>
+    <ul>
+      <li><b>聯發科</b>：供應鏈資料可追查外部製造與封測夥伴，以及供應商管理範圍。<a href="https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/ESG%20Reports/2024-MediaTek-ESG-Report_English.pdf#page=105" target="_blank" rel="noopener">2024 年永續報告</a></li>
+      <li><b>台積電</b>：年報可對照晶圓代工業務、技術與製造布局，並查明財報對客戶地區的定義。<a href="https://investor.tsmc.com/sites/ir/annual-report/2024/2024%20Annual%20Report.C.pdf#page=9" target="_blank" rel="noopener">2024 年報</a></li>
+      <li><b>日月光投控</b>：兼具封測與電子製造服務，比較封裝策略或產值時，先分清楚是集團合併資料還是單一業務。<a href="https://www.aseglobal.com/en/pdf/2024-aseh-csr-operating-model.pdf#page=2" target="_blank" rel="noopener">2024 年營運模式</a></li>
+    </ul>
+    <p class="small" style="margin-top:.8rem">「一方稱」代表只有單一來源、公司自述或業界推斷；引用前請回到原始來源核對。查證規則見<a href="sources.html#verify">來源與更新</a>。</p>
+  </section>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="公司詳細資料" aria-hidden="true"><div class="inner"><button class="close" id="drawerClose">關閉 ✕</button><div id="drawerBody"></div></div></aside>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var S = Site, D, byId = {}, extById = {}, seg = {}, chart = null, showExt = false, gBand = "全部", fBand = "全部", fCountry = "全部";
+  var BAND_COLOR = { "晶片": "#2f6f8f", "零組件與面板": "#6a8f3d", "系統": "#b0603a" };
+  function nameOf(id){ return byId[id] ? byId[id].name_zh : (extById[id] ? extById[id].name_zh : id); }
+  function bandOf(c){ return seg[c.segment_id] ? seg[c.segment_id].band : ""; }
+
+  function chipRow(id, values, onPick){
+    var box = document.getElementById(id);
+    ["全部"].concat(values).forEach(function(v){
+      var b = document.createElement("button");
+      b.className = "chip"; b.textContent = v; b.setAttribute("aria-pressed", v === "全部");
+      b.onclick = function(){ box.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); onPick(v); };
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- 關係圖 ---------- */
+  function graphData(){
+    var cols = D.segments.filter(function(s){ return D.companies.some(function(c){ return c.segment_id === s.id; }); });
+    var colW = 150, nodes = [], links = [], stack = {};
+    cols.forEach(function(s, i){
+      nodes.push({ id: "hdr-"+s.id, name: s.name.split("（")[0], x: i*colW, y: 0, symbolSize: 1, itemStyle: { color: "transparent" },
+        label: { show: true, position: "inside", fontWeight: 700, fontSize: 12, color: BAND_COLOR[s.band] }, silent: true, header: true });
+    });
+    D.companies.forEach(function(c){
+      var i = cols.findIndex(function(s){ return s.id === c.segment_id; });
+      stack[c.segment_id] = (stack[c.segment_id] || 0) + 1;
+      nodes.push({ id: c.id, name: c.name_zh, x: i*colW, y: stack[c.segment_id]*80, symbolSize: 24, company: c,
+        itemStyle: { color: BAND_COLOR[bandOf(c)], borderColor: "#fff", borderWidth: 2 },
+        label: { show: true, position: "bottom", fontSize: 11.5, color: "#192d36", distance: 3 } });
+    });
+    var extUsed = {};
+    D.relations.forEach(function(r){
+      var ext = !byId[r.from] || !byId[r.to];
+      if (ext && !showExt) return;
+      links.push({ source: r.from, target: r.to, value: r.type, detail: r.detail, verified: r.verified });
+      if (!byId[r.from]) extUsed[r.from] = "L";
+      if (!byId[r.to]) extUsed[r.to] = extUsed[r.to] || "R";
+    });
+    if (showExt) {
+      var L = 0, R = 0;
+      D.external_nodes.forEach(function(n){
+        var side = extUsed[n.id]; if (!side) return;
+        var left = side === "L";
+        nodes.push({ id: n.id, name: n.name_zh, x: left ? -colW : cols.length*colW, y: (left ? ++L : ++R) * 34, symbolSize: 12, external: true,
+          itemStyle: { color: "#fff", borderColor: "#8a9aa3", borderWidth: 2 },
+          label: { show: true, position: left ? "left" : "right", fontSize: 10.5, color: "#536a72" } });
+      });
+    }
+    if (gBand !== "全部") {
+      var keep = {};
+      nodes.forEach(function(n){ if (n.company && bandOf(n.company) === gBand) keep[n.id] = 1; });
+      links.forEach(function(l){ if (keep[l.source] === 1 || keep[l.target] === 1) { keep[l.source] = keep[l.source] || 2; keep[l.target] = keep[l.target] || 2; } });
+      nodes = nodes.filter(function(n){ return n.header || keep[n.id]; });
+      links = links.filter(function(l){ return keep[l.source] && keep[l.target]; });
+    }
+    return { nodes: nodes, links: links };
+  }
+  function renderChart(){
+    if (!window.echarts) return;
+    if (!chart) { chart = echarts.init(document.getElementById("chainChart")); window.addEventListener("resize", function(){ chart.resize(); }); }
+    var g = graphData();
+    chart.setOption({
+      tooltip: { trigger: "item", confine: true, formatter: function(p){
+        if (p.dataType === "edge") return "<b>" + S.esc(nameOf(p.data.source)) + " → " + S.esc(nameOf(p.data.target)) + "</b><br>" + S.esc(p.data.value) + "（" + S.esc(p.data.verified) + "）<br><span style='font-size:11px'>" + S.esc(p.data.detail) + "</span>";
+        return p.data.header ? "" : S.esc(p.data.name);
+      }, extraCssText: "max-width:320px;white-space:normal;" },
+      series: [{ type: "graph", layout: "none", roam: true, left: 30, right: 30, top: 30, bottom: 40, draggable: true, data: g.nodes, links: g.links,
+        lineStyle: { color: "#9fb0b7", width: 1, opacity: .7, curveness: .15 }, edgeSymbol: ["none", "arrow"], edgeSymbolSize: 6,
+        emphasis: { focus: "adjacency", lineStyle: { width: 2.2, color: "#e2ac56", opacity: 1 } } }]
+    }, true);
+    chart.off("click");
+    chart.on("click", function(p){ if (p.dataType === "node" && p.data.company) openDrawer(p.data.company.id); });
+  }
+
+  /* ---------- 公司卡片 ---------- */
+  function renderCards(){
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var rows = D.companies.filter(function(c){
+      if (fBand !== "全部" && bandOf(c) !== fBand) return false;
+      if (fCountry !== "全部" && c.country !== fCountry) return false;
+      if (!q) return true;
+      return [c.name_zh, c.name_full, c.name_en, c.ticker, c.niche, c.core_products, c.key_customers, c.key_suppliers].join(" ").toLowerCase().indexOf(q) > -1;
+    });
+    document.getElementById("cards").innerHTML = rows.map(function(c){
+      var s = seg[c.segment_id] || {};
+      return '<button class="card" data-id="'+c.id+'"><div class="tags" style="margin:0 0 .4rem"><span class="tag band-'+s.band+'">'+S.esc(s.name)+'</span><span class="tag">'+S.esc(c.country)+'</span></div>' +
+        '<h3>'+S.esc(c.name_zh)+' <span class="small">'+S.esc(c.ticker)+'</span></h3><p>'+S.esc(c.niche)+'</p></button>';
+    }).join("") || '<p>沒有符合條件的公司。</p>';
+    document.querySelectorAll("#cards .card").forEach(function(b){ b.onclick = function(){ openDrawer(b.getAttribute("data-id")); }; });
+  }
+
+  /* ---------- 詳細資料抽屜 ---------- */
+  var drawer = document.getElementById("drawer"), backdrop = document.getElementById("backdrop");
+  function ul(s){ var a = S.list(s); return a.length ? "<ul>" + a.map(function(x){ return "<li>"+S.esc(x)+"</li>"; }).join("") + "</ul>" : '<p class="small">待補</p>'; }
+  function openDrawer(id){
+    var c = byId[id]; if (!c) return;
+    var s = seg[c.segment_id] || {};
+    var facts = D.company_facts.filter(function(f){ return f.company_id === id; });
+    var out = D.relations.filter(function(r){ return r.from === id; }), inn = D.relations.filter(function(r){ return r.to === id; });
+    function rel(r, other){ return '<div class="rel"><b>'+S.esc(nameOf(other))+'</b>　<span class="small">'+S.esc(r.type)+'</span> '+S.verifiedTag(r.verified)+'<br><span class="small">'+S.esc(r.detail)+(r.source ? '　<a href="'+S.esc(r.source)+'" target="_blank" rel="noopener">來源</a>' : '')+'</span></div>'; }
+    document.getElementById("drawerBody").innerHTML =
+      '<div class="tags"><a class="tag band-'+s.band+'" href="value-chain.html#seg-'+s.id+'">'+S.esc(s.band)+' · '+S.esc(s.name)+'</a><span class="tag">'+S.esc(c.country)+'</span></div>' +
+      '<h2>'+S.esc(c.name_zh)+'</h2><p class="small">'+S.esc(c.name_full !== c.name_zh ? c.name_full + " · " : "")+S.esc(c.name_en)+(c.ticker ? " · 股票代碼 "+S.esc(c.ticker) : "")+'</p>' +
+      '<p style="margin-top:.7rem">'+S.esc(c.overview)+'</p>' +
+      '<h4>核心產品</h4>'+ul(c.core_products)+'<h4>主要客戶</h4>'+ul(c.key_customers)+'<h4>主要供應商</h4>'+ul(c.key_suppliers) +
+      (out.length ? '<h4>供應給（'+out.length+'）</h4>'+out.map(function(r){ return rel(r, r.to); }).join("") : '') +
+      (inn.length ? '<h4>供應來源（'+inn.length+'）</h4>'+inn.map(function(r){ return rel(r, r.from); }).join("") : '') +
+      (facts.length ? '<h4>事實與來源</h4>'+facts.map(function(f){ return '<div class="fact">'+S.verifiedTag(f.verified)+' '+S.esc(f.fact)+(f.source ? '<span class="src">來源：<a href="'+S.esc(f.source)+'" target="_blank" rel="noopener">'+S.esc(f.source)+'</a></span>' : '')+'</div>'; }).join("") : '') +
+      '<p class="small" style="margin-top:1rem">資料建立日期 '+S.esc(c.data_date)+'</p>';
+    drawer.classList.add("open"); backdrop.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+    document.getElementById("drawerClose").focus();
+    history.replaceState(null, "", "#c-" + id);
+  }
+  function closeDrawer(){ drawer.classList.remove("open"); backdrop.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); history.replaceState(null, "", location.pathname); }
+  document.getElementById("drawerClose").onclick = closeDrawer;
+  backdrop.onclick = closeDrawer;
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDrawer(); });
+
+  S.loadAll(["companies","company_facts","relations","external_nodes","segments"]).then(function(d){
+    var order = {}; d.segments.forEach(function(s, i){ order[s.id] = i; });
+    d.companies.sort(function(a, b){ return (order[a.segment_id] - order[b.segment_id]) || a.ticker.localeCompare(b.ticker); });
+    D = d;
+    d.companies.forEach(function(c){ byId[c.id] = c; });
+    d.external_nodes.forEach(function(n){ extById[n.id] = n; });
+    d.segments.forEach(function(s){ seg[s.id] = s; });
+    var bands = ["晶片","零組件與面板","系統"];
+    chipRow("gBand", bands, function(v){ gBand = v; renderChart(); });
+    chipRow("fBand", bands, function(v){ fBand = v; renderCards(); });
+    var countries = []; d.companies.forEach(function(c){ if (countries.indexOf(c.country) < 0) countries.push(c.country); });
+    chipRow("fCountry", countries, function(v){ fCountry = v; renderCards(); });
+    document.getElementById("q").oninput = renderCards;
+    document.getElementById("legend").innerHTML = bands.map(function(b){ return '<span><span class="dot" style="background:'+BAND_COLOR[b]+'"></span>'+b+'</span>'; }).join("") + '<span><span class="dot ext"></span>外部客戶／供應商</span>';
+    var ext = 0; d.relations.forEach(function(r){ if (!byId[r.from] || !byId[r.to]) ext++; });
+    var tb = document.getElementById("toggleExt");
+    tb.textContent = "顯示外部客戶／供應商（" + d.external_nodes.length + "）";
+    tb.onclick = function(){ showExt = !showExt; tb.setAttribute("aria-pressed", showExt); renderChart(); };
+    renderCards();
+    if (window.echarts) renderChart(); else window.addEventListener("load", renderChart);
+    var m = location.hash.match(/^#c-(.+)$/); if (m) openDrawer(m[1]);
+  }).catch(function(e){ document.getElementById("cards").innerHTML = '<p class="error">'+e.message+'</p>'; });
+})();
+</script>
+</body>
+</html>

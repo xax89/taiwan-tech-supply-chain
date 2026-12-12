@@ -1,0 +1,82 @@
+﻿from,to,type,detail,verified,source
+tsmc,apple,晶圓代工,Apple A/M 系列 SoC 由台積電先進製程獨家代工，2025 年 Apple 約占台積營收 17%。,一方稱,https://www.theteardown.co/tsmc
+tsmc,nvidia,晶圓代工,NVIDIA GPU/AI 加速器由台積電先進製程與 CoWoS 封裝生產，2025 年成為台積最大客戶約 19%。,一方稱,https://www.theteardown.co/tsmc
+tsmc,amd,晶圓代工,AMD CPU/GPU 由台積電先進製程代工。,已查證,https://valuechain.wiki/tsmc?lang=en
+tsmc,qualcomm,晶圓代工,Qualcomm Snapdragon 系列由台積電先進製程為主要代工夥伴。,一方稱,https://valuechain.wiki/tsmc?lang=en
+tsmc,broadcom,晶圓代工,Broadcom ASIC/網通晶片由台積電先進製程代工。,一方稱,https://valuechain.wiki/tsmc?lang=en
+tsmc,intel,晶圓代工,Intel 部分消費/連網晶片委託台積電代工。,一方稱,無公開來源，待確認
+tsmc,mediatek,晶圓代工,MediaTek 全數晶圓生產約 90% 以上委由台積電先進製程，2025/9 完成首顆 2nm N2P 晶片流片。；聯發科先進製程（3nm量產、2nm N2P已tape-out）主力由台積電代工生產。,已查證,https://www.mediatek.com/press-room/mediatek-develops-chip-utilizing-tsmcs-2nm-process-achieving-milestones-in-performance-andpower-efficiency?hs_amp=true
+tsmc,novatek,晶圓代工,聯詠採用台積電4nm先進製程開發HPC/邊緣伺服器ASIC，並用於部分OLED DDIC。,已查證,https://www.novatek.com.tw/zh-TW/Milestone/aboutus_milestones
+tsmc,realtek,晶圓代工,瑞昱高速網通/儲存控制器部分由台積電先進製程代工。；瑞昱部分先進/特殊製程晶片委由台積電代工。,一方稱,無公開來源，待確認
+umc,mediatek,晶圓代工,聯電為聯發科成熟/特殊製程（如天橋、連網晶片）代工夥伴之一。；聯發科將部分成熟/車用製程分散至聯電，做為台積電之外的第二供應商以降低集中風險。,已查證,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22
+umc,novatek,晶圓代工,聯電為聯詠中低階 OLED 驅動 IC 主要代工夥伴。；聯詠主力DDIC成熟製程（如22/28/40nm等）由聯電等台系成熟製程晶圓廠代工。,已查證,https://www.docin.com/touch_new/preview_new.do?id=4899925446
+umc,realtek,晶圓代工,瑞昱為聯電成熟製程客戶之一。；瑞昱成熟製程連接/周邊晶片主要委由聯電代工。,已查證,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22
+umc,qualcomm,晶圓代工,Qualcomm 部分成熟製程訂單由聯電代工。,一方稱,https://valuechain.wiki/umc?lang=en
+umc,broadcom,晶圓代工,Broadcom 部分網通/儲存晶片由聯電成熟製程代工。,已查證,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22
+umc,intel,技術合作/晶圓代工,聯電與 Intel 在美合作開發 12FFC 12nm FinFET 平台，目標 2027 量產。,已查證,https://valuechain.wiki/umc?lang=en
+psmc,novatek,晶圓代工,力積電為聯詠驅動 IC/利基產品成熟製程代工選項之一。,一方稱,無公開來源，待確認
+psmc,amd,技術合作,AMD 將採用力積電 Logic-DRAM 與 2.5D 中介層技術，與領先廠先進邏輯整合。,已查證,https://www.digitimes.com/news/a20240905PD203/3d-ai-chips-powerchip-psmc-semicon-taiwan-2024-technology.html?mod=0
+vis,nanya,同集團/技術鄰接,VIS 與南亞科同屬台塑集團旗下半導體布局，產品定位互補（功率/特色製程 vs. DRAM）。,一方稱,無公開來源，待確認
+nanya,nvidia,記憶體供應,南亞科伺服器/資料中心 DRAM 客戶含 NVIDIA（經 LTA 鎖單）。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
+nanya,google,記憶體供應,南亞科客戶名單含 Google（雲端/AI 基礎設施 DRAM）。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
+nanya,microsoft,記憶體供應,南亞科客戶名單含 Microsoft（雲端伺服器 DRAM）。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
+nanya,intel,記憶體供應,南亞科客戶名單含 Intel（伺服器/PC DRAM）。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
+nanya,amd,記憶體供應,南亞科客戶名單含 AMD（伺服器/AI 客戶）。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
+nanya,qualcomm,記憶體供應,南亞科客戶名單含 Qualcomm（Edge/車用 DRAM）。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
+ase,mediatek,封裝代工,日月光以FOCoS先進封裝承接聯發科訂單，聯發科據稱為日月光最大客戶。,一方稱,https://finance.sina.com.cn/stock/t/2026-08-17/doc-ininruym7705453.shtml.md
+ase,novatek,封裝代工,日月光提供DDIC專用bumping/COG/COF封裝服務給聯詠等顯示驅動IC客戶。,一方稱,https://www.aseglobal.com/ch/about/
+ase,realtek,封裝代工,日月光為瑞昱網通/周邊IC提供後段封裝服務（業界常態配套，未見公司單一明確披露）。,一方稱,無公開來源，待確認
+kyec,mediatek,測試服務,京元電子投資人簡報明確將聯發科列為其測試服務客戶（標記*）。,已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf
+kyec,nvidia,測試服務,京元電子為NVIDIA等AI晶片大廠提供高階GPU/ASIC測試服務。,一方稱,https://www.kyec.com.tw/en/About/company-profile
+kyec,apple,測試服務,京元電子投資人簡報將Apple列為其測試服務客戶（標記*）。,已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf
+ase,apple,封裝代工,日月光為蘋果在台灣的主要封測服務供應商之一。,一方稱,無公開來源，待確認
+ase,amd,先進封裝,AMD已與日月光簽約並共同投資數億美元於FOCoS-Bridge先進封裝（對標CoWoS-L）。,一方稱,https://finance.sina.com.cn/stock/t/2026-08-17/doc-ininruym7705453.shtml.md
+auo,novatek,零組件供應,友達、群創等面板廠為聯詠DDIC下游整合客戶，將驅動IC整合進面板/模組。,一方稱,https://menfem.com/companies/novatek
+innolux,novatek,零組件供應,群創等面板廠為聯詠DDIC下游整合客戶。,一方稱,https://menfem.com/companies/novatek
+foxconn,apple,組裝代工,鴻海是 Apple iPhone 最大組裝夥伴，包攬幾乎全部高端 iPhone 訂單。,已查證,https://www.caixin.com/2023-03-15/102008517.html
+foxconn,nvidia,AI 伺服器組裝,鴻海為 NVIDIA GB200/GB300 NVL72 機櫃主要組裝商，稱握有全球逾四成 AI 伺服器市占。,已查證,https://www.foxconn.com/en-us/press-center/events/foxconn-events/1601
+foxconn,meta,雲端伺服器組裝,鴻海 AI 伺服器供應大型雲端與 hyperscaler 客戶(含 Meta)。,一方稱,https://www.foxconn.com/en-us/press-center/press-releases/latest-news?year=2024
+quanta,apple,組裝代工,廣達與鴻海共同包攬 Apple 大部分 Mac 電腦訂單，為 MacBook 主力 ODM。,已查證,https://www.caixin.com/2023-03-15/102008517.html
+quanta,nvidia,AI 伺服器組裝,廣達 QCT 為 NVIDIA AI 機架系統主要組裝商之一。,已查證,https://nvidianews.nvidia.com/news/computer-industry-ai-factories-data-centers
+quanta,meta,雲端伺服器 ODM Direct,廣達 ODM Direct 雲端客戶含 Meta(滲透率約 45%)。,一方稱,https://www.athsinchu.com/post/241231-aiserver
+quanta,microsoft,雲端伺服器 ODM Direct,廣達 ODM Direct 雲端客戶含 Microsoft(滲透率約 31%)。,一方稱,https://www.athsinchu.com/post/241231-aiserver
+quanta,google,雲端伺服器 ODM Direct,廣達 ODM Direct 雲端客戶含 Google(滲透率約 45%)。,一方稱,https://www.athsinchu.com/post/241231-aiserver
+pegatron,apple,組裝代工,和碩為 Apple 第二大 iPhone 組裝夥伴。,已查證,https://startupnews.fyi/2024/02/02/tata-eyes-jv-with-pegatron-for-setting-up-iphone-assembly-plant-in-tn-2/
+pegatron,tesla,零組件供應,和碩供應 Tesla Model 3 中控系統。,一方稱,https://news.metal.com/newscontent/101343828/a-big-expansion-of-production-teslas-demand-for-spare-parts-increases/
+pegatron,asus,關係企業/OEM 品牌合作,和碩 2008 年自華碩分割，為華碩品牌產品的重要代工夥伴。,已查證,https://www.pcbasic.com/blog/top_contract_manufacturing_global.html
+wistron,dell,組裝代工,緯創為 Dell 筆電與伺服器 ODM 客戶之一。,一方稱,無公開來源，待確認
+wistron,nvidia,AI 伺服器組裝,緯創被 NVIDIA 列為 AI 工廠合作組裝廠。,已查證,https://investor.nvidia.com/news/press-release-details/2024/Computer-Industry-Joins-NVIDIA-to-Build-AI-Factories-and-Data-Centers-for-the-Next-Industrial-Revolution/default.aspx
+compal,dell,組裝代工,仁寶為 Dell 筆電主要 ODM 之一。,一方稱,無公開來源，待確認
+compal,lenovo,組裝代工,仁寶為 Lenovo 筆電 ODM 客戶之一。,一方稱,無公開來源，待確認
+compal,apple,組裝代工,仁寶為 Apple iPad 組裝 ODM 之一。,一方稱,無公開來源，待確認
+inventec,hpe,組裝代工,英業達長期為 HPE 伺服器 ODM 代工夥伴。,一方稱,無公開來源，待確認
+inventec,dell,組裝代工,英業達為 Dell 伺服器 ODM 客戶之一。,一方稱,無公開來源，待確認
+inventec,nvidia,AI 伺服器組裝,英業達推出基於 NVIDIA HGX 的 P8000IG6 並列入 NVIDIA AI 工廠合作組裝廠。,已查證,https://ebg.inventec.com/en/news/Press%20Release/2024/81
+quanta,dell,組裝代工,廣達為 Dell 筆電 ODM 客戶之一。,一方稱,https://www.aiwiki.ai/wiki/quanta_computer
+acer,compal,OEM 品牌合作/代工,宏碁 PC 產品多由仁寶等 ODM 代工。,一方稱,無公開來源，待確認
+acer,quanta,OEM 品牌合作/代工,宏碁 PC 產品多由廣達等 ODM 代工。,一方稱,無公開來源，待確認
+asus,nvidia,零組件供應,華碩顯示卡與電競機型採用 NVIDIA GPU。,一方稱,https://www.asus.com/id/news/qio5ghhdh8643nkm/
+asus,intel,零組件供應,華碩筆電/主機板採用 Intel CPU。,一方稱,https://www.asus.com/id/news/qio5ghhdh8643nkm/
+delta,apple,電源/充電元件供應,台達為 Apple 供應電源/充電相關電力元件（Reuters 報導）。,已查證,https://au.investing.com/news/stock-market-news/taiwans-delta-electronics-expanding-everywhere-on-ev-server-boom-2562050
+delta,tesla,車用電力元件供應,台達為 Tesla 供應電力元件（車載充電/電力電子）。,已查證,https://au.investing.com/news/stock-market-news/taiwans-delta-electronics-expanding-everywhere-on-ev-server-boom-2562050
+delta,nvidia,AI機櫃電源與散熱供應,台達為 NVIDIA MGX/Blackwell 平台提供 33kW/66kW ORV3 power shelf 與液冷散熱。,已查證,https://www.delta-americas.com/en-us/news/delta-unveils-a-total-cutting-edge-power-and-cooling-solution-tailored-for-the-nvidia-mgx-platform-at-ocp-global-summit-2024
+delta,foxconn,伺服器電源供應,台達對鴻海等伺服器 ODM 出貨機櫃/伺服器電源供應器（產業常態，具體比重未公開）。,一方稱,無公開來源，待確認
+delta,quanta,伺服器電源供應,台達對廣達等伺服器 ODM 出貨伺服器電源供應器（產業常態，具體比重未公開）。,一方稱,無公開來源，待確認
+liteon,apple,電源轉接器/供應器供應,光寶為 Apple 供應 USB-PD 電源轉接器/供應器（產業公認，未見 Apple 直接披露）。,一方稱,無公開來源，待確認
+liteon,nvidia,AI伺服器電源系統供應,光寶為 NVIDIA GB200 NVL72 設計製造符合 MGX/ORV3 的高效電源系統。,已查證,https://www.liteon-cips.com/products/liteon-liquid-cooling-system/
+liteon,quanta,800VDC液冷電源機櫃合作,光寶與廣達旗下雲達 QCT 聯合展出 800VDC 液冷電源機櫃、支援 Vera Rubin NVL72。,已查證,https://www.knews.com.tw/search/%E9%9B%B2%E9%81%94
+largan,apple,iPhone高階鏡頭供應,大立光為 Apple iPhone 高階相機鏡頭主力供應商，約 80% 營收來自 Apple。,已查證,https://www.ftnn.com.tw/news/576995
+largan,samsung,手機鏡頭供應,大立光供應 Samsung 等一線 Android 旗艦品牌手機鏡頭。,一方稱,https://barfinex.com/persons/adam-lin-largan
+yageo,foxconn,被動元件(MLCC/電阻)供應,國巨對鴻海等 EMS 大廠出貨 MLCC 與晶片電阻（產業常態，具體比重未公開）。,一方稱,無公開來源，待確認
+yageo,quanta,被動元件(MLCC/電阻)供應,國巨對廣達等 ODM 出貨被動元件（產業常態，具體比重未公開）。,一方稱,無公開來源，待確認
+walsin,foxconn,被動元件(MLCC/電阻)供應,華新科對 EMS/電源供應商出貨 MLCC 與晶片電阻（產業常態，具體比重未公開）。,一方稱,無公開來源，待確認
+auo,asus,筆電/顯示器面板供應,友達對華碩出貨筆記型電腦與顯示器面板。,一方稱,https://www.auo.com/en-global/products/index/Display_Panel_Products/Notebook
+auo,acer,筆電/顯示器面板供應,友達對宏碁出貨筆記型電腦與顯示器面板。,一方稱,https://www.auo.com/en-global/products/index/Display_Panel_Products/Notebook
+auo,dell,筆電/顯示器面板供應,友達對 Dell 出貨筆電與桌面顯示器面板（產業常態）。,一方稱,無公開來源，待確認
+auo,hpe,筆電/顯示器面板供應,友達對 HP/慧與出貨筆電與顯示器面板（產業常態）。,一方稱,無公開來源，待確認
+auo,apple,Mac筆電面板供應,據產業報告友達主供 Apple Mac 用筆電面板。,一方稱,https://www.docin.com/touch_new/preview_new.do?id=4963663726
+innolux,foxconn,集團面板垂直整合,群創為鴻海子公司，鴻海垂直整合上游面板與下游 Apple/Sony 裝置組裝。,已查證,https://policyrisk.com/supplymap/company/innolux-corporation
+innolux,apple,MacBook Air面板供應,群創面板用於 Apple MacBook Air 機型（經鴻海組裝體系）。,一方稱,https://policyrisk.com/supplymap/computers-and-laptops
+innolux,asus,筆電/顯示器面板供應,群創對華碩出貨筆記型電腦與顯示器面板（含遊戲用 Fast-IPS）。,一方稱,https://www.docin.com/touch_new/preview_new.do?id=4963663726
+innolux,acer,筆電/顯示器面板供應,群創對宏碁出貨筆記型電腦與顯示器面板（產業常態）。,一方稱,無公開來源，待確認
+innolux,samsung,電視面板供應,群創對 Samsung 等電視品牌出貨大尺寸電視面板（產業常態）。,一方稱,無公開來源，待確認

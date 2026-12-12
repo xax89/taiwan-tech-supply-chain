@@ -1,0 +1,127 @@
+﻿company_id,fact,verified,source,checked
+vis,1Q25 營收平台結構：Power Management 69%、Driver IC（Large）20%、Driver IC（Small）8%、Others 3%。,已查證,https://www.vis.com.tw/assets/pdf/csr/Ch1-E.pdf,2026-10-10
+vis,VIS 與 NXP 合資約 67 億美元新加坡晶圓廠 2026/9 開幕，NXP 取得 40% 產能，VIS 負責營運。,已查證,https://apac.entrepreneur.com/business-news/vis-nxp-opens-6-7-bn-singapore-fab-as-physical-ai-broadens-chip-demand,2026-10-10
+vis,2026/1/28 VIS 宣布由大股東台積電取得 GaN 技術授權。,已查證,https://www.emsodm.com/html/2026/01/29/1769654535406.html,2026-10-10
+psmc,力積電產品組合涵蓋 Discrete、HV 高壓驅動、CIS、PMIC、嵌入式邏輯、Flash、DRAM 等利基項目。,已查證,https://blog.knak.jp/2023/07/sbipsmc.html,2026-10-10
+psmc,2024/8/4 力積電發表 Logic-DRAM 多層晶圓堆疊與 2.5D 中介層技術，AMD 等大廠將採用與先進邏輯製程整合。,已查證,https://www.digitimes.com/news/a20240905PD203/3d-ai-chips-powerchip-psmc-semicon-taiwan-2024-technology.html?mod=0,2026-10-10
+psmc,Navitas 與力積電策略合作，在後者竹科 Fab 8B（200mm）量產 GaN on Si 元件。,已查證,https://businessupturn.com/brand-post/navitas-announces-plans-for-200mm-gan-production-with-psmc/,2026-10-10
+psmc,力積電 2026Q2 以 4.32 億美元營收排名全球晶圓代工第 10。,已查證,https://www.communicationstoday.co.in/ai-boom-pushes-top-10-foundries-to-record-53-5b-revenue-in-q2/,2026-10-10
+nanya,南亞科公布 Fab 5A 最高 107 億美元投資計畫（至 2029），目標 10nm 級 DRAM 並導入 EUV；客戶涵蓋 NVIDIA、Google、Microsoft、Qualcomm、Intel、AMD。,已查證,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/,2026-10-10
+nanya,南亞科長期協議（LTA）已覆蓋約 50% 產能，短期合約逐步轉長約。,一方稱,https://aikraft.ru/news/nanya-announces-10-7b-investment-in-fab5a-aims-for-10-nm-class-euv-dra,2026-10-10
+nanya,南亞科總經理李培瑛表示記憶體供需不平衡恐要到 2028 下半年才會改善。,已查證,https://wdatahk.aastocks.com/en/stocks/analysis/stock-aafn-con/07709/AAFN/NOW.1507244/hk-stock-news,2026-10-10
+tsmc,2025 年 NVIDIA 超越 Apple 成為台積電最大客戶，占營收約 19%，Apple 約 17%（2024 年 Apple 約 22-25%）。,一方稱,https://www.theteardown.co/tsmc,2026-10-10
+tsmc,2Q25 營收結構：HPC 60%、Smartphone 27%、IoT 5%、Automotive 5%、DCE 1%、Others 2%。,已查證,https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-07/1fec9df3de99e6e9f190e1eda7179449381ce6d8/2Q25ManagementReport.pdf,2026-10-10
+tsmc,台積電亞利桑那廠投資規模已擴增至約 1650 億美元，規劃最多 12 座廠與 4 座先進封裝廠，為美國史上最大外人直接投資。,一方稱,https://informedclearly.com/en/trade-war/58051/silicon-realignment-chip-export-controls-2026,2026-10-10
+tsmc,SUMCO 連續 12 年獲台積電供應鏈獎，為其主要矽晶圓供應商之一；信越與 SUMCO 合計控制全球約 55% 矽晶圓供給。,已查證,https://www.sumcosi.com/english/corporate/evaluation.html,2026-10-10
+tsmc,ASML 為 EUV 曝光設備唯一商業供應商，市占逾 90%，台積電對其設備交付時程高度依賴。,已查證,https://portersfiveforce.com/products/tsmc-five-forces-analysis,2026-10-10
+tsmc,德國德勒斯登 ESMC 廠由台積電與 Bosch、Infineon、NXP 合資，2024/8/20 奠基，規劃 28/22nm 與 16/12nm FinFET，月產 4 萬片。,已查證,https://m.36kr.com/p/3705138210664577,2026-10-10
+macronix,2025 年 NOR Flash 占旺宏總營收 61%、ROM 占 16%；NOR 中車用/工業/醫療/航太高質應用占 38%。,已查證,https://www.macronix.com/en-us/about/investor-relations/Documents/annualreport_2025_en.pdf,2026-10-10
+macronix,旺宏 ROM 主要用於任天堂 Switch 實體遊戲卡匣；Switch 2 將改採 3D NAND，旺宏將自製 MLC NAND 並外購 3D NAND 因應。,已查證,https://finance.sina.com.cn/tech/digi/2025-08-05/doc-infiwxmc1159192.shtml,2026-10-10
+macronix,旺宏為任天堂 Switch 遊戲卡匣主要 ROM 製造商，合作關係可追溯至 GameCube/Wii 世代。,已查證,https://automaton-media.com/en/column/masahiro-shindo-the-secret-hero-who-propped-up-nintendos-console-development-from-the-nes-through-to-the-nintendo-switch/,2026-10-10
+macronix,2025Q4 NOR 營收應用別：電腦 37%、通訊 21%、車用 19%、工業 17%、消費 6%。,已查證,https://www.macronix.com/Lists/QuarterlyResults/Attachments/645/2025q4%20webcast_ppt_ch.pdf,2026-10-10
+umc,2025 全年 22nm 營收年增 93%，Q4 2025 創新高；22/28nm 占 4Q25 晶圓收入 36%。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000095017025006966/umc-ex99.htm,2026-10-10
+umc,聯電客戶組合包含 Texas Instruments、MediaTek、Intel、Broadcom、Novatek、Realtek，應用於通訊、顯示、記憶體、車用。,已查證,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22,2026-10-10
+umc,聯電與 Intel 在美國合作開發 12nm FinFET 平台（12FFC），目標 2026 年完成驗證、2027 年量產，以強化北美供應鏈韌性。,已查證,https://valuechain.wiki/umc?lang=en,2026-10-10
+umc,"聯電全球營運 12 座晶圓廠，分布於台灣、中國大陸、日本、新加坡，約 19,000 名員工。",已查證,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22,2026-10-10
+winbond,2025Q3 記憶體營收應用別：消費 30%、車用及工業 28%、通訊 22%、電腦 20%；Flash 線占營收 35%。,已查證,https://www.winbond.com/hq/about-winbond/news-and-events/news/news00567.html?__locale=en,2026-10-10
+winbond,2024 年 SPI NOR Flash 市場規模約 27.26 億美元、SLC NAND 約 12.02 億美元，華邦為主要供應商之一。,已查證,https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/material/1Q25-investor-conference_EN_Final.pdf,2026-10-10
+winbond,2025 年華邦車用與工業電子營收占比達 27%，年增 29%，受車用智慧化驅動。,已查證,https://www.eet-china.com/news/202603202265.html,2026-10-10
+kyec,京元電子官網自稱為全球測試營收第二、全球最大的純測試半導體公司，專攻AI晶片（GPU、ASIC、CPU、網通晶片）高階測試。,已查證,https://www.kyec.com.tw/en/About/company-profile,2026-10-10
+kyec,京元電子投資人簡報揭露全球前50大半導體公司中48%使用京元測試服務（Gartner 2026），客戶標記包含NVIDIA、Apple、MediaTek、AMD。,已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_1Q26%20Investor%20update_English.pdf,2026-10-10
+kyec,"京元2Q26投資人簡報列出2025年全球半導體廠排名中Apple第9（營收約22,503）、MediaTek第10（約18,437），二者皆標記為京元客戶。",已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf,2026-10-10
+kyec,2024年全球前50大半導體公司中，排除中國及記憶體公司後，有63%為京元電子客戶。,一方稱,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_1Q26%20Investor%20update_Chinese.pdf,2026-10-10
+liteon,光寶自 1985 年生產交換式電源，為全球前三大 OEM 交換式電源供應商之一。,已查證,https://power.liteon.com/,2026-10-10
+liteon,光寶於 COMPUTEX 2024 首次展出為 NVIDIA GB200 NVL72 設計製造的高效電源系統，符合 MGX 與 ORV3 規範。,已查證,https://www.liteon-cips.com/products/liteon-liquid-cooling-system/,2026-10-10
+liteon,光寶與廣達旗下雲達 QCT 聯合展出 800VDC 液冷電源機櫃及支援 NVIDIA Vera Rubin NVL72 的高階電源方案。,已查證,https://www.knews.com.tw/search/%E9%9B%B2%E9%81%94,2026-10-10
+liteon,光寶光電事業部（OPS）為全球領先的光電半導體供應商，產品橫跨 LED、雷射、紅外線、UV 與感測。,已查證,https://optoelectronics.liteon.com/zh-cn/Home/index/,2026-10-10
+liteon,光寶提供 ATX、CRPS、USB-PD 轉接器、LED 驅動器、PoE 注入器等電源模組。,已查證,https://power.liteon.com/,2026-10-10
+auo,2025 年 1-6 月全球大尺寸 LCD 市占（看出貨面積）：京東方 28.9%、TCL華星 24.6%、惠科 11.8%、群創 9.5%、友達 8.5%。,已查證,https://pdf.dfcfw.com/pdf/H3_AP202508191730254504_1.pdf?1755592898000.pdf,2026-10-10
+auo,友達為筆記型電腦面板領先供應商之一，提供從一般到高階 LTPS 面板。,已查證,https://www.auo.com/en-global/products/index/Display_Panel_Products/Notebook,2026-10-10
+auo,友達 2024 年 6 月合併營收約新台幣 252 億元，大尺寸面板出貨面積約 205 萬平方公尺。,已查證,https://www.auo.com/en-global/New_Archive/detail/news_MonthlySales_20240709,2026-10-10
+auo,據產業報告，友達主供 Apple Mac 用筆電面板（群創側重遊戲用 Fast-IPS）。,一方稱,https://www.docin.com/touch_new/preview_new.do?id=4963663726,2026-10-10
+auo,友達 2024 SID 獲『最佳 Micro LED 技術應用』與『最佳車用顯示』大獎，積極布局車用與 Micro LED。,已查證,https://auo.com/zh-TW/News_Archive/detail/news_awards_20240517,2026-10-10
+delta,台達為全球交換式電源供應器、DC 無刷風扇、通訊電源系統的市占第一供應商（World's No.1）。,已查證,https://www.deltapowersolutions.com/media/download/Brochure_InfraSuite-Data-Center-Solutions_en-global-non-na.pdf,2026-10-10
+delta,Reuters 報導台達是 Apple 與 Tesla 的電力元件供應商，並因應 EV 與伺服器榮景『到處擴廠』。,已查證,https://au.investing.com/news/stock-market-news/taiwans-delta-electronics-expanding-everywhere-on-ev-server-boom-2562050,2026-10-10
+delta,台達為 NVIDIA MGX 平台客製化電源與散熱方案，ORV3 1RU 33kW power shelf 效率達 97.5%，對應 NVIDIA Blackwell 平台。,已查證,https://www.delta-americas.com/en-us/news/delta-unveils-a-total-cutting-edge-power-and-cooling-solution-tailored-for-the-nvidia-mgx-platform-at-ocp-global-summit-2024,2026-10-10
+delta,台達全球約 48 座製造廠分布於台灣、中國、泰國、印度、墨西哥、巴西、斯洛伐克等地。,已查證,https://filecenter.deltaww.com/Products/download/07/0701/Catalogue/Brochure_UPS_en-EMEA-SEA_EECCAI-03.5-JY.pdf,2026-10-10
+delta,Texas Instruments 與台達於 2024 年宣布長期合作開發下一代 EV 車載充電與電源方案（平鎮聯合創新實驗室）。,已查證,https://texasinsturments.mediaroom.com/2024-06-21-Texas-Instruments-and-Delta-Electronics-announce-collaboration-to-advance-electric-vehicle-onboard-charging,2026-10-10
+delta,"2025 年合併營收約新台幣 5,549 億元（年增 32%），2026 年初市值突破 1,000 億美元，受 AI 電源需求驅動。",已查證,https://t.media/3178727,2026-10-10
+yageo,國巨晶片電阻市占率約 34%，穩居全球第一；MLCC 按出貨量排名全球第三（台灣最大）。,一方稱,https://www.iesdouyin.com/share/video/7674944596991823154,2026-10-10
+yageo,依摩根士丹利統計，2025 年全球 MLCC 市占：村田 40.8%、三星電機 22.5%、太陽誘電 11.3%、TDK 6.9%、國巨 5.4%。,已查證,https://wap.stockstar.com/detail/IG2026091600037562,2026-10-10
+yageo,2018 年因村田減產、訂單轉向台廠，國巨 MLCC 報價一度傳出調漲 40-50%，0402 105 規格特別吃緊。,已查證,https://www.semimedia.cc/yageo-may-increase-the-mlcc-price-by-40-50/,2026-10-10
+yageo,2018 年被動元件缺貨期間，國巨與分銷商 Rutronik 簽訂陶瓷電容與電阻長期供貨約，保供至 2020 年中。,已查證,https://www.powersystemsdesign.com/articles/rutronik-and-yageo-announce-long-term-agreement/8/13593,2026-10-10
+yageo,2026 年國巨表示 AI 相關客戶為避險提前鎖定未來半年至數年產能，MLCC 在手訂單環增 49.4%。,已查證,https://www.stcn.com/article/detail/4070633.html,2026-10-10
+yageo,2023 年因庫存修正，分析師下調國巨營收預期，反映被動元件高景氣循環特性。,已查證,https://kessler-prod.reta52d8.eas.morningstar.com/stocks/semco-yageo-should-see-mlcc-utilization-improve-h2,2026-10-10
+largan,大立光為全球最大智慧型手機相機鏡頭供應商，全球市占 30% 以上，供應 Apple、Samsung 及一線旗艦機。,一方稱,https://barfinex.com/persons/adam-lin-largan,2026-10-10
+largan,2026 年分析指出大立光約 80% 營收仍來自 Apple，外資真正關切的是蘋果單一客戶依賴與新機拉貨持平。,已查證,https://www.ftnn.com.tw/news/576995,2026-10-10
+largan,Morningstar 估計 2023 年大立光供應 Apple 約 80% 的潛望式鏡頭，隨舜宇放量後需分食訂單。,已查證,https://kessler-prod.reta52d8.eas.morningstar.com/stocks/largan-precision-earnings-still-main-beneficiary-camera-upgrades-iphones,2026-10-10
+largan,舜宇光學與玉晶光已進入 Apple 6P/7P 鏡頭供應鏈，大立光面臨訂單分流。,一方稱,https://taiwan.md/es/economy/largan-precision-when-craftsmanship-meets-architectural-revolution/,2026-10-10
+largan,大立光年產能超過 8 億顆鏡頭，佔全球智慧型手機光學元件需求相當大比例。,一方稱,https://dataintelo.com/report/light-diffusion-lens-market,2026-10-10
+ase,日月光投控官網說明其結合日月光半導體、矽品精密（SPIL）與環旭電子（環電）三大主體，為全球最大封測服務廠。,已查證,https://www.aseglobal.com/ch/about/,2026-10-10
+ase,2025年10月3日日月光於高雄舉行K18B新廠動土典禮，強化先進封裝競爭力。,已查證,https://ase.aseglobal.com/press-room/k18b-groundbreaking-ceremony/,2026-10-10
+ase,2026年4月日月光投控以約新台幣148億元取得群創光電南科Fab 5廠，擴大先進封裝產能。,一方稱,https://www.pandaroid-info.com/en/news/2044654479651999745,2026-10-10
+ase,新浪財經專題稱日月光以FOCoS為台積電提供CoWoS後段外包服務，最大客戶為聯發科，承接月產能約5至6萬片。,一方稱,https://finance.sina.com.cn/stock/t/2026-08-17/doc-ininruym7705453.shtml.md,2026-10-10
+ase,日月光2025年股東會預測先進封測業務2025年營收年增約10%。,一方稱,https://t.media/2912793,2026-10-10
+realtek,瑞昱114年（2025）年報指出，上半年受關稅與總體經濟波動影響，惟受惠AI加速器及高效能運算（HPC）需求強勁帶動，半導體產業呈現成長動能。,已查證,https://wwwfile.realtek.com/images/ar/-114-_1.pdf,2026-10-10
+realtek,ValueChain整理瑞昱主要供應成本流向UMC聯電（成熟製程外包）與TSMC台積電（晶圓代工外包）等。,一方稱,https://valuechain.wiki/realtek?lang=en,2026-10-10
+realtek,瑞昱為全球PC Ethernet控制器出貨量最大的供應商，產品分通訊網路、電腦周邊、多媒體三大類。,一方稱,https://leonardo-boquillon.com/ai-semiconductor-companies,2026-10-10
+realtek,聯電（UMC）成熟/特殊製程（28/40/65nm）旗艦客戶群包含高通、聯發科、博通、TI與瑞昱。,一方稱,https://valuechain.wiki/umc?lang=en,2026-10-10
+innolux,2025 年 1-6 月全球大尺寸 LCD 市占（看出貨面積）：群創約 9.5%，居全球第四。,已查證,https://pdf.dfcfw.com/pdf/H3_AP202508191730254504_1.pdf?1755592898000.pdf,2026-10-10
+innolux,群創為鴻海（Foxconn）集團成員，鴻海垂直整合上游面板與下游 Apple iPhone/iPad、Sony PlayStation 組裝。,已查證,https://policyrisk.com/supplymap/company/innolux-corporation,2026-10-10
+innolux,群創台南園區為全球最大單一城市非 OLED 筆電顯示生產集中地，群創面板用於 MacBook Air 機型。,一方稱,https://policyrisk.com/supplymap/computers-and-laptops,2026-10-10
+innolux,2026 年 Q1 群創依產品應用營收占比：車用面板 42%、電視 25%、手機及消費 17%、筆電 13%、桌面 3%。,一方稱,https://www.eet-china.com/mp/a494518.html,2026-10-10
+innolux,群創 2026 年 5 月營收月減 2.78%、年增 10.28%；管理層指出記憶體高漲將影響筆電/手機面板。,已查證,https://www.emsodm.com/html/2026/06/12/1781231795905.html,2026-10-10
+mediatek,2025年9月聯發科宣布其旗艦SoC採用台積電2nm（N2P）製程完成設計定案（tape-out），為首批與台積電合作2nm的客戶之一，預期2026年底量產。,已查證,https://www.mediatek.com/zh-tw/press-room/mediatek-develops-chip-utilizing-tsmcs-2nm-process-achieving-milestones-in-performance-and-power-efficiency,2026-10-10
+mediatek,據Canalys，2024年第2季全球智慧手機處理器出貨量市占：聯發科約40%居首，高通約25%，蘋果約16%。,已查證,https://finance.sina.cn/2024-09-03/detail-incmwrzh0147537.d.html,2026-10-10
+mediatek,聯發科在2024年法說會指出OPPO、vivo採用Dimensity 9400的AI手機獲市場高度認可，2024年旗艦SoC收入較前一年成長逾70%、倍增。,已查證,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2024/Quarterly%20Earnings%20Release-2024Q4/Transcript.pdf?hsLang=en,2026-10-10
+mediatek,京元電子投資人簡報將聯發科列為其客戶（標記*），2025年聯發科在全球半導體廠排名第10。,已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf,2026-10-10
+mediatek,有印度媒體報導聯發科除台積電外，亦將部分委外製造分散至Intel Foundry Services與GlobalFoundries，並對印度製造開放。,一方稱,https://techone.scooppunjab.com/taiwanese-mediatek-open-to-get-chips-made-in-india/,2026-10-10
+mediatek,2024年第3季聯發科手機晶片出貨前三大貢獻客戶為小米（約23%）、三星（約21%）、OPPO（約16%）。,一方稱,https://www.smbom.com/news/14437,2026-10-10
+novatek,聯詠官網自稱為全球領先的顯示IC完整方案供應商，是TFT LCD顯示器主要的驅動IC供應商之一。,已查證,https://www.novatek.com.tw/en-global/Home/Index,2026-10-10
+novatek,DIGITIMES報導，2024年聯詠切入Apple iPhone OLED顯示驅動IC（DDI）訂單，瓜分原由韓國LX Semicon獨占的份額。,已查證,https://apps.digitimes.com/news/a20241017PD225/lx-semicon-lgd-novatek-iphone-ddi.html,2026-10-10
+novatek,聯詠官網里程碑揭露其採用TSMC 4nm製程、搭配chiplet先進封裝技術開發HPC/邊緣伺服器ASIC，並推出55nm製程OLED NB DDIC。,已查證,https://www.novatek.com.tw/zh-TW/Milestone/aboutus_milestones,2026-10-10
+novatek,聯詠下游面板客戶涵蓋BOE、TCL CSOT、天馬、AUO、Innolux、Samsung Display、LG Display、Visionox等。,一方稱,https://menfem.com/companies/novatek,2026-10-10
+novatek,分析指出聯詠核心DDIC產品逾五成終端需求來自中國市場，成本優勢仰賴外部晶圓廠產能配置。,一方稱,https://menfem.com/companies/novatek,2026-10-10
+walsin,華新科產品組合涵蓋 MLCC、晶片電阻、薄膜電阻、電感、RF LTCC、天線開關模組、EMI 濾波器。,已查證,https://www.passivecomponent.com/applications/power-supply/,2026-10-10
+walsin,2024 年按金額口徑，華新科全球 MLCC 市占約 3.2%，為台廠第二、全球前七。,一方稱,https://wap.seccw.cn/wap.php/Index/detail/id/50230.html,2026-10-10
+walsin,華新科提供通過 AEC-Q200 認證的車用 MLCC 與薄膜晶片電阻，布局車用電子。,已查證,https://www.passivecomponent.com/applications/power-supply/,2026-10-10
+walsin,華新科為 PC/周邊與電源供應應用提供全系列 MLCC（0201-1812，0.1pF~220uF）。,已查證,https://www.passivecomponent.com/applications/pc-peripheral/,2026-10-10
+compal,"仁寶 2025 年第二季合併營收達新台幣 1,804.43 億元，筆電出貨較上季成長 2%。",已查證,https://www.compal.com/zh-hans/media/280/ren-bao-dian-nao-min-guo-114nian-di-er-ji-ying-yun,2026-10-10
+compal,DIGITIMES 預估 2026 年台灣四大筆電 ODM 出貨：廣達約 4414 萬台、仁寶約 2027 萬台、緯創約 1885 萬台、英業達約 1262 萬台。,一方稱,http://m.toutiao.com/group/7694615384279876134/,2026-10-10
+compal,仁寶 2026 年啟用大溪 AI 伺服器製造中心，強化全球 AI 製造布局。,已查證,https://www.compal.com/en-us/media/343/ren-bao-da-xi-aisi-fu-qi-zhi-zao-zhong-xin-zheng,2026-10-10
+compal,仁寶 2025 年完成波蘭汽車電子新廠，做為歐洲車用供應基地。,已查證,https://www.compal.com/zh-hans/media/277/ren-bao-xuan-bu-bo-lan-qi-che-dian-zi-xin-chang-di,2026-10-10
+compal,仁寶主要品牌客戶包括 Dell、Lenovo 與 Apple(iPad 組裝)。,一方稱,無公開來源，待確認,2026-10-10
+pegatron,和碩 2008 年由華碩策略性分割成立，專注 OEM/ODM 製造業務。,已查證,https://www.pcbasic.com/blog/top_contract_manufacturing_global.html,2026-10-10
+pegatron,和碩為 Apple 在印度的第二大 iPhone 組裝夥伴，其印度廠約占 Apple 印度 iPhone 產出的 10%。,已查證,https://startupnews.fyi/2024/02/02/tata-eyes-jv-with-pegatron-for-setting-up-iphone-assembly-plant-in-tn-2/,2026-10-10
+pegatron,Tata Electronics 與和碩於 2024 年 11 月完成印度 iPhone 廠合資，Tata 持股 60%、和碩保留 40%。,已查證,https://www.forbesindia.com/amp/article/news/tata-group-completes-jv-with-taiwans-pegatron/94636/2,2026-10-10
+pegatron,和碩供應 Tesla Model 3 中控系統，並曾評估在美國設廠服務 Tesla。,一方稱,https://news.metal.com/newscontent/101343828/a-big-expansion-of-production-teslas-demand-for-spare-parts-increases/,2026-10-10
+pegatron,和碩與華碩同屬昔日集團分割，和碩為華碩品牌產品的重要代工/製造夥伴。,已查證,https://taiwan.md/id/economy/pegatron-the-invisible-manufacturing-giant/,2026-10-10
+acer,宏碁 FY2024 稅後淨利新台幣 55.4 億元，每股現金股利 1.7 元。,已查證,https://news.acer.com/acer-reports-fy2024-net-income-of-nt554-billion-and-nt17-cash-dividend-per-share,2026-10-10
+acer,宏碁採『多引擎』策略，持續擴充 PC 以外的新事業引擎。,已查證,https://news.acer.com/acer-reports-fy2024-net-income-of-nt554-billion-and-nt17-cash-dividend-per-share,2026-10-10
+acer,宏碁為下游品牌廠，主要客戶為全球終端消費者與企業，PC 產品多由廣達/仁寶/緯創/英業達等 ODM 代工。,一方稱,無公開來源，待確認,2026-10-10
+quanta,廣達為《財富》全球 500 大，是全球筆記型電腦領導研發設計製造商，也是 AI 伺服器領先方案商。,已查證,https://www.quantatw.com/quanta/english/about/company.aspx,2026-10-10
+quanta,廣達 AI 伺服器營收快速成長，筆電占總銷售比重已降至不到 20%(2026 年報導)。,一方稱,https://t.media/3177453,2026-10-10
+quanta,廣達 2025 年約 70% 的營收預期來自伺服器，且多數伺服器需求來自 AI 應用。,一方稱,https://thedailybrief.zerodha.com/p/from-iphones-to-ai-servers,2026-10-10
+quanta,DIGITIMES 統計廣達 ODM Direct 雲端客戶滲透率：Google 約 45.1%、Meta 約 45%、Microsoft 約 31.1%、Amazon 約 19.6%(2024 年)。,一方稱,https://www.athsinchu.com/post/241231-aiserver,2026-10-10
+quanta,廣達主要客戶涵蓋 Apple、HP、Dell、Lenovo、Microsoft、Google、AWS、Meta、NVIDIA。,一方稱,https://www.aiwiki.ai/wiki/quanta_computer,2026-10-10
+quanta,鴻海與廣達共同包攬了蘋果大部分電腦(Mac)訂單。,已查證,https://www.caixin.com/2023-03-15/102008517.html,2026-10-10
+wistron,緯創 2024 年 3 月完成將 Wistron InfoComm Manufacturing (India) 出售予 Tata Electronics，交易金額 1.308 億美元。,已查證,https://www.wistron.com/en/Newsroom/2024-05-13,2026-10-10
+wistron,緯創董事會 2023 年 10 月通過出售印度 WMMI 100% 間接持股予 Tata Electronics。,已查證,https://www.wistron.com/en/Newsroom/2023-10-27,2026-10-10
+wistron,Tata 收購緯創印度廠後成為首家印度本土 iPhone 製造商。,已查證,https://appleinsider.com/articles/23/10/30/ta-ta-wistron-indian-iphone-operations-go-local,2026-10-10
+wistron,凱基證券估緯創 AI 伺服器營收 2023 年成長 50-100%，2024 年預估再翻倍以上。,一方稱,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/2024/01/wistron_3231-tt_15032024.pdf,2026-10-10
+wistron,緯創被 NVIDIA 列為 AI 工廠/資料中心合作組裝廠之一。,已查證,https://investor.nvidia.com/news/press-release-details/2024/Computer-Industry-Joins-NVIDIA-to-Build-AI-Factories-and-Data-Centers-for-the-Next-Industrial-Revolution/default.aspx,2026-10-10
+inventec,據 2023 年 IDC 數據，全球約每五台伺服器就有一台出自英業達，市占約 20-25%。,已查證,https://ebg.inventec.com/cn/news/%E6%96%B0%E9%97%BB%E4%B8%8E%E5%85%AC%E5%91%8A/2024/67,2026-10-10
+inventec,英業達 2024 年 4 月發表基於 NVIDIA HGX AI 平台的 P8000IG6 伺服器，定位 AI/HPC 工作負載。,已查證,https://ebg.inventec.com/en/news/Press%20Release/2024/81,2026-10-10
+inventec,英業達被 NVIDIA 列為 AI 工廠合作組裝廠(與鴻海、廣達 QCT、緯創等並列)。,已查證,https://investor.nvidia.com/news/press-release-details/2024/Computer-Industry-Joins-NVIDIA-to-Build-AI-Factories-and-Data-Centers-for-the-Next-Industrial-Revolution/default.aspx,2026-10-10
+inventec,傳聞 NVIDIA GB300 訂單份額：鴻海約 40%、廣達約 25%、英業達約 20%，英業達份額較 GB200 時期提升。,一方稱,http://www.hansenfluid.com/dc/inventec.htm,2026-10-10
+inventec,英業達長期為 HPE 與 Dell 伺服器 ODM 代工夥伴。,一方稱,無公開來源，待確認,2026-10-10
+asus,華碩 1989 年成立，以全球最好的主機板、高階 PC、螢幕與顯示卡聞名。,已查證,https://www.asus.com/fi/content/about_asus_history/,2026-10-10
+asus,和碩 2008 年自華碩集團分割，專注代工，與華碩維持密切關係企業與代工夥伴關係。,已查證,https://www.pcbasic.com/blog/top_contract_manufacturing_global.html,2026-10-10
+asus,華碩公布 FY2024 主要供應商名單，涵蓋材料、製造與組裝供應商。,已查證,https://esg.asus.com/files/documents/ASUS_Supplier_List.pdf,2026-10-10
+asus,華碩為典型下游品牌廠，主要客戶為全球終端消費者與企業，直接承受 PC 終端需求與庫存調整循環。,一方稱,無公開來源，待確認,2026-10-10
+foxconn,鴻海是蘋果最大代工合作夥伴，包攬幾乎全部高端 iPhone 訂單與過半 iPad 訂單(2023 年資料)。,已查證,https://www.caixin.com/2023-03-15/102008517.html,2026-10-10
+foxconn,2022 年 11 月鄭州廠因 COVID 防疫措施『產能大幅減少』，蘋果官方警告 iPhone 14 Pro/Pro Max 出貨將受影響。,已查證,https://www.foxconn.com/en-us/press-center/press-releases/latest-news/921,2026-10-10
+foxconn,鄭州廠被稱為『iPhone City』，約承擔全球 80% 的 iPhone 生產。,一方稱,https://www.mymobileindia.com/iphone-16-news-roundup-production-in-full-swing-new-iphone-16-dummies-leaked-in-hands-on-video-korea-to-be-a-launch-country/amp/,2026-10-10
+foxconn,鴻海稱持有全球逾 40% 的 AI 伺服器市場，是 NVIDIA GB200 NVL72 與 GB300 NVL72 架構的主要供應商(2025 年 5 月)。,已查證,https://www.foxconn.com/en-us/press-center/events/foxconn-events/1601,2026-10-10
+foxconn,鴻海印度 Chennai 廠為印度最大 iPhone 出口基地，約占印度 iPhone 出口一半，2024 年印度組裝約 1200 萬支 iPhone。,已查證,https://fortune.com/asia/2024/10/29/apple-ships-6-billion-of-iphones-from-india-in-big-china-shift/,2026-10-10
+foxconn,截至 2024 年 3 月的會計年度，鴻海與和碩分別組裝了印度約 67% 與 17% 的 iPhone。,一方稱,https://www.phonearena.com/news/apple-foxconn-save-up-to-50-million-per-year_id160866,2026-10-10

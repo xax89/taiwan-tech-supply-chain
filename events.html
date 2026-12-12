@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102330">
+  <title>政策與事件｜全球科技硬體產業圖鑑</title>
+  <meta name="description" content="出口管制、關稅、產業政策、地緣政治、疫情、天災與供給瓶頸的時間軸，每則附原始來源。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102330'/%3E%3Cpath d='M8 22V10h3v9h9v3z' fill='%23f0c26b'/%3E%3Ccircle cx='22' cy='10' r='2.6' fill='%23f0c26b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top" data-page="events.html" data-updated="2026-12-13">
+<header id="site-header"></header>
+<main id="content">
+<div class="hero"><div class="shell">
+  <div class="kicker">政策與事件</div>
+  <h1>改變產業的政策與事件</h1>
+  <p>從關稅、出口管制到天災與供給瓶頸，按時間排列。每則事件標出類型、涉及的國家與價值鏈環節，並附原始文件或報導。</p>
+</div></div>
+<div class="shell">
+  <section class="page-section">
+    <div class="callout">
+      <h3>讀一項政策時，可以先問三個問題</h3>
+      <p><b>交易對象</b>：直接客戶、製造地點與最終使用者是誰？各自是否在規則的適用範圍？<b>產品與用途</b>：產品怎麼分類？對晶片性能、設計工具、製程設備或材料有哪些明定門檻？<b>觀察日期</b>：區分發布、生效與過渡期，用當時可取得的公司資料核對。</p>
+      <p class="small">例如同一輪美國出口管制，設計公司要檢查晶片與客戶，代工廠還要檢查設備、製程與交易角色。</p>
+    </div>
+    <div class="filters" id="fType"><span class="label">類型</span></div>
+    <div class="filters" id="fRegion"><span class="label">國家／區域</span></div>
+    <div class="filters"><span class="label">排序</span><button class="chip" id="sortBtn" aria-pressed="false">由舊到新</button><span class="small" id="count"></span></div>
+    <ol class="timeline" id="timeline"><li class="loading">載入中…</li></ol>
+  </section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var S = Site, all = [], segName = {}, fType = "全部", fRegion = "全部", newestFirst = false;
+  function chips(id, values, onPick){
+    var box = document.getElementById(id);
+    ["全部"].concat(values).forEach(function(v){
+      var b = document.createElement("button");
+      b.className = "chip"; b.textContent = v; b.setAttribute("aria-pressed", v === "全部");
+      b.onclick = function(){ box.querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); onPick(v); };
+      box.appendChild(b);
+    });
+  }
+  function render(){
+    var rows = all.filter(function(e){
+      return (fType === "全部" || e.type === fType) && (fRegion === "全部" || S.list(e.regions).indexOf(fRegion) > -1);
+    });
+    if (newestFirst) rows = rows.slice().reverse();
+    document.getElementById("count").textContent = "　顯示 " + rows.length + " / " + all.length + " 則";
+    var html = "", year = "";
+    rows.forEach(function(e){
+      var y = e.sort.slice(0,4);
+      if (y !== year) { html += '<li class="year-mark">'+y+'</li>'; year = y; }
+      var segs = S.list(e.segments).map(function(id){ return segName[id] ? '<a href="value-chain.html#seg-'+id+'">'+S.esc(segName[id])+'</a>' : ''; }).filter(Boolean).join("、");
+      html += '<li id="'+e.id+'"><div class="when">'+S.esc(e.date_label)+'</div><h3>'+S.esc(e.title)+'</h3>' +
+        '<div class="tags"><span class="tag">'+S.esc(e.type)+'</span>' + S.list(e.regions).map(function(r){ return '<span class="tag">'+S.esc(r)+'</span>'; }).join("") + S.verifiedTag(e.verified) + '</div>' +
+        '<div class="body">' + (e.summary ? '<p style="margin-top:.5rem">'+S.esc(e.summary)+'</p>' : '') +
+        ((e.impact || e.response || segs) ? '<dl>' + (e.impact ? '<dt>影響</dt><dd>'+S.esc(e.impact)+'</dd>' : '') + (e.response ? '<dt>企業因應</dt><dd>'+S.esc(e.response)+'</dd>' : '') + (segs ? '<dt>相關環節</dt><dd>'+segs+'</dd>' : '') + '</dl>' : '') +
+        '<p class="source-line">來源：'+S.sources(e.sources)+'</p></div></li>';
+    });
+    document.getElementById("timeline").innerHTML = html || '<li>沒有符合條件的事件。</li>';
+  }
+  S.loadAll(["events","segments","regions"]).then(function(d){
+    d.segments.forEach(function(s){ segName[s.id] = s.name; });
+    all = d.events.slice().sort(function(a,b){ return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; });
+    var types = []; all.forEach(function(e){ if (types.indexOf(e.type) < 0) types.push(e.type); });
+    chips("fType", types.sort(), function(v){ fType = v; render(); });
+    chips("fRegion", ["全球"].concat(d.regions.map(function(r){ return r.id; })), function(v){ fRegion = v; render(); });
+    document.getElementById("sortBtn").onclick = function(){ newestFirst = !newestFirst; this.textContent = newestFirst ? "由新到舊" : "由舊到新"; render(); };
+    render();
+    if (location.hash) { var t = document.querySelector(location.hash); if (t) { t.scrollIntoView(); t.style.background = "#fff6df"; } }
+  }).catch(function(e){ document.getElementById("timeline").innerHTML = '<li class="error">'+e.message+'</li>'; });
+})();
+</script>
+</body>
+</html>

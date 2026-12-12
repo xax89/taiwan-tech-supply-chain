@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102330">
+  <title>名詞表｜全球科技硬體產業圖鑑</title>
+  <meta name="description" content="科技硬體產業常見名詞：EDA、Foundry、OSAT、HBM、CoWoS、EMS、ODM、實體清單、FDPR 等。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102330'/%3E%3Cpath d='M8 22V10h3v9h9v3z' fill='%23f0c26b'/%3E%3Ccircle cx='22' cy='10' r='2.6' fill='%23f0c26b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top" data-page="glossary.html" data-updated="2026-12-13">
+<header id="site-header"></header>
+<main id="content">
+<div class="hero"><div class="shell">
+  <div class="kicker">名詞表</div>
+  <h1>產業常見名詞</h1>
+  <p>看產業報告與新聞時常遇到的縮寫和術語。每個名詞連到相關的價值鏈環節。</p>
+</div></div>
+<div class="shell">
+  <section class="page-section">
+    <div class="filters"><input class="search" id="q" type="search" placeholder="搜尋名詞或說明…" aria-label="搜尋名詞"><span class="small" id="count"></span></div>
+    <dl class="gloss" id="gloss"><p class="loading">載入中…</p></dl>
+  </section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var S = Site, rows = [], segName = {};
+  function render(){
+    var q = document.getElementById("q").value.trim().toLowerCase();
+    var r = rows.filter(function(g){ return !q || [g.key, g.term, g.en, g.definition].join(" ").toLowerCase().indexOf(q) > -1; });
+    document.getElementById("count").textContent = "　" + r.length + " 個名詞";
+    document.getElementById("gloss").innerHTML = r.map(function(g){
+      return '<div id="g-'+S.esc(g.key)+'"><dt>'+S.esc(g.term)+'<span class="en">'+S.esc(g.en)+'</span></dt><dd>'+S.esc(g.definition) +
+        (segName[g.segment_id] ? ' <a class="small" href="value-chain.html#seg-'+g.segment_id+'">→ '+S.esc(segName[g.segment_id])+'</a>' : '') + '</dd></div>';
+    }).join("");
+  }
+  S.loadAll(["glossary","segments"]).then(function(d){
+    d.segments.forEach(function(s){ segName[s.id] = s.name; });
+    rows = d.glossary;
+    document.getElementById("q").oninput = render;
+    render();
+  }).catch(function(e){ document.getElementById("gloss").innerHTML = '<p class="error">'+e.message+'</p>'; });
+})();
+</script>
+</body>
+</html>

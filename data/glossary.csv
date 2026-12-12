@@ -1,0 +1,27 @@
+﻿key,term,en,definition,segment_id
+EDA,電子設計自動化,Electronic Design Automation,設計、模擬與驗證晶片用的軟體工具。,eda-ip
+矽智財,矽智財（IP）,Semiconductor IP,可授權給其他公司重複使用的電路設計模組，例如處理器核心、高速介面。,eda-ip
+Fabless,無晶圓廠設計公司,Fabless,只做晶片設計、製造委外給晶圓代工廠的商業模式。,ic-design
+Foundry,晶圓代工,Foundry,替其他公司製造晶片、本身不推出自有品牌晶片的商業模式。,foundry
+IDM,整合元件製造商,Integrated Device Manufacturer,從設計到製造（有時含封測）都自己做的公司。,foundry
+製程節點,製程節點,Process node,製程世代的代號（如 7 奈米、3 奈米）。現在多為命名慣例，不等於電路的實際線寬。,foundry
+成熟製程,成熟製程／先進製程,Mature / leading-edge node,相對的分類，常以 28 奈米為分界，但各機構定義不一，引用時要看原始定義。,foundry
+DRAM,動態隨機存取記憶體,DRAM,斷電後資料會消失、用來暫存運算資料的記憶體。,memory
+NAND,NAND 快閃記憶體,NAND Flash,斷電後資料仍保存的記憶體，用於固態硬碟、手機儲存。,memory
+HBM,高頻寬記憶體,High Bandwidth Memory,把多層 DRAM 垂直堆疊、緊鄰處理器封裝的記憶體，主要用於 AI 加速器。,memory
+OSAT,委外封裝測試,Outsourced Semiconductor Assembly and Test,專門替他人做晶片封裝與測試的公司。,osat
+先進封裝,先進封裝,Advanced packaging,把多顆晶片以高密度方式整合在同一封裝內的技術，例如 2.5D、3D 封裝。,osat
+CoWoS,CoWoS,Chip on Wafer on Substrate,台積電的 2.5D 先進封裝技術，把處理器與 HBM 並排放在中介層上，再接到載板。,osat
+ABF 載板,ABF 載板,ABF substrate,以味之素增層膜（ABF）為絕緣材料的 IC 載板，多用於高效能處理器。,pcb
+MLCC,積層陶瓷電容,Multi-Layer Ceramic Capacitor,用量最大的被動元件之一，幾乎所有電子產品都會用到。,passive
+PMIC,電源管理 IC,Power Management IC,負責電壓轉換、分配與保護的晶片。,ic-design
+EMS,電子製造服務,Electronics Manufacturing Services,依品牌提供的設計，代為採購零件並組裝產品。,ems
+ODM,原廠委託設計製造,Original Design Manufacturer,代工廠同時負責產品設計與製造，品牌再貼牌銷售。,ems
+CSP,雲端服務供應商,Cloud Service Provider,經營大型資料中心、提供雲端運算的公司（如 AWS、Microsoft、Google），常稱 hyperscaler。,brand
+WSTS,世界半導體貿易統計組織,World Semiconductor Trade Statistics,彙整會員公司出貨資料，發布全球半導體銷售統計與預測。,
+EAR,出口管理規則,Export Administration Regulations,美國商務部產業安全局（BIS）主管的出口管制法規。,
+BIS,產業安全局,Bureau of Industry and Security,美國商務部轄下，負責出口管制的機關。,
+實體清單,實體清單,Entity List,美國 BIS 公布的名單；出口受 EAR 管轄的物項給名單上的對象，須事先申請許可。,
+FDPR,外國直接產品規則,Foreign Direct Product Rule,在美國境外製造、但直接使用特定美國技術或設備生產的產品，也可能受 EAR 管轄。,
+301 關稅,301 關稅,Section 301 tariffs,依美國《1974 年貿易法》第 301 條，針對被認定不公平的貿易做法課徵的關稅。,
+232 條款,232 條款,Section 232,依美國《1962 年貿易擴張法》第 232 條，以國家安全為由調整特定產品進口。,
