@@ -11,6 +11,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .policy-dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr)); list-style: none; gap: .65rem; padding: 0; margin: .75rem 0 1rem; }
+    .policy-dates li { border-top: 3px solid var(--link); padding: .5rem .65rem; background: var(--soft); }
+    .policy-dates time, .policy-dates strong { display: block; }
+    .policy-dates time { color: var(--muted); font: 600 .82rem/1.6 var(--sans); font-variant-numeric: tabular-nums; }
+    .policy-dates span { font-size: .9rem; }
+    @media (max-width: 540px) {
+      .policy-dates { grid-template-columns: 1fr; gap: .35rem; }
+      .policy-dates li { border-top: 0; border-left: 3px solid var(--link); }
+    }
+  </style>
 </head>
 <body id="top" data-page="events.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -29,7 +40,8 @@
     </div>
     <div class="filters" id="fType"><span class="label">類型</span></div>
     <div class="filters" id="fRegion"><span class="label">國家／區域</span></div>
-    <div class="filters"><span class="label">排序</span><button class="chip" id="sortBtn" aria-pressed="false">由舊到新</button><span class="small" id="count"></span></div>
+    <div class="filters" id="policy-dates"><span class="label">日期對照</span><button class="chip" id="datesBtn" aria-pressed="false">只看已拆解日期的政策</button></div>
+    <div class="filters"><span class="label">排序</span><button class="chip" id="sortBtn" aria-pressed="false">由舊到新</button><span class="small" id="count" aria-live="polite"></span></div>
     <ol class="timeline" id="timeline"><li class="loading">載入中…</li></ol>
   </section>
 </div>
@@ -38,7 +50,7 @@
 <script src="assets/site.js"></script>
 <script>
 (function(){
-  var S = Site, all = [], segName = {}, fType = "全部", fRegion = "全部", newestFirst = false;
+  var S = Site, all = [], segName = {}, fType = "全部", fRegion = "全部", newestFirst = false, datesOnly = false;
   function chips(id, values, onPick){
     var box = document.getElementById(id);
     ["全部"].concat(values).forEach(function(v){
@@ -48,9 +60,18 @@
       box.appendChild(b);
     });
   }
+  function policyDates(event) {
+    if (!event.policy_dates) return "";
+    var steps = S.list(event.policy_dates).map(function(entry) {
+      var fields = entry.split("|");
+      if (fields.length !== 3 || !/^\d{4}-\d{2}-\d{2}$/.test(fields[0])) return "";
+      return '<li><time datetime="'+fields[0]+'">'+fields[0]+'</time><strong>'+S.esc(fields[1])+'</strong><span>'+S.esc(fields[2])+'</span></li>';
+    }).join("");
+    return steps ? '<ol class="policy-dates" aria-label="公告、生效與相關日期">'+steps+'</ol>' : "";
+  }
   function render(){
     var rows = all.filter(function(e){
-      return (fType === "全部" || e.type === fType) && (fRegion === "全部" || S.list(e.regions).indexOf(fRegion) > -1);
+      return (fType === "全部" || e.type === fType) && (fRegion === "全部" || S.list(e.regions).indexOf(fRegion) > -1) && (!datesOnly || e.policy_dates);
     });
     if (newestFirst) rows = rows.slice().reverse();
     document.getElementById("count").textContent = "　顯示 " + rows.length + " / " + all.length + " 則";
@@ -61,8 +82,9 @@
       var segs = S.list(e.segments).map(function(id){ return segName[id] ? '<a href="value-chain.html#seg-'+id+'">'+S.esc(segName[id])+'</a>' : ''; }).filter(Boolean).join("、");
       html += '<li id="'+e.id+'"><div class="when">'+S.esc(e.date_label)+'</div><h3>'+S.esc(e.title)+'</h3>' +
         '<div class="tags"><span class="tag">'+S.esc(e.type)+'</span>' + S.list(e.regions).map(function(r){ return '<span class="tag">'+S.esc(r)+'</span>'; }).join("") + S.verifiedTag(e.verified) + '</div>' +
-        '<div class="body">' + (e.summary ? '<p style="margin-top:.5rem">'+S.esc(e.summary)+'</p>' : '') +
+        '<div class="body">' + (e.summary ? '<p style="margin-top:.5rem">'+S.esc(e.summary)+'</p>' : '') + policyDates(e) +
         ((e.impact || e.response || segs) ? '<dl>' + (e.impact ? '<dt>影響</dt><dd>'+S.esc(e.impact)+'</dd>' : '') + (e.response ? '<dt>企業因應</dt><dd>'+S.esc(e.response)+'</dd>' : '') + (segs ? '<dt>相關環節</dt><dd>'+segs+'</dd>' : '') + '</dl>' : '') +
+        (e.company_evidence ? '<p><b>企業曝險待核</b>　'+S.esc(e.company_evidence)+'</p>' : '') +
         '<p class="source-line">來源：'+S.sources(e.sources)+'</p></div></li>';
     });
     document.getElementById("timeline").innerHTML = html || '<li>沒有符合條件的事件。</li>';
@@ -73,9 +95,19 @@
     var types = []; all.forEach(function(e){ if (types.indexOf(e.type) < 0) types.push(e.type); });
     chips("fType", types.sort(), function(v){ fType = v; render(); });
     chips("fRegion", ["全球"].concat(d.regions.map(function(r){ return r.id; })), function(v){ fRegion = v; render(); });
-    document.getElementById("sortBtn").onclick = function(){ newestFirst = !newestFirst; this.textContent = newestFirst ? "由新到舊" : "由舊到新"; render(); };
+    document.getElementById("datesBtn").onclick = function(){
+      datesOnly = !datesOnly;
+      this.setAttribute("aria-pressed", datesOnly);
+      render();
+    };
+    document.getElementById("sortBtn").onclick = function(){
+      newestFirst = !newestFirst;
+      this.setAttribute("aria-pressed", newestFirst);
+      this.textContent = newestFirst ? "由新到舊" : "由舊到新";
+      render();
+    };
     render();
-    if (location.hash) { var t = document.querySelector(location.hash); if (t) { t.scrollIntoView(); t.style.background = "#fff6df"; } }
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); t.style.background = "#fff6df"; } }
   }).catch(function(e){ document.getElementById("timeline").innerHTML = '<li class="error">'+e.message+'</li>'; });
 })();
 </script>

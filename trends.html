@@ -10,35 +10,55 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
 </head>
 <body id="top" data-page="trends.html" data-updated="2026-12-13">
 <header id="site-header"></header>
 <main id="content">
 <div class="hero"><div class="shell">
   <div class="kicker">趨勢與觀察</div>
-  <h1>跨公司看到的共同模式</h1>
-  <p>把散在各公司、各事件裡的觀察收在一起。每則觀察標出涉及的公司，點公司名稱可看詳細資料。</p>
+  <h1>從公司揭露看產業趨勢</h1>
+  <p>從客戶集中、產能布局到 AI 需求，逐題對照財報、法說與政策原文。各則標出資料期間，並列出仍需哪些證據才能回答下一個問題。</p>
 </div></div>
 <div class="shell">
   <section class="page-section">
-    <div class="grid" id="themes" style="grid-template-columns:repeat(auto-fill,minmax(21rem,1fr))"><p class="loading">載入中…</p></div>
-    <div class="todo" style="margin-top:1.4rem"><b>新增觀察或趨勢專題</b>　在 <code>data/themes.csv</code> 新增一列：<code>topic</code> 標題、<code>note</code> 內容（可用連結）、<code>companies</code> 填公司代號，用「；」分隔。篇幅較長的專題可以另開一頁。</div>
+    <h2>觀察題目</h2>
+    <p>「延伸查閱」列出可繼續比較的公司。每則實際引用的企業或機構，以及觀察涵蓋的期間，見標題下方。</p>
+    <div id="themes" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));margin-top:1.2rem">
+      <p class="loading" role="status">載入觀察資料中…</p>
+    </div>
   </section>
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261213-map"></script>
 <script>
 (function(){
   var S = Site;
-  S.loadAll(["themes","companies"]).then(function(d){
-    var byId = {}; d.companies.forEach(function(c){ byId[c.id] = c; });
-    document.getElementById("themes").innerHTML = d.themes.map(function(t){
-      return '<div class="card"><h3>'+S.esc(t.topic)+'</h3><div class="prose" style="font-size:.94rem">'+S.md(t.note)+'</div><ul class="mini-list" style="margin-top:.7rem">' +
-        S.list(t.companies).map(function(id){ return byId[id] ? '<li><a href="companies.html#c-'+id+'">'+S.esc(byId[id].name_zh)+'</a></li>' : ''; }).join("") + '</ul></div>';
+  var container = document.getElementById("themes");
+
+  function renderTheme(theme, companies) {
+    var links = S.list(theme.companies).filter(function(id) {
+      return companies.has(id);
+    }).map(function(id) {
+      return '<li>' + S.companyLink(companies.get(id)) + '</li>';
     }).join("");
-  }).catch(function(e){ document.getElementById("themes").innerHTML = '<p class="error">'+e.message+'</p>'; });
+
+    return '<article class="card"><h3>' + S.esc(theme.topic) + '</h3>' +
+      (theme.period ? '<p class="small">' + S.esc(theme.period) + '</p>' : '') +
+      '<div class="prose">' + S.md(theme.note) + '</div>' +
+      (theme.sources ? '<p><strong>原始來源</strong> ' + S.sources(theme.sources) + '</p>' : '') +
+      (theme.question ? '<p><strong>待查問題</strong> ' + S.esc(theme.question) + '</p>' : '') +
+      (links ? '<p><strong>延伸查閱</strong></p><ul class="mini-list">' + links + '</ul>' : '') +
+      '</article>';
+  }
+
+  S.loadAll(["themes","companies"]).then(function(data) {
+    var companies = new Map(data.companies.map(function(company) { return [company.id, company]; }));
+    container.innerHTML = data.themes.map(function(theme) { return renderTheme(theme, companies); }).join("");
+  }).catch(function() {
+    container.innerHTML = '<p class="error">觀察資料暫時無法載入，可直接閱讀 <a href="data/themes.csv">趨勢資料表</a>。</p>';
+  });
 })();
 </script>
 </body>

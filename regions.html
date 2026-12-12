@@ -10,7 +10,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
+  <link rel="stylesheet" href="assets/region-map.css">
+  <style>
+    .capacity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; margin:1rem 0; }
+    .capacity-grid figure { margin:0; padding:.8rem 1rem; border:1px solid var(--line); border-radius:6px; background:var(--card); }
+    .capacity-grid figcaption { color:var(--ink); font-size:1rem; font-weight:700; }
+    .capacity-grid ul { list-style:none; padding:0; }
+    .capacity-grid li { display:grid; grid-template-columns:2.4rem 1fr 3rem; gap:.5rem; align-items:center; padding:.23rem 0; }
+    .capacity-grid .track { background:var(--soft); height:.7rem; border-radius:.2rem; overflow:hidden; }
+    .capacity-grid .bar { display:block; height:100%; background:var(--link); }
+    .capacity-grid .quantity { text-align:right; font-variant-numeric:tabular-nums; }
+  </style>
 </head>
 <body id="top" data-page="regions.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -18,20 +29,68 @@
 <div class="hero"><div class="shell">
   <div class="kicker">國家與區域</div>
   <h1>各國在全球分工中的位置</h1>
-  <p>每個國家或區域整理強項環節、代表公司與產業政策；相關事件與本站收錄的公司會自動帶入。</p>
+  <p>從晶圓廠的位置、公司的分工與政府投資，看七個國家及區域如何參與同一條供應鏈。</p>
 </div></div>
+<section class="shell page-section" id="industry-atlas" aria-labelledby="atlas-title">
+  <h2 id="atlas-title">全球硬體產業分工地圖</h2>
+  <p class="lead">點選地圖上的國家或下方的產業環節，可查看當地代表企業、製造據點與投資計畫。</p>
+  <div class="atlas-layout">
+    <figure aria-label="全球產業分工地圖">
+      <svg id="industry-map" viewBox="0 0 950 423" role="group" aria-labelledby="map-title map-desc">
+        <title id="map-title">十個國家的科技硬體分工</title>
+        <desc id="map-desc">亮色顯示本站有案例的國家，圓點可選取國家。下方國家清單提供相同的選擇。</desc>
+      </svg>
+    </figure>
+    <div id="atlas-selected" aria-live="polite" aria-atomic="true">
+      <h3 id="atlas-name">台灣</h3>
+      <p id="atlas-role">晶片設計與晶圓代工</p>
+      <p id="atlas-detail">聯發科設計系統單晶片，台積電承接受託製造。</p>
+      <a id="atlas-link" href="#r-台灣">查看台灣的企業、政策與來源 →</a>
+    </div>
+  </div>
+  <div class="atlas-choices" id="atlas-choices" role="group" aria-label="按國家及產業環節選擇"></div>
+  <p class="source-line">分工摘要取自本頁七個區域的資料與來源。歐洲標示荷蘭及德國，東南亞標示新加坡及馬來西亞。底圖採 <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth 1:110m 國界</a>，小國以圓點定位。</p>
+</section>
 <div class="shell layout">
-  <nav class="toc" aria-label="本頁目錄" id="toc"><h2>本頁目錄</h2></nav>
-  <article id="regions"><p class="loading">載入中…</p></article>
+  <nav class="toc" aria-label="本頁目錄" id="toc"><h2>本頁目錄</h2><a href="#industry-atlas">產業分工地圖</a><a href="#wafer-capacity">晶圓產能比較</a></nav>
+  <article>
+    <section class="page-section" id="wafer-capacity" aria-labelledby="capacity-title">
+      <h2 id="capacity-title">同是晶圓製造，哪些地方生產哪些晶片？</h2>
+      <p>OECD 依晶圓廠所在地估計營運中產能。台灣在先進邏輯居首，南韓在商品記憶體居首。下圖列出各類別前三名，兩圖使用相同刻度，單位為每月百萬片 8 吋等值晶圓。</p>
+      <div class="capacity-grid" id="capacity-comparison"></div>
+      <p class="small">先進邏輯採報告的 20 奈米以下（不含 20）定義，商品記憶體包含 DRAM 與 NAND。多用途晶圓廠會在各適用類別計入整座廠的產能，跨類加總會重複計數。數值衡量可投產能力，實際產量還受設備利用率影響。</p>
+      <p class="source-line"><a href="https://www.oecd.org/en/publications/the-chip-landscape_02dbd028-en/full-report/component-6.html">OECD（2025），The Chip Landscape，圖 4 與方法說明</a> · <a href="data/regions.csv">下載區域資料與圖表數值（CSV）</a></p>
+    </section>
+    <div id="regions"><p class="loading">載入中…</p></div>
+  </article>
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261213-map"></script>
+<script src="assets/region-map-geometry.js"></script>
+<script src="assets/region-map.js"></script>
 <script>
 (function(){
   var S = Site;
   S.loadAll(["regions","events","companies"]).then(function(d){
     document.getElementById("toc").insertAdjacentHTML("beforeend", d.regions.map(function(r){ return '<a href="#r-'+r.id+'">'+S.esc(r.name)+'</a>'; }).join(""));
+    var series = [
+      { key: "oecd_2025_logic_top3", label: "先進邏輯" },
+      { key: "oecd_2025_memory_top3", label: "商品記憶體" }
+    ];
+    var maximum = Math.ceil(Math.max.apply(null, d.regions.map(function(r){
+      return Math.max(Number(r.oecd_2025_logic_top3), Number(r.oecd_2025_memory_top3));
+    })));
+    document.getElementById("capacity-comparison").innerHTML = series.map(function(group) {
+      var rows = d.regions.filter(function(r){ return r[group.key] !== ""; })
+        .sort(function(a,b){ return Number(b[group.key]) - Number(a[group.key]); });
+      return '<figure><figcaption>'+group.label+'</figcaption><ul>' + rows.map(function(r){
+        var value = Number(r[group.key]);
+        return '<li><a href="#r-'+S.esc(r.id)+'">'+S.esc(r.name)+'</a>' +
+          '<span class="track" aria-hidden="true"><span class="bar" style="width:'+100*value/maximum+'%"></span></span>' +
+          '<span class="quantity">'+value.toFixed(2)+'</span></li>';
+      }).join("")+'</ul></figure>';
+    }).join("");
     var missing;
     function field(label, v, col){ if (!v) { missing.push([label, col]); return ""; } return '<dt>'+label+'</dt><dd>'+S.md(v)+'</dd>'; }
     document.getElementById("regions").innerHTML = d.regions.map(function(r){
@@ -42,14 +101,19 @@
         field("強項環節", r.strengths, "strengths") +
         field("代表公司", r.key_companies, "key_companies") +
         field("產業政策", r.policies, "policies") +
-        (cos.length ? '<dt>本站收錄公司</dt><dd><ul class="mini-list">'+cos.map(function(c){ return '<li><a href="companies.html#c-'+c.id+'">'+S.esc(c.name_zh)+'</a></li>'; }).join("")+'</ul></dd>' : '') +
+        (cos.length ? '<dt>本站收錄公司</dt><dd><ul class="mini-list">'+cos.map(function(c){ return '<li>'+S.companyLink(c)+'</li>'; }).join("")+'</ul></dd>' : '') +
         '<dt>相關事件</dt><dd>'+(evs.length ? '<ul class="event-links">'+evs.map(function(e){ return '<li><span class="d">'+S.esc(e.date_label)+'</span><a href="events.html#'+e.id+'">'+S.esc(e.title)+'</a></li>'; }).join("")+'</ul>' : '<span class="small">尚無</span>')+'</dd>' +
         (r.notes ? '<dt>補充</dt><dd>'+S.md(r.notes)+'</dd>' : '') +
         (missing.length ? '<dt>待補</dt><dd><div class="todo">' + missing.map(function(m){ return '<b>'+m[0]+'</b>'; }).join("、") + '　<span class="small">（填在 <code>data/regions.csv</code> 的 ' + missing.map(function(m){ return '<code>'+m[1]+'</code>'; }).join("、") + ' 欄）</span></div></dd>' : '') +
         '</dl></section>';
     }).join("");
-    if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
-  }).catch(function(e){ document.getElementById("regions").innerHTML = '<p class="error">'+e.message+'</p>'; });
+    if (location.hash) {
+      var id = location.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { /* A literal percent sign is valid in an ID. */ }
+      var target = document.getElementById(id);
+      if (target) target.scrollIntoView();
+    }
+  }).catch(function(e){ document.getElementById("regions").innerHTML = '<p class="error">'+S.esc(e.message)+'</p>'; });
 })();
 </script>
 </body>

@@ -1,0 +1,274 @@
+{
+  "vis": {
+    "file": "vis.png",
+    "website": "https://www.vis.com.tw",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/5347.TWO.png",
+    "kind": "公司標誌"
+  },
+  "psmc": {
+    "file": "psmc.png",
+    "website": "https://www.powerchip.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/6770.TW.png",
+    "kind": "公司標誌"
+  },
+  "nanya": {
+    "file": "nanya.png",
+    "website": "https://www.nanya.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2408.TW.png",
+    "kind": "公司標誌"
+  },
+  "tsmc": {
+    "file": "tsmc.png",
+    "website": "https://www.tsmc.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/TSM.png",
+    "kind": "公司標誌"
+  },
+  "umc": {
+    "file": "umc.png",
+    "website": "https://www.umc.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/UMC.png",
+    "kind": "公司標誌"
+  },
+  "winbond": {
+    "file": "winbond.png",
+    "website": "https://www.winbond.com",
+    "source": "https://www.google.com/s2/favicons?domain=www.winbond.com&sz=128",
+    "kind": "官網圖示"
+  },
+  "liteon": {
+    "file": "liteon.png",
+    "website": "https://www.liteon.com",
+    "source": "https://www.liteon.com/templates/default/images/common/liteon-logo.svg",
+    "kind": "公司標誌"
+  },
+  "auo": {
+    "file": "auo.png",
+    "website": "https://www.auo.com",
+    "source": "https://www.google.com/s2/favicons?domain=www.auo.com&sz=128",
+    "kind": "官網圖示"
+  },
+  "delta": {
+    "file": "delta.png",
+    "website": "https://www.deltaww.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2308.TW.png",
+    "kind": "公司標誌"
+  },
+  "yageo": {
+    "file": "yageo.png",
+    "website": "https://www.yageo.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2327.TW.png",
+    "kind": "公司標誌"
+  },
+  "largan": {
+    "file": "largan.png",
+    "website": "https://www.largan.com.tw",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/3008.TW.png",
+    "kind": "公司標誌"
+  },
+  "ase": {
+    "file": "ase.png",
+    "website": "https://www.aseglobal.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/ASX.png",
+    "kind": "公司標誌"
+  },
+  "realtek": {
+    "file": "realtek.png",
+    "website": "https://www.realtek.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2379.TW.png",
+    "kind": "公司標誌"
+  },
+  "innolux": {
+    "file": "innolux.png",
+    "website": "https://www.innolux.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/3481.TW.png",
+    "kind": "公司標誌"
+  },
+  "mediatek": {
+    "file": "mediatek.png",
+    "website": "https://www.mediatek.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2454.TW.png",
+    "kind": "公司標誌"
+  },
+  "novatek": {
+    "file": "novatek.png",
+    "website": "https://www.novatek.com.tw",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/3034.TW.png",
+    "kind": "公司標誌"
+  },
+  "compal": {
+    "file": "compal.png",
+    "website": "https://www.compal.com",
+    "source": "https://www.google.com/s2/favicons?domain=www.compal.com&sz=128",
+    "kind": "官網圖示"
+  },
+  "pegatron": {
+    "file": "pegatron.png",
+    "website": "https://www.pegatroncorp.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/4938.TW.png",
+    "kind": "公司標誌"
+  },
+  "acer": {
+    "file": "acer.png",
+    "website": "https://www.acer.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2353.TW.png",
+    "kind": "公司標誌"
+  },
+  "quanta": {
+    "file": "quanta.png",
+    "website": "https://www.quantatw.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2382.TW.png",
+    "kind": "公司標誌"
+  },
+  "wistron": {
+    "file": "wistron.png",
+    "website": "https://www.wistron.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/3231.TW.png",
+    "kind": "公司標誌"
+  },
+  "inventec": {
+    "file": "inventec.png",
+    "website": "https://www.inventec.com",
+    "source": "https://www.google.com/s2/favicons?domain=www.inventec.com&sz=128",
+    "kind": "官網圖示"
+  },
+  "asus": {
+    "file": "asus.png",
+    "website": "https://www.asus.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2357.TW.png",
+    "kind": "公司標誌"
+  },
+  "foxconn": {
+    "file": "foxconn.png",
+    "website": "https://www.foxconn.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/2317.TW.png",
+    "kind": "公司標誌"
+  },
+  "ememory": {
+    "file": "ememory.png",
+    "website": "https://www.ememory.com.tw",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/3529.TWO.png",
+    "kind": "公司標誌"
+  },
+  "gptc": {
+    "file": "gptc.png",
+    "website": "https://www.gptc.com.tw",
+    "source": "https://www.google.com/s2/favicons?domain=www.gptc.com.tw&sz=128",
+    "kind": "官網圖示"
+  },
+  "globalwafers": {
+    "file": "globalwafers.png",
+    "website": "https://www.sas-globalwafers.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/6488.TWO.png",
+    "kind": "公司標誌"
+  },
+  "nanya-pcb": {
+    "file": "nanya-pcb.png",
+    "website": "https://www.nanyapcb.com.tw",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/8046.TW.png",
+    "kind": "公司標誌"
+  },
+  "amd": {
+    "file": "amd.png",
+    "website": "https://www.amd.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/AMD.png",
+    "kind": "公司標誌"
+  },
+  "apple": {
+    "file": "apple.png",
+    "website": "https://www.apple.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/AAPL.png",
+    "kind": "公司標誌"
+  },
+  "broadcom": {
+    "file": "broadcom.png",
+    "website": "https://www.broadcom.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/AVGO.png",
+    "kind": "公司標誌"
+  },
+  "dell": {
+    "file": "dell.png",
+    "website": "https://www.dell.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/DELL.png",
+    "kind": "公司標誌"
+  },
+  "google": {
+    "file": "google.png",
+    "website": "https://www.google.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/GOOG.png",
+    "kind": "公司標誌"
+  },
+  "hpe": {
+    "file": "hpe.png",
+    "website": "https://www.hpe.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/HPE.png",
+    "kind": "公司標誌"
+  },
+  "intel": {
+    "file": "intel.png",
+    "website": "https://www.intel.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/INTC.png",
+    "kind": "公司標誌"
+  },
+  "lenovo": {
+    "file": "lenovo.png",
+    "website": "https://www.lenovo.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/0992.HK.png",
+    "kind": "公司標誌"
+  },
+  "meta": {
+    "file": "meta.png",
+    "website": "https://about.meta.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/META.png",
+    "kind": "公司標誌"
+  },
+  "microsoft": {
+    "file": "microsoft.png",
+    "website": "https://www.microsoft.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/MSFT.png",
+    "kind": "公司標誌"
+  },
+  "nvidia": {
+    "file": "nvidia.png",
+    "website": "https://www.nvidia.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/NVDA.png",
+    "kind": "公司標誌"
+  },
+  "qualcomm": {
+    "file": "qualcomm.png",
+    "website": "https://www.qualcomm.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/QCOM.png",
+    "kind": "公司標誌"
+  },
+  "samsung": {
+    "file": "samsung.png",
+    "website": "https://www.samsung.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/005930.KS.png",
+    "kind": "公司標誌"
+  },
+  "tesla": {
+    "file": "tesla.png",
+    "website": "https://www.tesla.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/TSLA.png",
+    "kind": "公司標誌"
+  },
+  "macronix": {
+    "file": "macronix.png",
+    "website": "https://www.macronix.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Macronix_logo.svg",
+    "kind": "公司標誌",
+    "reference": "https://www.macronix.com/zh-tw/about/investor-relations/Documents/annualreport_2024_ch.pdf#page=1"
+  },
+  "kyec": {
+    "file": "kyec.png",
+    "website": "https://www.kyec.com.tw",
+    "source": "https://images.simplywall.st/asset/logos/www.kyec.com.tw?size=192",
+    "kind": "公司標誌"
+  },
+  "walsin": {
+    "file": "walsin.png",
+    "website": "https://www.passivecomponent.com",
+    "source": "https://www.trustbond.com.tw/store_image/E1157621591367.jpg",
+    "kind": "公司標誌",
+    "reference": "https://www.mouser.com/datasheet/2/210/kamaya_rf_productcatalog_feb08-1172882.pdf#page=48"
+  }
+}

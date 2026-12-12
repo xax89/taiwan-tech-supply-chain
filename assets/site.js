@@ -29,6 +29,50 @@
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  var logoManifest = {};
+  var logoRequest;
+  function loadLogoManifest() {
+    if (!logoRequest) {
+      // The downloadable offline edition embeds the same manifest.
+      if (window.CompanyLogoManifest) {
+        logoManifest = window.CompanyLogoManifest;
+        logoRequest = Promise.resolve();
+      } else {
+        logoRequest = fetch("assets/company-logos/manifest.json", {cache: "no-cache"}).then(function(response) {
+          if (!response.ok) throw new Error("Logo manifest unavailable");
+          return response.json();
+        }).then(function(data) { logoManifest = data; }).catch(function() { /* Company names remain visible. */ });
+      }
+    }
+    return logoRequest;
+  }
+
+  function logoURL(company) {
+    var entry = logoManifest[company.id];
+    if (!entry || entry.file !== company.id + ".png") return "";
+    return "assets/company-logos/" + encodeURIComponent(entry.file);
+  }
+
+  // The visible company name labels each icon. Use its first two characters if the image is unavailable.
+  function companyMark(company) {
+    var letters = Array.from(company.name_zh || company.id).slice(0, 2).join("");
+    var url = logoURL(company);
+    var image = url ? '<img src="' + esc(url) + '" alt="" decoding="async" width="48" height="48">' : '';
+    return '<span class="company-mark" aria-hidden="true">' + image + '<span>' + esc(letters) + '</span></span>';
+  }
+
+  document.addEventListener("error", function(event) {
+    var img = event.target;
+    if (img.tagName === "IMG" && img.parentElement && img.parentElement.classList.contains("company-mark")) {
+      img.hidden = true;
+    }
+  }, true);
+
+  function companyLink(company) {
+    return '<a class="company-link" href="companies.html#c-' + encodeURIComponent(company.id) + '">' +
+      companyMark(company) + esc(company.name_zh) + '</a>';
+  }
+
   /* 迷你 Markdown：支援 **粗體**、[文字](網址)、空一行分段 */
   function md(text) {
     if (!text) return "";
@@ -107,7 +151,9 @@
     return cache[name];
   }
   function loadAll(names) {
-    return Promise.all(names.map(loadCSV)).then(function (arr) {
+    var requests = names.map(loadCSV);
+    if (names.indexOf("companies") !== -1) requests.push(loadLogoManifest());
+    return Promise.all(requests).then(function (arr) {
       var o = {};
       names.forEach(function (n, i) { o[n] = arr[i]; });
       return o;
@@ -139,7 +185,8 @@
     }
   }
 
-  window.Site = { SITE: SITE, esc: esc, md: md, list: list, sources: sources, todo: todo, verifiedTag: verifiedTag, loadCSV: loadCSV, loadAll: loadAll };
+  window.Site = { SITE: SITE, esc: esc, md: md, list: list, sources: sources, todo: todo, verifiedTag: verifiedTag, loadCSV: loadCSV, loadAll: loadAll,
+    logoURL: logoURL, companyMark: companyMark, companyLink: companyLink };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chrome);
   else chrome();
 })();

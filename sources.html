@@ -21,7 +21,7 @@
   <p>說明本站使用的來源類型、查證標示的意思、各類資料的更新時機，以及完整的更新紀錄。</p>
 </div></div>
 <div class="shell layout">
-  <nav class="toc" aria-label="本頁目錄"><h2>本頁目錄</h2><a href="#levels">來源分級</a><a href="#guide">常用資料來源</a><a href="#verify">查證標示</a><a href="#cadence">更新節奏</a><a href="#changelog">更新紀錄</a><a href="#about">關於本站</a></nav>
+  <nav class="toc" aria-label="本頁目錄"><h2>本頁目錄</h2><a href="#levels">來源分級</a><a href="#guide">常用資料來源</a><a href="#company-logos">公司標誌</a><a href="#verify">查證標示</a><a href="#coverage">資料涵蓋與待查</a><a href="#cadence">更新節奏</a><a href="#changelog">更新紀錄</a><a href="#about">關於本站</a></nav>
   <article>
     <section class="page-section" id="levels">
       <h2>來源分級</h2>
@@ -52,12 +52,24 @@
         </tbody>
       </table></div>
     </section>
+    <section class="page-section" id="company-logos">
+      <h2>公司標誌</h2>
+      <p>公司卡片與關係圖使用已核對的品牌圖示。每張圖的企業官網與圖檔出處可在<a href="assets/company-logos/manifest.json">公司標誌來源清單（JSON）</a>查閱。</p>
+    </section>
     <section class="page-section" id="verify">
       <h2>查證標示</h2>
       <p><span class="tag ok">已查證</span>　至少有一個可信的公開來源佐證。</p>
       <p><span class="tag warn">一方稱</span>　只有單一來源、公司自述或業界推斷，尚未獲得獨立佐證。</p>
       <div class="stats" id="vstats"></div>
       <p class="small" style="margin-top:.8rem">公司資料庫最早於 2026 年 10 月建立，部分來源為二手整理網站，日後更新時會逐步換成官方或公司揭露。</p>
+    </section>
+    <section class="page-section" id="coverage">
+      <h2>資料涵蓋與待查</h2>
+      <p>這張表直接計算本站目前的資料。「附來源網址」表示有可回查的線索，來源的內容與查證標示仍需分別閱讀。</p>
+      <div class="tablescroll"><table>
+        <thead><tr><th scope="col">查閱項目</th><th scope="col" class="num">已填／總數</th><th scope="col" class="num">待補</th></tr></thead>
+        <tbody id="coverageRows"></tbody>
+      </table></div>
     </section>
     <section class="page-section" id="cadence">
       <h2>更新節奏</h2>
@@ -89,13 +101,37 @@
 <script>
 (function(){
   var S = Site;
-  S.loadAll(["company_facts","relations","events","changelog"]).then(function(d){
+  S.loadAll(["company_facts","relations","events","changelog","segments","regions","companies","themes"]).then(function(d){
     function cnt(arr){ var ok = 0, w = 0; arr.forEach(function(x){ if (x.verified === "已查證") ok++; else w++; }); return [ok, w]; }
     var f = cnt(d.company_facts), r = cnt(d.relations), e = cnt(d.events);
     document.getElementById("vstats").innerHTML = [["公司事實", f], ["供需關係", r], ["政策與事件", e]].map(function(x){
       return '<div class="stat"><b>'+x[1][0]+' / '+(x[1][0]+x[1][1])+'</b><span>'+x[0]+'已查證</span></div>';
     }).join("");
+    function linked(value) { return /^https?:\/\/[^\s/]+/i.test((value || "").trim()); }
+    function countRows(rows, condition) { return rows.filter(condition).length; }
+    function complete(rows, fields) {
+      return countRows(rows, function(row) { return fields.every(function(k) { return (row[k] || "").trim(); }); });
+    }
+    var represented = new Set(d.companies.map(function(c) { return c.segment_id; }));
+    var entries = [
+      ["價值鏈環節有代表公司", "value-chain.html", countRows(d.segments, function(s) { return represented.has(s.id); }), d.segments.length],
+      ["環節備齊商業模式、代表企業、各國位置與台灣角色", "value-chain.html", complete(d.segments, ["business_model","global_players","regions","taiwan"]), d.segments.length],
+      ["區域備齊強項、代表企業、政策與說明", "regions.html", complete(d.regions, ["strengths","key_companies","policies","notes"]), d.regions.length],
+      ["公司事實附來源網址", "companies.html", countRows(d.company_facts, function(f) { return linked(f.source); }), d.company_facts.length],
+      ["公司關係附來源網址", "companies.html#relationList", countRows(d.relations, function(r) { return linked(r.source); }), d.relations.length],
+      ["事件附影響說明", "events.html", complete(d.events, ["impact"]), d.events.length],
+      ["事件附企業因應說明", "events.html", complete(d.events, ["response"]), d.events.length],
+      ["趨勢附可追查的原始來源", "trends.html", countRows(d.themes, function(t) {
+        return S.list(t.sources).some(function(item) { return linked(item.slice(item.lastIndexOf("|")+1)); });
+      }), d.themes.length]
+    ];
+    document.getElementById("coverageRows").innerHTML = entries.map(function(entry) {
+      return '<tr><th scope="row"><a href="' + entry[1] + '">' + S.esc(entry[0]) + '</a></th><td class="num">' +
+        entry[2] + '／' + entry[3] + '</td><td class="num">' + (entry[3]-entry[2]) + '</td></tr>';
+    }).join("");
     document.getElementById("log").innerHTML = d.changelog.map(function(c){ return '<li><span class="d">'+S.esc(c.date)+'</span>'+S.esc(c.change)+'</li>'; }).join("");
+  }).catch(function() {
+    document.getElementById("coverageRows").innerHTML = '<tr><td colspan="3">資料暫時無法載入，請重新整理。</td></tr>';
   });
 })();
 </script>

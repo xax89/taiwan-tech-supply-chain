@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
 </head>
 <body id="top" data-page="index.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -18,7 +18,7 @@
 <div class="hero"><div class="shell">
   <div class="kicker">個人產業知識庫 · 持續更新</div>
   <h1>全球科技硬體產業鏈知識庫</h1>
-  <p>從晶片、零組件到組裝與品牌，看懂全球分工與台灣的位置。這裡整理產業結構、市場數據、政策事件與公司資料，每一筆都附來源，方便日後回查與更新。</p><p class="meta">範圍：半導體、零組件、顯示面板、電子代工與品牌</p>
+  <p>從晶片、零組件到組裝與品牌，看懂全球分工與台灣的位置。這裡整理產業結構、市場數據、政策事件與公司資料，可依來源查核數據，也可查看仍待補證的公司關係。</p><p class="meta">範圍：半導體、零組件、顯示面板、電子代工與品牌</p>
 </div></div>
 <div class="shell">
   <section class="page-section" id="panorama" aria-labelledby="h-panorama">
@@ -33,9 +33,9 @@
     <div class="grid">
       <a class="card" href="value-chain.html"><span class="arrow">→</span><h3>價值鏈</h3><p>14 個環節各自在做什麼、怎麼賺錢、誰是主要玩家。</p></a>
       <a class="card" href="market.html"><span class="arrow">→</span><h3>市場</h3><p>全球銷售、產品別景氣與台灣產值。</p></a>
-      <a class="card" href="regions.html"><span class="arrow">→</span><h3>國家與區域</h3><p>美、台、韓、日、中、歐與東南亞各自的強項和產業政策。</p></a>
+      <a class="card" href="regions.html#industry-atlas"><span class="arrow">→</span><h3>國家與區域</h3><p>從世界地圖點選國家，查看當地的產業分工、代表公司與政策。</p></a>
       <a class="card" href="events.html"><span class="arrow">→</span><h3>政策與事件</h3><p>出口管制、關稅、天災、疫情與供給瓶頸的時間軸。</p></a>
-      <a class="card" href="companies.html"><span class="arrow">→</span><h3>公司</h3><p>公司資料庫與供需關係圖，每筆事實附來源。</p></a>
+      <a class="card" href="companies.html#list"><span class="arrow">→</span><h3>公司</h3><p>從公司標誌或名稱找到企業，展開產品、客戶及已揭露的關係。</p></a>
       <a class="card" href="trends.html"><span class="arrow">→</span><h3>趨勢與觀察</h3><p>跨公司、跨事件看到的共同模式。</p></a>
     </div>
   </section>
@@ -43,6 +43,7 @@
   <section class="page-section" aria-labelledby="h-now">
     <h2 id="h-now">目前收錄</h2>
     <div class="stats" id="stats"></div>
+    <p class="small" style="margin-top:.8rem"><a href="sources.html#coverage">查看資料涵蓋與待查項目 →</a></p>
     <h3>最近更新</h3>
     <ul class="event-links" id="recent"></ul>
     <p class="small" style="margin-top:.6rem"><a href="sources.html#changelog">完整更新紀錄 →</a></p>
@@ -50,7 +51,7 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261213-map"></script>
 <script>
 (function(){
   var S = Site;
@@ -66,7 +67,7 @@
           return '<a class="tile'+(n?'':' empty')+'" href="value-chain.html#seg-'+s.id+'"><b>'+S.esc(s.name)+'</b><span>'+(n? n+' 家公司' : '尚未收錄')+'</span></a>';
         }).join("") + '</div></div>';
     }).join("");
-    var st = [[d.segments.length,"價值鏈環節"],[d.companies.length,"家公司"],[d.relations.length,"條供需關係"],[d.events.length,"則政策與事件"],[d.glossary.length,"個名詞"]];
+    var st = [[d.segments.length,"價值鏈環節"],[d.companies.length,"家公司"],[d.relations.length,"條公司關係紀錄"],[d.events.length,"則政策與事件"],[d.glossary.length,"個名詞"]];
     document.getElementById("stats").innerHTML = st.map(function(x){ return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'; }).join("");
     document.getElementById("recent").innerHTML = d.changelog.slice(0,3).map(function(c){
       return '<li><span class="d">'+S.esc(c.date)+'</span>'+S.esc(c.change)+'</li>';

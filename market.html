@@ -11,6 +11,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
   <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .shipment-chart { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--line); background: var(--card); }
+    .shipment-chart figcaption { color: var(--ink); font-size: 1rem; font-weight: 700; }
+    .shipment-chart dl { display: grid; grid-template-columns: auto minmax(3rem, 1fr) 3.6rem; gap: .55rem .8rem; align-items: center; margin: .8rem 0 .25rem; }
+    .shipment-chart dt, .shipment-chart dd { margin: 0; }
+    .shipment-chart dd { display: contents; }
+    .shipment-chart .track { height: .76rem; background: var(--soft); border-left: 1px solid var(--muted); }
+    .shipment-chart .bar { display: block; height: 100%; width: var(--extent); background: var(--link); }
+    .shipment-chart .rate { text-align: right; font-variant-numeric: tabular-nums; }
+    .market-list { padding: 0; margin: 1rem 0; list-style: none; }
+    .market-list li { margin: .6rem 0; }
+  </style>
 </head>
 <body id="top" data-page="market.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -18,14 +30,15 @@
 <div class="hero"><div class="shell">
   <div class="kicker">市場</div>
   <h1>市場發展概況</h1>
-  <p>全球晶片銷售下滑的一年，有些產品仍然成長。先辨認公司面對的是哪個產品市場，再比較全球銷售、台灣產值與單一公司的營運表現。</p><p class="meta">半導體部分：全球銷售涵蓋 2020–2025 年，台灣產值對照 2024 與 2025 年。</p>
+  <p>全球晶片銷售下滑的一年，有些產品仍然成長。先辨認公司面對的是哪個產品市場，再比較全球銷售、台灣產值與單一公司的營運表現。</p><p class="meta">全球晶片銷售涵蓋 2020–2025 年，另列 2026 年展望。終端與零組件市場採 2025 全年口徑。</p>
 </div></div><div class="shell layout">
 <nav aria-label="本頁目錄" class="toc"><h2>本頁目錄</h2>
 <a href="#world-market">全球市場的收縮與復甦</a>
 <a href="#taiwan-output">台灣 IC 產業產值</a>
-<a href="#other-markets">其他市場</a>
+<a href="#other-markets">手機、PC 與伺服器</a>
+<a href="#components">面板與被動元件</a>
 </nav>
-<article aria-label="半導體市場發展概況">
+<article aria-label="科技硬體市場發展概況">
 <section class="page-section" id="world-market">
 <h2>全球市場的收縮與復甦</h2>
 <p>2020 至 2022 年間全球半導體銷售額上升，2023 年回落。總額背後的產品差異更大。葉長城引述的 WSTS 數據顯示，2023 年記憶體銷售額年減 28.88%，同年邏輯 IC 銷售額卻年增 1.14%。若兩家公司的產品組合不同，即使同時遇到政策調整，營收走勢也可能不同。</p>
@@ -43,7 +56,8 @@
 </tbody>
 </table></div>
 <figcaption>葉文表二保留 2024 年春季可見的版本，2020–2023 為當時的歷史值。右欄只對照當時仍屬預測的兩個年度。2024 年採 WSTS 於 2025 年 3 月修訂後的全年數字；2025 年採 WSTS 於 2026 年 3 月納入第四季最終資料的結算。<a href="https://www.semiconductors.org/global-semiconductor-sales-increase-19-1-in-2024-double-digit-growth-projected-in-2025/" target="_blank" rel="noopener">2024 年修訂說明</a> · <a href="https://www.wsts.org/76/103/Global-Semiconductor-Market-grows-26-in-2025-to-796B" target="_blank" rel="noopener">2025 年全年結算</a></figcaption></figure>
-<p>WSTS 估計 2025 年全球半導體銷售成長 26.2%，主要由邏輯晶片與記憶體帶動。WSTS 指出，資料中心與 AI 運算需求支持邏輯晶片銷售，價格回升及高頻寬記憶體需求也支持記憶體復甦。<a href="https://www.wsts.org/76/103/Global-Semiconductor-Market-grows-26-in-2025-to-796B" target="_blank" rel="noopener">WSTS 分產品市場說明</a></p>
+<p>WSTS 全年結算顯示，2025 年全球半導體銷售成長 26.2%，主要由邏輯晶片與記憶體帶動。WSTS 指出，資料中心與 AI 運算需求支持邏輯晶片銷售，價格回升及高頻寬記憶體需求也支持記憶體復甦。<a href="https://www.wsts.org/76/103/Global-Semiconductor-Market-grows-26-in-2025-to-796B" target="_blank" rel="noopener">WSTS 分產品市場說明</a></p>
+<p class="callout"><strong>2026 年秋季預測</strong>　WSTS 於 12 月 1 日預估，2026 全年全球半導體銷售額約 1.80 兆美元，較 2025 年增加 126.6%。這項預測含尚未結算的第四季。<a href="https://www.wsts.org/76/Global-Semiconductor-Market-More-Than-Doubles-to-18T-in-2026-Projected-to-Reach-26T-in-2027" target="_blank" rel="noopener">WSTS 2026 年秋季公告</a></p>
 </section>
 <section class="page-section" id="taiwan-output">
 <h2>台灣 IC 產業產值</h2>
@@ -58,12 +72,40 @@
 <tr><th scope="row">IC 產業合計</th><td><strong>53,151</strong></td><td><strong>65,225</strong></td></tr></tbody>
 </table></div>
 <p class="source-line">資料版本為 2026 年 2 月。2025 年欄依同份簡訊的全年動態說明列為估計。<a href="https://www.tsia.org.tw/api/DownloadPage?pageID=880#page=13" target="_blank" rel="noopener">TSIA、工研院，2025 年全年動態</a> · <a href="https://www.tsia.org.tw/api/DownloadPage?pageID=880#page=14" target="_blank" rel="noopener">產值歷年比較與總部口徑</a></p>
+<p><strong>2026 年第三季與全年展望</strong>　工研院產科國際所公布，台灣第三季 IC 產值達 26,620 億新台幣，較 2025 年同季增加 59.4%。同份報告預估 2026 全年為 97,615 億新台幣，年增 49.7%。<a href="https://ieknet.iek.org.tw/iekrpt/rpt_more.aspx?actiontype=rpt&amp;domain=95&amp;indu_idno=12&amp;rpt_idno=176382840" target="_blank" rel="noopener">工研院 2026 年 11 月 25 日產業回顧</a></p>
 <p class="callout">全球銷售額以美元統計產品銷售。台灣 IC 產業產值以新台幣加總企業在設計、製造、封裝及測試各階段的業務。逕以兩個總數相除，會混合不同範圍、幣別與交易階段。比較各經濟體在特定環節的地位，可另看<a href="value-chain.html#value-added">全球附加價值分布</a>。</p>
 </section>
 <section class="page-section" id="other-markets">
-<h2>其他市場</h2>
-<p>半導體之外，零組件、面板與終端產品各有自己的市場數據與景氣循環。</p>
-<div class="todo" style="margin-top:.8rem"><b>待補</b>　終端產品出貨（手機、PC、伺服器）、顯示面板、被動元件等市場的規模與趨勢，附資料年份與來源。</div>
+<h2>手機、PC 與伺服器</h2>
+<p>2025 年，全球智慧型手機出貨量約 12.5 億支；在手機、PC 與伺服器三類終端產品中，PC 的出貨年增率最高。以下用同一個年度比較出貨量的年增率，再列出各市場的出貨規模與調查範圍。</p>
+<figure class="shipment-chart" id="shipment-growth">
+  <figcaption>全球終端產品出貨量年增率，2025 年對 2024 年</figcaption>
+  <dl>
+    <dt>智慧型手機</dt><dd><span aria-hidden="true" class="track"><span class="bar" style="--extent:20%"></span></span><span class="rate">+2%</span></dd>
+    <dt>PC</dt><dd><span aria-hidden="true" class="track"><span class="bar" style="--extent:91%"></span></span><span class="rate">+9.1%</span></dd>
+    <dt>伺服器</dt><dd><span aria-hidden="true" class="track"><span class="bar" style="--extent:48%"></span></span><span class="rate">+4.8%</span></dd>
+  </dl>
+  <p class="small">三列共用 0% 至 10% 刻度；數字為各調查機構的全年出貨量估計。</p>
+</figure>
+<ul class="market-list">
+  <li><strong>智慧型手機　約 12.5 億支。</strong>Omdia 追蹤全球品牌手機出貨，全年較 2024 年增加 2%。<a href="https://omdia.tech.informa.com/pr/2026/jan/global-smartphone-market-grew-2percent-in-2025-while-memory-headwinds-set-the-stage-for-a-challenging-2026" target="_blank" rel="noopener">Omdia，2026 年 1 月 29 日</a></li>
+  <li><strong>PC　2.787 億台。</strong>Omdia 的口徑包含桌上型、筆記型電腦與工作站。筆電含行動工作站，出貨 2.197 億台。<a href="https://omdia.tech.informa.com/pr/2025/dec/global-pc-shipments-grew-9percent-in-2025-but-memory-and-storage-supply-issues-threaten-2026-outlook" target="_blank" rel="noopener">Omdia，2026 年 1 月 12 日</a></li>
+  <li><strong>伺服器　1,560 萬台。</strong>DIGITIMES Research 的 2025 年第四季報告涵蓋 AI 與通用伺服器。這裡採用該版的全年出貨台數。<a href="https://www.digitimes.com/reports/item.php?id=20260213RS402" target="_blank" rel="noopener">DIGITIMES Research，2026 年 2 月 13 日，公開摘要</a></li>
+</ul>
+</section>
+<section class="page-section" id="components">
+<h2>面板與被動元件</h2>
+<p>面板廠會追蹤出貨片數，被動元件的官方統計也可按生產金額觀察。讀這兩類數字時，要先核對產品範圍、地區與單位。</p>
+<div class="tablescroll"><table>
+  <caption>零組件市場觀察，2025 年 1–12 月</caption>
+  <thead><tr><th scope="col">資料範圍</th><th scope="col">全年數值</th><th scope="col">年增率</th><th scope="col">來源與版本</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">全球大尺寸 LCD 出貨量</th><td>9.107 億片</td><td>+6.2%</td><td><a href="https://omdia.tech.informa.com/om145035/display-dynamics--march-2026-large-area-lcd-shipment-results-for-4q25-and-2025" target="_blank" rel="noopener">Omdia，2026 年 3 月全年回顧，公開摘要</a></td></tr>
+    <tr><th scope="row">日本境內被動元件生產金額</th><td>約 1.58 兆日圓</td><td>+1.4%</td><td><a href="https://www.jeita.or.jp/japanese/stat/electronic/2025/product_12.html" target="_blank" rel="noopener">JEITA 彙整日本經濟產業省生產動態統計，2025 年 12 月表</a></td></tr>
+  </tbody>
+</table></div>
+<p class="source-line">LCD 的片數限於大尺寸液晶面板。日本被動元件的原表以千日圓記錄，全年為 1,579,432,000 千日圓；「前年同期比」101.4 相當於年增 1.4%。</p>
+<p class="todo"><b>待補</b>　全球被動元件銷售額需取得涵蓋多國供應商、並載明電容、電阻與電感統計範圍的同年度來源。可從<a href="https://www.ecianow.org/passive-components/" target="_blank" rel="noopener">ECIA 的全球被動元件貿易統計（WPTS）</a>核對，現有日本境內產值可供區域比較。</p>
 </section>
 </article>
 </div>
