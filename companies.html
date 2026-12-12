@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
   <style>
     dialog.drawer { margin: 0 0 0 auto; padding: 0; left: auto; max-width: 100%; max-height: 100%; border: 0; color: inherit; }
     dialog.drawer[open] { transform: none; }
@@ -20,7 +20,7 @@
     #graph details { margin: 1rem 0; }
     #graph summary { cursor: pointer; }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+  <script src="assets/echarts/echarts.min.js" defer></script>
 </head>
 <body id="top" data-page="companies.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -58,14 +58,18 @@
     <p class="small" style="margin-top:.8rem">「一方稱」代表只有單一來源、公司自述或業界推斷；引用前請回到原始來源核對。查證規則見<a href="sources.html#verify">來源與更新</a>。</p>
   </section>
 </div>
-<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle"><div class="inner"><button class="close" id="drawerClose" autofocus>關閉 ✕</button><div id="drawerBody"></div></div></dialog>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+  <div id="drawerGrip" class="drawer-grip" role="separator" tabindex="0" aria-label="公司詳情寬度" aria-controls="drawerBody" aria-orientation="vertical" aria-valuemin="42" aria-valuemax="94" aria-valuenow="66.67" title="拖曳或按左右方向鍵調整寬度"></div>
+  <div class="inner" id="drawerScroll"><button class="close" id="drawerClose" autofocus>關閉 ✕</button><div id="drawerBody"></div></div></dialog>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261213-map"></script>
+<script src="assets/drawer-size.js"></script>
 <script>
 (function(){
   var S = Site, D, byId = {}, extById = {}, seg = {}, chart = null, showExt = false, gBand = "全部", fBand = "全部", fCountry = "全部";
   var BAND_COLOR = { "晶片": "#2f6f8f", "零組件與面板": "#6a8f3d", "系統": "#b0603a" };
+  var graphLogos = {};
   function nameOf(id){ return byId[id] ? byId[id].name_zh : (extById[id] ? extById[id].name_zh : id); }
   function bandOf(c){ return seg[c.segment_id] ? seg[c.segment_id].band : ""; }
 
@@ -100,9 +104,11 @@
     D.companies.forEach(function(c){
       var i = cols.findIndex(function(s){ return s.id === c.segment_id; });
       stack[c.segment_id] = (stack[c.segment_id] || 0) + 1;
-      nodes.push({ id: c.id, name: c.name_zh, x: i*colW, y: stack[c.segment_id]*80, symbolSize: 24, company: c,
+      nodes.push({ id: c.id, name: c.name_zh, x: i*colW, y: stack[c.segment_id]*80, company: c,
+        symbol: graphLogos[c.id] ? "image://" + graphLogos[c.id] : "circle", symbolKeepAspect: true, symbolSize: graphLogos[c.id] ? 34 : 24,
         itemStyle: { color: BAND_COLOR[bandOf(c)], borderColor: "#fff", borderWidth: 2 },
-        label: { show: true, position: "bottom", fontSize: 11.5, color: "#192d36", distance: 3 } });
+        label: { show: true, position: "bottom", fontSize: 11.5, color: "#192d36", distance: 4,
+          backgroundColor: "#fff", borderColor: BAND_COLOR[bandOf(c)], borderWidth: 1, borderRadius: 3, padding: [2, 4] } });
     });
     var extUsed = {};
     D.relations.forEach(function(r){
@@ -119,7 +125,8 @@
       D.external_nodes.forEach(function(n){
         var side = extUsed[n.id]; if (!side) return;
         var left = side === "L";
-        nodes.push({ id: n.id, name: n.name_zh, x: left ? -colW : cols.length*colW, y: (left ? ++L : ++R) * 34, symbolSize: 12, external: true,
+        nodes.push({ id: n.id, name: n.name_zh, x: left ? -colW : cols.length*colW, y: (left ? ++L : ++R) * 34, external: true,
+          symbol: graphLogos[n.id] ? "image://" + graphLogos[n.id] : "circle", symbolKeepAspect: true, symbolSize: graphLogos[n.id] ? 23 : 12,
           itemStyle: { color: "#fff", borderColor: "#8a9aa3", borderWidth: 2 },
           label: { show: true, position: left ? "left" : "right", fontSize: 10.5, color: "#536a72" } });
       });
@@ -147,7 +154,11 @@
     chart.setOption({
       tooltip: { trigger: "item", confine: true, formatter: function(p){
         if (p.dataType === "edge") return "<b>" + S.esc(nameOf(p.data.source)) + (p.data.directional ? " → " : " 與 ") + S.esc(nameOf(p.data.target)) + "</b><br>" + S.esc(p.data.value) + "（" + S.esc(p.data.verified) + "）<br><span style='font-size:11px'>" + S.esc(p.data.detail) + "</span>";
-        return p.data.header ? "" : S.esc(p.data.name);
+        if (p.data.header) return "";
+        var c = p.data.company;
+        if (c) return S.companyMark(c) + ' <b>' + S.esc(c.name_zh) + '</b> ' + S.esc(c.ticker) + '<br>' + S.esc(c.niche);
+        var ext = extById[p.data.id];
+        return (ext && graphLogos[ext.id] ? S.companyMark(ext) + ' ' : '') + S.esc(p.data.name);
       }, extraCssText: "max-width:320px;white-space:normal;" },
       series: [{ type: "graph", layout: "none", roam: true, left: 30, right: 30, top: 30, bottom: 40, draggable: true, data: g.nodes, links: g.links,
         lineStyle: { color: "#9fb0b7", width: 1, opacity: .7, curveness: .15 }, edgeSymbol: ["none", "arrow"], edgeSymbolSize: 6,
@@ -155,6 +166,22 @@
     }, true);
     chart.off("click");
     chart.on("click", function(p){ if (p.dataType === "node" && p.data.company) openDrawer(p.data.company.id); });
+  }
+
+  // Update just the nodes when their local images are ready. Missing images keep their sector symbol.
+  function loadGraphLogos(companies) {
+    var included = companies.filter(function(c) { return !!S.logoURL(c); });
+    var remaining = included.length;
+    included.forEach(function(c) {
+      var img = new Image();
+      var url = S.logoURL(c);
+      img.onload = img.onerror = function(event) {
+        if (event.type === "load" && img.naturalWidth) graphLogos[c.id] = url;
+        remaining--;
+        if (!remaining && chart) chart.setOption({ series: [{ data: graphData().nodes }] });
+      };
+      img.src = url;
+    });
   }
 
   /* ---------- 公司卡片 ---------- */
@@ -168,8 +195,9 @@
     });
     document.getElementById("cards").innerHTML = rows.map(function(c){
       var s = seg[c.segment_id] || {};
-      return '<button class="card" data-id="'+c.id+'"><div class="tags" style="margin:0 0 .4rem"><span class="tag band-'+s.band+'">'+S.esc(s.name)+'</span><span class="tag">'+S.esc(c.country)+'</span></div>' +
-        '<h3>'+S.esc(c.name_zh)+' <span class="small">'+S.esc(c.ticker)+'</span></h3><p>'+S.esc(c.niche)+'</p></button>';
+      return '<button class="card" data-id="'+c.id+'"><div class="company-heading">'+S.companyMark(c)+
+        '<div><h3>'+S.esc(c.name_zh)+'</h3><span class="small">'+S.esc(c.ticker)+'</span></div></div>' +
+        '<div class="tags"><span class="tag band-'+s.band+'">'+S.esc(s.name)+'</span><span class="tag">'+S.esc(c.country)+'</span></div><p>'+S.esc(c.niche)+'</p></button>';
     }).join("") || '<p>沒有符合條件的公司。</p>';
     document.querySelectorAll("#cards .card").forEach(function(b){ b.onclick = function(){ openDrawer(b.getAttribute("data-id")); }; });
   }
@@ -184,12 +212,16 @@
     var out = D.relations.filter(function(r){ return r.from === id && hasSupplyDirection(r); });
     var inn = D.relations.filter(function(r){ return r.to === id && hasSupplyDirection(r); });
     var otherRelations = D.relations.filter(function(r){ return (r.from === id || r.to === id) && !hasSupplyDirection(r); });
-    function rel(r, other){ return '<div class="rel"><b>'+S.esc(nameOf(other))+'</b>　<span class="small">'+S.esc(r.type)+'</span> '+S.verifiedTag(r.verified)+'<br><span class="small">'+S.esc(r.detail)+'　'+sourceLabel(r.source)+'</span></div>'; }
+    function rel(r, other){
+      var company = byId[other] || extById[other];
+      var mark = company && (byId[other] || S.logoURL(company)) ? S.companyMark(company) : '';
+      return '<div class="rel">'+mark+'<b>'+S.esc(nameOf(other))+'</b>　<span class="small">'+S.esc(r.type)+'</span> '+S.verifiedTag(r.verified)+'<br><span class="small">'+S.esc(r.detail)+'　'+sourceLabel(r.source)+'</span></div>';
+    }
     document.getElementById("drawerBody").innerHTML =
       '<div class="tags"><a class="tag band-'+s.band+'" href="value-chain.html#seg-'+s.id+'">'+S.esc(s.band)+' · '+S.esc(s.name)+'</a><span class="tag">'+S.esc(c.country)+'</span></div>' +
-      '<h2 id="drawerTitle">'+S.esc(c.name_zh)+'</h2><p class="small">'+S.esc(c.name_full !== c.name_zh ? c.name_full + " · " : "")+S.esc(c.name_en)+(c.ticker ? " · 股票代碼 "+S.esc(c.ticker) : "")+'</p>' +
+      '<div class="company-heading">'+S.companyMark(c)+'<div><h2 id="drawerTitle">'+S.esc(c.name_zh)+'</h2><p class="small">'+S.esc(c.name_full !== c.name_zh ? c.name_full + " · " : "")+S.esc(c.name_en)+(c.ticker ? " · 股票代碼 "+S.esc(c.ticker) : "")+'</p></div></div>' +
       '<p style="margin-top:.7rem">'+S.esc(c.overview)+'</p>' +
-      '<h4>核心產品</h4>'+ul(c.core_products)+'<h4>主要客戶</h4>'+ul(c.key_customers)+'<h4>主要供應商</h4>'+ul(c.key_suppliers) +
+      '<div class="company-profile-columns"><section><h4>核心產品</h4>'+ul(c.core_products)+'</section><section><h4>主要客戶</h4>'+ul(c.key_customers)+'</section><section><h4>主要供應商</h4>'+ul(c.key_suppliers)+'</section></div>' +
       (out.length ? '<h4>供應給（'+out.length+'）</h4>'+out.map(function(r){ return rel(r, r.to); }).join("") : '') +
       (inn.length ? '<h4>供應來源（'+inn.length+'）</h4>'+inn.map(function(r){ return rel(r, r.from); }).join("") : '') +
       (otherRelations.length ? '<h4>合作、企業關聯或待查紀錄（'+otherRelations.length+'）</h4>'+otherRelations.map(function(r){ return rel(r, r.from === id ? r.to : r.from); }).join("") : '') +
@@ -200,7 +232,7 @@
       opener = document.activeElement;
       drawer.showModal();
     }
-    drawer.scrollTop = 0;
+    document.getElementById("drawerScroll").scrollTop = 0;
     document.getElementById("drawerClose").focus();
     history.replaceState(null, "", "#c-" + id);
   }
@@ -235,6 +267,7 @@
     tb.onclick = function(){ showExt = !showExt; tb.setAttribute("aria-pressed", showExt); renderChart(); };
     renderCards();
     renderChart();
+    loadGraphLogos(d.companies.concat(d.external_nodes));
     if (!window.echarts && document.readyState !== "complete") window.addEventListener("load", renderChart, { once: true });
     var m = location.hash.match(/^#c-(.+)$/); if (m) openDrawer(m[1]);
   }).catch(function(e){ document.getElementById("cards").innerHTML = '<p class="error">'+e.message+'</p>'; });

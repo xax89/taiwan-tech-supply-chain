@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
 </head>
 <body id="top" data-page="trends.html" data-updated="2026-12-13">
 <header id="site-header"></header>
@@ -31,7 +31,7 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261213-map"></script>
 <script>
 (function(){
   var S = Site;
@@ -41,8 +41,7 @@
     var links = S.list(theme.companies).filter(function(id) {
       return companies.has(id);
     }).map(function(id) {
-      return '<li><a href="companies.html#c-' + encodeURIComponent(id) + '">' +
-        S.esc(companies.get(id).name_zh) + '</a></li>';
+      return '<li>' + S.companyLink(companies.get(id)) + '</li>';
     }).join("");
 
     return '<article class="card"><h3>' + S.esc(theme.topic) + '</h3>' +

@@ -10,7 +10,7 @@
 index.html          首頁（價值鏈全景、入口、最近更新）
 value-chain.html    價值鏈：14 個環節，每個環節同一個模板
 market.html         市場（內容直接寫在 HTML）
-regions.html        國家與區域
+regions.html        全球產業分工地圖、國家與區域
 events.html         政策與事件時間軸
 companies.html      公司資料庫＋供需關係圖
 trends.html         趨勢與觀察
@@ -20,6 +20,9 @@ notes.html          閱讀筆記索引
 yeh-2024.html       葉長城（2024）閱讀筆記
 policy.html、supply-chain.html   舊網址，會自動轉到新頁面
 
+assets/company-logos/   公司圖示，manifest.json 對照公司 ID、官網及圖檔來源
+assets/region-map.js    國家分工與區域詳情的連結，地圖使用本機 Natural Earth 國界
+assets/echarts/         公司關係圖使用 Apache ECharts 5.5.1，授權與聲明隨附
 assets/style.css    全站樣式（改這裡，所有頁面一起變）
 assets/site.js      網站名稱、導覽列、頁尾、讀取 CSV 的共用程式
 data/*.csv          所有資料

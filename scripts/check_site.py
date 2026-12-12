@@ -1,5 +1,6 @@
 """Validate the site's CSV references and local links before sending a change for review."""
 import csv
+import json
 import re
 import sys
 from collections import Counter
@@ -75,6 +76,20 @@ for name in ("company_facts", "relations", "events"):
 if ids["companies"] & ids["external_nodes"]:
     errors.append("Company and external node IDs overlap")
 nodes = ids["companies"] | ids["external_nodes"]
+logo_dir = ROOT / "assets" / "company-logos"
+manifest_path = logo_dir / "manifest.json"
+if manifest_path.is_file():
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for node_id, record in manifest.items():
+        if node_id not in nodes or record.get("file") != f"{node_id}.png":
+            errors.append(f"Logo manifest: unknown ID or unexpected filename for {node_id!r}")
+            continue
+        logo = logo_dir / record["file"]
+        if not logo.is_file() or not logo.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
+            errors.append(f"Logo manifest: missing PNG for {node_id!r}")
+        if not record.get("source", "").startswith(("https://", "http://")):
+            errors.append(f"Logo manifest: no source URL for {node_id!r}")
+
 for name, field, targets in [
     ("companies", "segment_id", ids["segments"]), ("companies", "country", ids["regions"]),
     ("company_facts", "company_id", ids["companies"]), ("themes", "companies", ids["companies"]),

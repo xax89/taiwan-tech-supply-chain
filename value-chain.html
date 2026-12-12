@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
   <style>
     .share-figure { margin: 1.2rem 0 1.8rem; max-width: 39rem; }
     .share-figure figcaption { color: var(--ink); font-weight: 700; margin-bottom: .4rem; }
@@ -74,7 +74,7 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=20261213-map"></script>
 <script>
 (function(){
   var S = Site;
@@ -99,7 +99,7 @@
       var evs = d.events.filter(function(e){ return S.list(e.segments).indexOf(s.id) > -1; });
       missing = [];
       var tw = (s.taiwan ? S.md(s.taiwan) : "") +
-        (cos.length ? '<p class="small" style="margin-top:.5rem">本站收錄的台灣公司：</p><ul class="mini-list">' + cos.map(function(c){ return '<li><a href="companies.html#c-'+c.id+'">'+S.esc(c.name_zh)+'</a></li>'; }).join("") + '</ul>' : "");
+        (cos.length ? '<p class="small" style="margin-top:.5rem">本站收錄的台灣公司：</p><ul class="mini-list">' + cos.map(function(c){ return '<li>'+S.companyLink(c)+'</li>'; }).join("") + '</ul>' : "");
       return '<section class="page-section" id="seg-'+s.id+'">' +
         '<div class="seg-head"><span class="tag band-'+s.band+'">'+S.esc(s.band)+'</span><h2 class="section-title">'+S.esc(s.name)+'</h2><span class="en">'+S.esc(s.name_en)+'</span></div>' +
         '<p class="lead">'+S.esc(s.what)+'</p><dl class="fieldgrid">' +
