@@ -35,7 +35,7 @@
     <h2>供需關係圖</h2>
     <p class="lead">由左到右依價值鏈排列。點收錄公司可開啟詳細資料。箭頭由資料所列供應方指向客戶；合作、平台採用、企業關聯與證據仍不足的紀錄使用無箭頭虛線。每筆紀錄的查證狀態與出處可在下方清單查閱。</p>
     <div class="filters" id="gBand"><span class="label">篩選</span></div>
-    <div class="filters"><button class="chip" id="toggleExt" aria-pressed="false">顯示外部客戶／供應商</button></div>
+    <div class="filters"><button class="chip" id="toggleExt" aria-pressed="false">顯示外部關係節點</button></div>
     <p id="graphFallback" class="small" hidden>互動圖暫未載入，可展開下方關係清單，或從公司列表查個別企業。</p>
     <div class="graph-wrap"><div id="chainChart" role="img" aria-label="供需關係圖，文字資料見下方關係清單"></div><div class="legend" id="legend"></div></div>
     <details id="relationList"><summary id="relationCount">查看關係清單</summary><ul id="relationRows"></ul></details>
@@ -230,9 +230,8 @@
     document.getElementById("coverage").textContent = "收錄 " + d.companies.length + " 家公司，涵蓋 " + countries.length + " 個國家或地區。";
     chipRow("fCountry", countries, function(v){ fCountry = v; renderCards(); });
     document.getElementById("q").oninput = renderCards;
-    document.getElementById("legend").innerHTML = bands.map(function(b){ return '<span><span class="dot" style="background:'+BAND_COLOR[b]+'"></span>'+b+'</span>'; }).join("") + '<span><span class="dot ext"></span>外部客戶／供應商</span>';
+    document.getElementById("legend").innerHTML = bands.map(function(b){ return '<span><span class="dot" style="background:'+BAND_COLOR[b]+'"></span>'+b+'</span>'; }).join("") + '<span><span class="dot ext"></span>外部關係節點</span>';
     var tb = document.getElementById("toggleExt");
-    tb.textContent = "顯示外部客戶／供應商（" + d.external_nodes.length + "）";
     tb.onclick = function(){ showExt = !showExt; tb.setAttribute("aria-pressed", showExt); renderChart(); };
     renderCards();
     renderChart();
