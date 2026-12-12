@@ -96,6 +96,7 @@
     }
     document.getElementById("segments").innerHTML = d.segments.map(function(s){
       var cos = d.companies.filter(function(c){ return c.segment_id === s.id && c.country === "台灣"; });
+      var overseas = d.companies.filter(function(c){ return c.segment_id === s.id && c.country !== "台灣"; });
       var evs = d.events.filter(function(e){ return S.list(e.segments).indexOf(s.id) > -1; });
       missing = [];
       var tw = (s.taiwan ? S.md(s.taiwan) : "") +
@@ -105,6 +106,7 @@
         '<p class="lead">'+S.esc(s.what)+'</p><dl class="fieldgrid">' +
         field("商業模式", s.business_model, "business_model") +
         field("全球主要玩家", s.global_players, "global_players") +
+        (overseas.length ? '<dt>海外公司檔案</dt><dd><ul class="mini-list">' + overseas.map(function(c){ return '<li>'+S.companyLink(c)+' · '+S.esc(c.country)+'</li>'; }).join("") + '</ul></dd>' : "") +
         field("各國位置", s.regions, "regions") +
         (tw ? '<dt>台灣的角色</dt><dd>' + tw + '</dd>' : (missing.push(["台灣的角色", "taiwan"]), "")) +
         '<dt>相關事件</dt><dd>' + (evs.length ? '<ul class="event-links">' + evs.map(function(e){ return '<li><span class="d">'+S.esc(e.date_label)+'</span><a href="events.html#'+e.id+'">'+S.esc(e.title)+'</a></li>'; }).join("") + '</ul>' : '<span class="small">尚無。在 <code>data/events.csv</code> 的 <code>segments</code> 欄填入 <code>'+s.id+'</code> 就會出現在這裡。</span>') + '</dd>' +

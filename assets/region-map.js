@@ -5,7 +5,7 @@
     { key: "tw", shortRole: "晶圓代工", name: "台灣", region: "台灣", role: "晶片設計與晶圓代工",
       detail: "聯發科設計系統單晶片，台積電承接受託製造。OECD 的 2025 年廠址調查顯示，台灣的先進邏輯晶圓產能居首。", pin: [773,149], label: [865,164] },
     { key: "us", shortRole: "晶片設計", name: "美國", region: "美國", role: "晶片設計與邏輯製造",
-      detail: "NVIDIA 在美國設計晶片，向海外夥伴採購晶圓與記憶體。亞利桑那等州也設有晶圓廠，可從廠址追蹤境內產能。", pin: [246,101], label: [219,140] },
+      detail: "NVIDIA 設計晶片，FY2025 報告列出台積電與三星提供晶圓製造，美光、SK 海力士與三星供應記憶體。美國亞利桑那州另有晶圓廠，可依廠址追蹤境內產能。", pin: [246,101], label: [219,140] },
     { key: "kr", shortRole: "記憶體", name: "南韓", region: "南韓", role: "DRAM 與 NAND 記憶體",
       detail: "三星電子、SK 海力士在南韓製造記憶體。DRAM 提供運算時的短期資料存取，NAND 則用於斷電後仍能保存資料的儲存裝置。", pin: [773,109], label: [801,62] },
     { key: "jp", shortRole: "快閃記憶體", name: "日本", region: "日本", role: "快閃記憶體與功率晶片",

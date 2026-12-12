@@ -25,3 +25,6 @@ BIS,產業安全局,Bureau of Industry and Security,美國商務部轄下，負�
 FDPR,外國直接產品規則,Foreign Direct Product Rule,在美國境外製造、但直接使用特定美國技術或設備生產的產品，也可能受 EAR 管轄。,
 301 關稅,301 關稅,Section 301 tariffs,依美國《1974 年貿易法》第 301 條，針對被認定不公平的貿易做法課徵的關稅。,
 232 條款,232 條款,Section 232,依美國《1962 年貿易擴張法》第 232 條，以國家安全為由調整特定產品進口。,
+SOI,絕緣層上覆矽,Silicon on insulator,在基板與上層薄矽之間加入絕緣層的一類晶圓。環球晶與格芯的供應協議就是這類材料的案例。,materials
+Tape-out,設計定案（投片）,Tape-out,晶片設計團隊將定案的版圖資料交給晶圓廠，用於製作光罩與後續製造。另須查驗流片、測試及量產進度。,ic-design
+Turnkey,一站式委外服務,Turnkey services,客戶依合約將多道工序交由同一窗口統籌。例如晶圓製造、封裝及測試仍可能由不同企業執行。,foundry

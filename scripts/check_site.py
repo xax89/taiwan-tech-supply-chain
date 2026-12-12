@@ -97,6 +97,19 @@ for name, field, targets in [
     ("relations", "from", nodes), ("relations", "to", nodes), ("glossary", "segment_id", ids["segments"]),
 ]:
     references(data[name], field, targets, name)
+pairs = {(r["from"], r["to"]) for r in data["relations"]}
+if len(pairs) != len(data["relations"]):
+    errors.append("Duplicate directed pair in relations")
+for relation in data["relations"]:
+    if relation["nature"] not in {"supply", "cooperation", "planned", "product"}:
+        errors.append(f"Missing relationship classification for {relation['from']} / {relation['to']}")
+for field in ("company_a", "company_b"):
+    references(data["evidence_gaps"], field, nodes, "evidence_gaps")
+for gap in data["evidence_gaps"]:
+    if (gap["company_a"], gap["company_b"]) in pairs:
+        errors.append("Pending pair also appears in published relations")
+    if not all(gap[field].strip() for field in ("review", "missing", "source", "checked")):
+        errors.append(f"Incomplete evidence review: {gap['company_a']} / {gap['company_b']}")
 for event in data["events"]:
     try:
         date.fromisoformat(event["sort"])

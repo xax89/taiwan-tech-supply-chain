@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102330">
   <title>公司｜全球科技硬體產業鏈知識庫</title>
-  <meta name="description" content="全球科技硬體公司資料庫與供需關係圖：核心產品、客戶、供應商與附來源的事實。">
+  <meta name="description" content="全球科技硬體公司資料庫與供需關係圖：台美代工、封測、設備、設計合作及品牌供應關係，附公司資料與原始出處。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102330'/%3E%3Cpath d='M8 22V10h3v9h9v3z' fill='%23f0c26b'/%3E%3Ccircle cx='22' cy='10' r='2.6' fill='%23f0c26b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-us-tw">
   <style>
     dialog.drawer { margin: 0 0 0 auto; padding: 0; left: auto; max-width: 100%; max-height: 100%; border: 0; color: inherit; }
     dialog.drawer[open] { transform: none; }
@@ -29,6 +29,7 @@
   <div class="kicker">公司</div>
   <h1>公司資料庫與供需關係圖</h1>
   <p><span id="coverage">依價值鏈環節瀏覽各地公司。</span>可依國家或產業篩選，也能搜尋產品、客戶或股票代碼。點選公司可查供需關係、揭露時間與出處。</p>
+  <nav class="company-shortcuts" aria-label="公司頁目錄"><a href="#us-tw">台美供應鏈關係</a><a href="#graph">全站關係圖</a><a href="#list">公司列表</a></nav>
 </div></div>
 <div class="shell">
   <section class="page-section" id="graph">
@@ -39,6 +40,22 @@
     <p id="graphFallback" class="small" hidden>互動圖暫未載入，可展開下方關係清單，或從公司列表查個別企業。</p>
     <div class="graph-wrap"><div id="chainChart" role="img" aria-label="供需關係圖，文字資料見下方關係清單"></div><div class="legend" id="legend"></div></div>
     <details id="relationList"><summary id="relationCount">查看關係清單</summary><ul id="relationRows"></ul></details>
+  </section>
+  <section class="page-section" id="us-tw" aria-labelledby="us-tw-title">
+    <h2 id="us-tw-title">台美供應鏈關係</h2>
+    <p class="lead">依公司總部所在地對照台美兩端。箭頭由供應方指向客戶，技術合作、股權、機型用料與預約產能以無箭頭連線表示。供應商名錄可確認企業列名，個別品項、出貨量與合作期間需依各筆來源判讀。</p>
+    <div class="bilateral-filters">
+      <label>台灣公司<select id="bilatTaiwan"><option value="">全部公司</option></select></label>
+      <label>美國公司<select id="bilatCompany"><option value="">全部公司</option></select></label>
+      <label>供應方向<select id="bilatDirection"><option value="">全部方向</option><option value="tw-us">台灣供應美國</option><option value="us-tw">美國供應台灣</option><option value="neutral">其他關係（無箭頭）</option></select></label>
+      <label>關係類型<select id="bilatType"><option value="">全部類型</option></select></label>
+      <label>證據狀態<select id="bilatEvidence"><option value="">全部狀態</option><option value="已查證">已查證且附來源</option><option value="一方稱">一方稱且附來源</option><option value="missing">待補來源</option></select></label>
+    </div>
+    <div class="bilateral-paging">
+      <p id="bilatCount" class="small" aria-live="polite"></p>
+      <div id="bilatPages" hidden><button class="chip" id="bilatPrevious" type="button">上一頁</button> <button class="chip" id="bilatNext" type="button">下一頁</button></div>
+    </div>
+    <ul id="bilatRows" class="bilateral-rows"><li class="loading">載入台美公司關係中…</li></ul>
   </section>
   <section class="page-section" id="list">
     <h2>公司列表</h2>
@@ -89,7 +106,8 @@
     return '<a href="'+S.esc(value.trim())+'" target="_blank" rel="noopener">查看來源</a>';
   }
   function hasSupplyDirection(r){
-    if (!hasSource(r.source) || /合作|集團|鄰接|平台|待查|沿革|關係企業|未具名|匿名|適用範圍/.test(r.type)) return false;
+    if (r.nature) return r.nature === "supply";
+    if (!hasSource(r.source) || /合作|集團|鄰接|平台|待查|沿革|關係企業|未具名|匿名|適用範圍|品牌客戶名錄|認證|驗證|獎|共同開發|聯盟|備忘錄|相容/.test(r.type)) return false;
     return !/未具名|未揭露(?:客戶|供應商)(?:名|身分)|不具名|匿名/.test(r.detail);
   }
 
@@ -156,7 +174,7 @@
         if (p.dataType === "edge") return "<b>" + S.esc(nameOf(p.data.source)) + (p.data.directional ? " → " : " 與 ") + S.esc(nameOf(p.data.target)) + "</b><br>" + S.esc(p.data.value) + "（" + S.esc(p.data.verified) + "）<br><span style='font-size:11px'>" + S.esc(p.data.detail) + "</span>";
         if (p.data.header) return "";
         var c = p.data.company;
-        if (c) return S.companyMark(c) + ' <b>' + S.esc(c.name_zh) + '</b> ' + S.esc(c.ticker) + '<br>' + S.esc(c.niche);
+        if (c) return S.companyMark(c) + ' <b>' + S.esc(c.name_zh) + '</b> · ' + S.esc(c.country) + ' · ' + S.esc(c.ticker) + '<br>' + S.esc(c.niche);
         var ext = extById[p.data.id];
         return (ext && graphLogos[ext.id] ? S.companyMark(ext) + ' ' : '') + S.esc(p.data.name);
       }, extraCssText: "max-width:320px;white-space:normal;" },
@@ -182,6 +200,89 @@
       };
       img.src = url;
     });
+  }
+
+  /* ---------- 台美供應鏈關係 ---------- */
+  function mountBilateralIndex() {
+    var taiwanSelect = document.getElementById("bilatTaiwan");
+    var companySelect = document.getElementById("bilatCompany");
+    var directionSelect = document.getElementById("bilatDirection");
+    var typeSelect = document.getElementById("bilatType");
+    var evidenceSelect = document.getElementById("bilatEvidence");
+    var list = document.getElementById("bilatRows");
+    var previous = document.getElementById("bilatPrevious");
+    var next = document.getElementById("bilatNext");
+    var page = 0, pageSize = 6, records = [];
+
+    D.relations.forEach(function(r) {
+      var from = byId[r.from] || extById[r.from], to = byId[r.to] || extById[r.to];
+      if (!from || !to) return;
+      var taiwanFirst = from.country === "台灣" && to.country === "美國";
+      if (!taiwanFirst && !(from.country === "美國" && to.country === "台灣")) return;
+      records.push({ row: r, taiwan: taiwanFirst ? from : to, usa: taiwanFirst ? to : from,
+        direction: hasSupplyDirection(r) ? (taiwanFirst ? "tw-us" : "us-tw") : "neutral",
+        evidence: hasSource(r.source) ? r.verified : "missing" });
+    });
+    var priority = { "已查證": 0, "一方稱": 1, missing: 2 };
+    records.sort(function(a, b) {
+      return priority[a.evidence] - priority[b.evidence] ||
+        a.usa.name_zh.localeCompare(b.usa.name_zh, "zh-Hant") ||
+        a.taiwan.name_zh.localeCompare(b.taiwan.name_zh, "zh-Hant");
+    });
+    function fillOptions(select, values, label) {
+      Array.from(new Set(values)).sort(function(a, b){ return label(a).localeCompare(label(b), "zh-Hant"); }).forEach(function(value) {
+        var option = document.createElement("option");
+        option.value = value; option.textContent = label(value); select.appendChild(option);
+      });
+    }
+    fillOptions(taiwanSelect, records.map(function(x){ return x.taiwan.id; }), nameOf);
+    fillOptions(companySelect, records.map(function(x){ return x.usa.id; }), nameOf);
+    fillOptions(typeSelect, records.map(function(x){ return x.row.type; }), function(type){ return type; });
+
+    function companyCell(c) {
+      var body = S.companyMark(c) + S.esc(c.name_zh);
+      var name = byId[c.id] ? '<a href="#c-'+encodeURIComponent(c.id)+'" data-profile="'+S.esc(c.id)+'">'+body+'</a>' : '<span>'+body+'</span>';
+      var role = seg[c.segment_id] ? " · "+seg[c.segment_id].name : "";
+      return '<div class="bilateral-company"><small>'+S.esc(c.country+role)+'</small>'+name+'</div>';
+    }
+    function rowHtml(record) {
+      var r = record.row;
+      var direction = { "tw-us": ["→", "台灣供應美國"], "us-tw": ["←", "美國供應台灣"], neutral: ["—", "其他關係（無箭頭）"] }[record.direction];
+      var neutralLabels = { cooperation: "合作、股權或名錄", product: "特定產品用料", planned: "協議或產能規劃" };
+      if (record.direction === "neutral" && neutralLabels[r.nature]) direction = ["—", neutralLabels[r.nature]];
+      return '<li><div class="bilateral-pair">'+companyCell(record.taiwan)+
+        '<span class="bilateral-arrow" role="img" aria-label="'+direction[1]+'" title="'+direction[1]+'">'+direction[0]+'</span>'+
+        companyCell(record.usa)+'</div><div class="bilateral-detail"><b>'+S.esc(r.type)+'</b> '+S.verifiedTag(r.verified)+
+        '<p>'+S.esc(r.detail)+'</p><span class="small">'+sourceLabel(r.source)+'</span></div></li>';
+    }
+    function render() {
+      var filtered = records.filter(function(x) {
+        return (!taiwanSelect.value || x.taiwan.id === taiwanSelect.value) &&
+          (!companySelect.value || x.usa.id === companySelect.value) &&
+          (!directionSelect.value || x.direction === directionSelect.value) &&
+          (!typeSelect.value || x.row.type === typeSelect.value) &&
+          (!evidenceSelect.value || x.evidence === evidenceSelect.value);
+      });
+      var start = page * pageSize, visible = filtered.slice(start, start + pageSize);
+      document.getElementById("bilatCount").textContent = filtered.length ? "顯示第 "+(start+1)+"–"+(start+visible.length)+" 筆，共 "+filtered.length+" 筆" : "共 0 筆";
+      document.getElementById("bilatPages").hidden = filtered.length <= pageSize;
+      previous.disabled = page === 0;
+      next.disabled = start + visible.length >= filtered.length;
+      list.innerHTML = visible.map(rowHtml).join("") || '<li class="small">目前篩選下沒有符合的關係。</li>';
+    }
+    [taiwanSelect, companySelect, directionSelect, typeSelect, evidenceSelect].forEach(function(select) {
+      select.onchange = function(){ page = 0; render(); };
+    });
+    previous.onclick = function(){ if (!previous.disabled) { page--; render(); } };
+    next.onclick = function(){ if (!next.disabled) { page++; render(); } };
+    list.addEventListener("click", function(event) {
+      var link = event.target.closest("a[data-profile]");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      link.focus();
+      openDrawer(link.getAttribute("data-profile"));
+    });
+    render();
   }
 
   /* ---------- 公司卡片 ---------- */
@@ -265,12 +366,16 @@
     document.getElementById("legend").innerHTML = bands.map(function(b){ return '<span><span class="dot" style="background:'+BAND_COLOR[b]+'"></span>'+b+'</span>'; }).join("") + '<span><span class="dot ext"></span>外部關係節點</span>';
     var tb = document.getElementById("toggleExt");
     tb.onclick = function(){ showExt = !showExt; tb.setAttribute("aria-pressed", showExt); renderChart(); };
+    mountBilateralIndex();
     renderCards();
     renderChart();
     loadGraphLogos(d.companies.concat(d.external_nodes));
     if (!window.echarts && document.readyState !== "complete") window.addEventListener("load", renderChart, { once: true });
     var m = location.hash.match(/^#c-(.+)$/); if (m) openDrawer(m[1]);
-  }).catch(function(e){ document.getElementById("cards").innerHTML = '<p class="error">'+e.message+'</p>'; });
+  }).catch(function(e){
+    document.getElementById("cards").innerHTML = '<p class="error">'+S.esc(e.message)+'</p>';
+    document.getElementById("bilatRows").innerHTML = '<li class="error">台美關係無法載入，請重新整理，或查看<a href="data/relations.csv">關係資料表</a>。</li>';
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,16 @@
+﻿company_a,company_b,question,review,missing,source,checked
+psmc,novatek,晶圓代工,聯詠列晶圓、封裝、測試三種主要供應商。2025 年論壇有 26 家供應商與會，官方頁未列名。,缺直接點名力積電台灣母公司的委製資料。公開報導中力積電董事長所指的聯詠訂單是合肥晶合集成，不能把該廠訂單算給力積電。,https://esg.novatek.com.tw/zh-tw/partner/supplier,2026-12-13
+vis,nanya,集團歸屬,台積電在 2026 年的世界先進持股處分公告列明投資關係。南亞塑膠的轉投資事業列有南亞科技。,沒有證據支持世界先進與南亞科屬同集團或有現行 DRAM 委製關係。,https://pr.tsmc.com/chinese/news/3314,2026-12-13
+delta,foxconn,伺服器電源,美國國際貿易委員會第 337-TA-1370 號調查公開意見第 7 頁列出台達與乾坤製造的模組，並記載案中下游製造商將其中一種以上裝入運算系統。Vicor 申訴書另引 2021 年 FII 的電路圖，圖中型號為台達 U50SU4P162PMDRF。,委員會公開段落彙總兩家模組製造商，個別型號辨識來自申訴方。這可作為特定伺服器電源模組的查核線索，尚缺鴻海具名的公開採購或出貨文件以支持一般性供貨。,https://fedcircuitblog.com/wp-content/uploads/2025/09/Vicor_Opening-brief.pdf#page=90,2026-12-13
+delta,quanta,伺服器電源,美國國際貿易委員會第 337-TA-1370 號調查公開意見第 7 頁將台達及乾坤列為模組製造商，並記載案中下游製造商組裝採用。Vicor 在申訴書第 75 段稱，廣達在 2022 年口頭說明出貨的伺服器板採用台達 U50SU4P162。,公開裁決段落未拆分廣達各機型的模組供應商。Vicor 轉述的特定機板線索，仍需廣達或台達的公開對應文件，不能擴大為整個產品線的直接供貨。,https://fedcircuitblog.com/wp-content/uploads/2025/09/Vicor_Opening-brief.pdf#page=90,2026-12-13
+novatek,auo,產業鄰接／具名交易,聯詠產品型錄說明顯示驅動 IC 應用，缺少友達向聯詠採購的具名資料。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://www.novatek.com.tw/zh-TW/Product/product/Index/display_driver_ic,2026-12-13
+novatek,innolux,產業鄰接／具名交易,聯詠產品型錄說明顯示驅動 IC 應用，缺少群創向聯詠採購的具名資料。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://www.novatek.com.tw/zh-TW/Product/product/Index/display_driver_ic,2026-12-13
+auo,hpe,公司身分／交易,HP Inc. 與 Hewlett Packard Enterprise 於 2015 年分拆。原線索屬 PC 業務，尚缺友達供應 HPE 的資料。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://h20195.www2.hp.com/v2/getpdf.aspx/c05154920.pdf#page=136,2026-12-13
+innolux,foxconn,集團歸屬,群創 2023 年報列鴻海直接持股 1.40%，可核實當日的持股。,舊說法的子公司身分、控制與直接供貨仍需對應年度的合併範圍或交易文件。,https://www.innolux.com/Uploads/22/2023%E5%85%AC%E5%8F%B8%E5%B9%B4%E5%A0%B1_5239e8.pdf#page=95,2026-12-13
+kyec,apple,測試服務,原說法將京元電子投資人簡報的產業排行當成客戶名單。簡報以星號標記客戶，不能僅按 Apple 出現在排行認定採購。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf,2026-12-13
+ase,novatek,封裝代工,日月光公司的封裝能力介紹未列聯詠是特定封裝服務的客戶。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://www.aseglobal.com/ch/about/,2026-12-13
+largan,samsung,手機鏡頭供應,舊資料引述人物介紹。手機鏡頭產品及匿名客戶收入無法單獨指向三星。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://barfinex.com/persons/adam-lin-largan,2026-12-13
+auo,apple,Mac筆電面板供應,原線索為文件分享頁，尚未取得對應的 Mac 機型、期間及具名供應商原件。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://www.docin.com/touch_new/preview_new.do?id=4963663726,2026-12-13
+innolux,apple,MacBook Air面板供應,舊說法以鴻海組裝推論面板來源，仍缺可指明機型或期間的具名採購資料。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://policyrisk.com/supplymap/computers-and-laptops,2026-12-13
+nanya,microsoft,記憶體客戶報導,間接新聞引述這家企業為客戶，尚無交易雙方具名文件說明記憶體採購。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/,2026-12-13
+nanya,qualcomm,記憶體客戶報導,間接新聞引述這家企業為客戶，尚無交易雙方具名文件說明記憶體採購。,尚需交易方名錄、財報或產品型號能對應兩家公司。,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/,2026-12-13
