@@ -37,9 +37,10 @@ CSV 可以用 Excel、Numbers 或 Google 試算表打開編輯，存檔時選 **
 | 補價值鏈環節內容 | `segments.csv` | `business_model`、`global_players`、`regions`、`taiwan`、`notes` 欄，空白會顯示「待補」 |
 | 補國家內容 | `regions.csv` | `strengths`、`key_companies`、`policies`、`notes` 欄 |
 | 新增政策或事件 | `events.csv` | 一列一則，見下方欄位說明 |
-| 新增公司 | `companies.csv` | `segment_id` 填環節代號，`country` 填國家（要和 `regions.csv` 的 `id` 一致，相關頁面才會自動帶入） |
+| 新增公司 | `companies.csv` | `segment_id` 填環節代號，`country` 依營運總部填國家或區域（要和 `regions.csv` 的 `id` 一致，相關頁面才會自動帶入） |
 | 新增公司事實 | `company_facts.csv` | `company_id` 對應公司的 `id` |
-| 新增公司關係 | `relations.csv` | 具方向的供應關係由 `from` 指向 `to`。合作、平台及待查關係另填類型。外部公司先加到 `external_nodes.csv` |
+| 新增公司關係 | `relations.csv` | 具方向的供應關係由 `from` 指向 `to`。欄位 `nature` 可填 supply（具名供應）、cooperation（共同設計、認證、持股、歷史名錄等）、product（特定機型用料）、planned（預約產能或規劃中協議）；後三類在圖上使用無箭頭連線。外部公司先加到 `external_nodes.csv` |
+| 保存待查關係 | `evidence_gaps.csv` | 保留配對、查過的資料、缺件及查核日，可於來源與方法頁查看 |
 | 新增名詞 | `glossary.csv` | |
 | 新增觀察 | `themes.csv` | `period` 標記資料期間，`note` 寫來源支持的觀察，`question` 寫待查問題，`sources` 填「標題\|網址」。`companies` 為延伸查閱的公司 ID |
 | 記錄這次更新 | `changelog.csv` | 在最上面加一列，首頁會顯示最新三筆 |

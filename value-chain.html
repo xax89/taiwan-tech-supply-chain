@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-logos">
   <style>
     .share-figure { margin: 1.2rem 0 1.8rem; max-width: 39rem; }
     .share-figure figcaption { color: var(--ink); font-weight: 700; margin-bottom: .4rem; }
@@ -20,6 +20,42 @@
     .share-track::before { content: ""; display: block; width: var(--share); height: 100%; background: #396e72; }
     .share-figure .tw .share-track::before { background: #a75a25; }
     .share-figure .value { text-align: right; font-variant-numeric: tabular-nums; }
+    .segment-fields { margin: 1rem 0 0; }
+    .segment-fields dt { display: block; color: var(--navy); font-weight: 700; }
+    .segment-fields dd { display: block; min-width: 0; margin: .3rem 0 0; overflow-wrap: anywhere; }
+    .segment-fields dd + dt { margin-top: 1.1rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+    .segment-fields dt [aria-hidden] { margin-inline-end: .45em; }
+    .segment-fields dd p { white-space: pre-line; }
+    .segment-fields dd p + p { margin-top: .5rem; }
+    .segment-fields .mini-list { display: grid; justify-items: start; gap: .3rem; }
+    .segment-sources { display: flex; flex-wrap: wrap; gap: .15rem .85rem; margin: .35rem 0 .55rem; font-size: .86rem; }
+    .segment-field-guide dd + dt { margin-top: .55rem; padding: 0; border: 0; }
+    .segment-field-guide + .small { margin-top: .9rem; }
+    .coverage-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem 1rem; margin: .9rem 0; }
+    .coverage-controls label { display: grid; gap: .15rem; font-weight: 700; font-size: .9rem; }
+    .coverage-controls[hidden], .coverage-controls [hidden] { display: none; }
+    .coverage-controls select { max-width: 100%; min-height: 2.6rem; border: 1px solid var(--line); border-radius: .3rem; background: white; padding: .3rem .6rem; color: var(--ink); font: inherit; }
+    #case-coverage :is(select, .tablescroll):focus-visible { outline: 3px solid #ce7622; outline-offset: 2px; }
+    #coverage-status { color: var(--muted); }
+    #coverage-table { width: 100%; max-width: 100%; margin-top: .45rem; }
+    #coverage-table caption { font-weight: 700; }
+    #coverage-table :is(th,td) { padding: .35rem .4rem; vertical-align: middle; }
+    #coverage-table td { font-variant-numeric: tabular-nums; }
+    #coverage-table.matrix { min-width: 39rem; }
+    #coverage-table.matrix tr:not(.coverage-detail) > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
+    #coverage-table.matrix thead tr th:first-child { background: #e4ebe6; }
+    #coverage-table.matrix tr > :not(:first-child), #coverage-table .case-number { text-align: center; }
+    #coverage-table.matrix td { padding: .18rem; }
+    #coverage-table .case-count { display: block; width: 100%; min-height: 2.5rem; min-width: 2.5rem; padding: .1rem; border: 0; border-radius: .25rem; color: #144a50; background: #e1efea; cursor: pointer; font: 700 1rem/1.3 var(--sans); font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: .15em; }
+    #coverage-table .case-count[data-tone="mid"] { background: #b6d7cc; }
+    #coverage-table .case-count[data-tone="high"] { background: #396e72; color: white; }
+    #coverage-table .case-count[aria-expanded="true"] { outline: 2px solid var(--navy); outline-offset: -2px; }
+    #coverage-table .coverage-detail td { text-align: start; padding: .7rem; background: #eef4ee; }
+    #coverage-table .coverage-detail div { position: sticky; left: .25rem; width: fit-content; max-width: min(36rem, 76vw); }
+    #coverage-table .mini-list { margin: .2rem 0; }
+    #coverage-table:not(.matrix) th[scope="row"] { width: 30%; }
+    #coverage-table:not(.matrix) .case-number { width: 4.5rem; }
+    #coverage-table tfoot { font-weight: 700; }
   </style>
 </head>
 <body id="top" data-page="value-chain.html" data-updated="2026-12-13">
@@ -31,15 +67,37 @@
   <p>每個環節用同一個模板整理：在做什麼、怎麼賺錢、誰是主要玩家、各國位置、台灣的角色，以及相關的政策與事件。標示「待補」的欄位，是還沒整理的部分。</p>
 </div></div>
 <div class="shell layout">
-  <nav class="toc" aria-label="本頁目錄" id="toc"><h2>本頁目錄</h2><a href="#how">怎麼讀這一頁</a><a href="#value-added">各國附加價值占比</a></nav>
+  <nav class="toc" aria-label="本頁目錄" id="toc"><h2>本頁目錄</h2><a href="#how">怎麼讀這一頁</a><a href="#case-coverage">環節與總部地區</a><a href="#value-added">各國附加價值占比</a></nav>
   <article>
     <section class="page-section" id="how">
       <h2>怎麼讀這一頁</h2>
       <p>晶片段的順序是：EDA 與矽智財 → IC 設計 → 晶圓製造（加上記憶體）→ 封裝測試，設備與材料則供應給製造和封測。晶片和零組件、面板一起交給電子代工組裝成終端產品，再由品牌銷售。同一家公司可能橫跨多個環節，本站依主要業務歸類。</p>
       <div class="callout"><h3>每個環節的欄位</h3>
-        <p><b>商業模式</b>：怎麼賺錢、成本結構、進入門檻。<b>全球主要玩家</b>：已取得來源的代表公司。市占排名須有相同年度與產品範圍的統計。<b>各國位置</b>：哪些國家強、為什麼。<b>台灣的角色</b>：台灣公司與強弱項。<b>相關事件</b>：從「政策與事件」自動帶入。</p>
+        <dl class="segment-fields segment-field-guide">
+          <dt><span aria-hidden="true">🔎</span>環節介紹</dt><dd>這個環節交付什麼產品或服務。</dd>
+          <dt><span aria-hidden="true">💼</span>商業模式</dt><dd>收入從哪裡來，成本和進入門檻在哪裡。</dd>
+          <dt><span aria-hidden="true">🏢</span>主要玩家</dt><dd>有公開來源的代表性公司。比較市占時，請留意年度與產品範圍。</dd>
+          <dt><span aria-hidden="true">🌐</span>海外公司檔案</dt><dd>點選公司名稱可查看企業資料和供應關係。</dd>
+          <dt><span aria-hidden="true">🗺️</span>各國位置</dt><dd>各國或地區負責的工作，以及企業總部和生產據點的位置。</dd>
+          <dt><span aria-hidden="true">🇹🇼</span>台灣的角色</dt><dd>台灣企業負責的產品、技術與服務。</dd>
+          <dt><span aria-hidden="true">📅</span>相關事件</dt><dd>影響這個環節的政策與產業事件。</dd>
+          <dt><span aria-hidden="true">📝</span>補充</dt><dd>比較數據或理解產品分類時要留意的細節。</dd>
+          <dt><span aria-hidden="true">🧩</span>待補</dt><dd>仍在蒐集資料的欄位。</dd>
+        </dl>
         <p class="small">內容存在 <code>data/segments.csv</code>，用 Excel 或 Google 試算表即可編輯；欄位內可用 <code>**粗體**</code> 和 <code>[文字](網址)</code>。</p>
       </div>
+    </section>
+    <section class="page-section" id="case-coverage" aria-labelledby="coverage-heading">
+      <h2 id="coverage-heading">各環節的公司總部在哪裡？</h2>
+      <p>依公司總部所在地區和主要業務環節，每家公司計一次。數字代表本站收錄的案例家數，0 代表尚未收錄。衡量實際市占需另查該市場的營收或出貨量。</p>
+      <div class="coverage-controls" id="coverage-controls" hidden>
+        <label>總部地區<select id="coverage-region"><option value="">全部地區</option></select></label>
+        <label id="coverage-filter-label" hidden>環節收錄狀態<select id="coverage-filter"><option value="">全部環節</option><option value="covered">已有案例</option><option value="missing">尚未收錄</option></select></label>
+      </div>
+      <p class="small" id="coverage-help"></p>
+      <p id="coverage-status" role="status" aria-live="polite">正在讀取公司案例…</p>
+      <div class="tablescroll" tabindex="0" role="region" aria-label="各環節的總部地區比較表" aria-describedby="coverage-help"><table id="coverage-table"></table></div>
+      <p class="source-line">下載本站資料　<a href="data/companies.csv" download>公司主檔</a> · <a href="data/segments.csv" download>環節分類</a> · <a href="data/regions.csv" download>總部地區</a>（CSV）</p>
     </section>
     <section class="page-section" id="value-added">
       <h2>各國附加價值占比</h2>
@@ -74,11 +132,135 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=20261213-map"></script>
+<script src="assets/site.js?v=20261213-logos"></script>
 <script>
 (function(){
   var S = Site;
+  var headings = {};
+  document.querySelectorAll(".segment-field-guide dt").forEach(function(dt){
+    headings[dt.lastChild.textContent] = dt.outerHTML;
+  });
+  function row(label, html){
+    return headings[label] + '<dd>' + html + '</dd>';
+  }
+  function formatCopy(value){
+    var template = document.createElement("template");
+    template.innerHTML = S.md(value);
+    template.content.querySelectorAll("p").forEach(function(p){
+      // Keep a paragraph's trailing source links together, immediately after its claims.
+      var last = p.lastChild, refs = [];
+      while (last && (last.nodeName === "A" || (last.nodeType === 3 && /^[\s·]*$/.test(last.textContent)))) {
+        if (last.nodeName === "A") refs.unshift(last);
+        last = last.previousSibling;
+      }
+      if (refs.length && (!last || /[。；！？]\s*$/.test(last.textContent))) {
+        var sources = document.createElement("div");
+        sources.className = "segment-sources";
+        sources.setAttribute("role", "group");
+        sources.setAttribute("aria-label", "資料來源");
+        while (p.lastChild && p.lastChild !== last) p.lastChild.remove();
+        refs.forEach(function(a){ sources.appendChild(a); });
+        p.after(sources);
+      }
+      // Break ordinary prose only. Link text, URLs and decimal points stay intact.
+      p.childNodes.forEach(function(n){
+        if (n.nodeType !== 3) return;
+        n.textContent = n.textContent
+          .replace(/([。；！？]+[」』”]*)\s*(?=[^\s）])/g, "$1\n")
+          .replace(/(%[、，])(?=[^、，。；]{1,26}\d+(?:\.\d+)?%)/g, "$1\n");
+      });
+      if (!p.textContent.trim()) p.remove();
+    });
+    return template.innerHTML;
+  }
+  function showCoverage(regions, segments, companies){
+    var regionSelect = document.getElementById("coverage-region");
+    var filter = document.getElementById("coverage-filter");
+    var status = document.getElementById("coverage-status");
+    var table = document.getElementById("coverage-table");
+    var cells = new Map(segments.map(function(s){ return [s.id, new Map()]; }));
+    var totals = new Map(regions.map(function(r){ return [r.id, 0]; }));
+    companies.forEach(function(c){
+      var group = cells.get(c.segment_id);
+      if (!group || !totals.has(c.country)) return;
+      if (!group.has(c.country)) group.set(c.country, []);
+      group.get(c.country).push(c);
+      totals.set(c.country, totals.get(c.country) + 1);
+    });
+    regions.forEach(function(r){ regionSelect.add(new Option(r.name, r.id)); });
+    document.getElementById("coverage-controls").hidden = false;
+
+    function companyList(cases){
+      return '<ul class="mini-list">' + cases.map(function(c){ return '<li>' + S.companyLink(c) + '</li>'; }).join("") + '</ul>';
+    }
+    function render(){
+      var region = regions.find(function(r){ return r.id === regionSelect.value; });
+      document.getElementById("coverage-filter-label").hidden = !region;
+      var nCovered = 0, nShown = 0, nCompanies = 0;
+      var rows = segments.map(function(s){
+        var group = cells.get(s.id);
+        var cases = region ? (group.get(region.id) || []) : Array.from(group.values()).flat();
+        if (cases.length) nCovered++;
+        nCompanies += cases.length;
+        if (region && ((filter.value === "missing" && cases.length) || (filter.value === "covered" && !cases.length))) return "";
+        nShown++;
+        var key = S.esc(s.id), heading = '<th scope="row"><a href="#seg-' + key + '">' + S.esc(s.name) + '</a></th>';
+        if (region) {
+          return '<tr>' + heading + '<td class="case-number">' + cases.length + '</td><td>' +
+            (cases.length ? companyList(cases) : '尚未收錄') + '</td></tr>';
+        }
+        var detailId = 'coverage-cases-' + key;
+        var counts = regions.map(function(r){
+          var n = (group.get(r.id) || []).length;
+          if (!n) return '<td>0</td>';
+          var tone = n > 4 ? "high" : n > 2 ? "mid" : "low";
+          return '<td><button type="button" class="case-count" data-tone="' + tone + '" data-segment="' + key +
+            '" data-region="' + S.esc(r.id) + '" aria-expanded="false" aria-controls="' + detailId +
+            '" aria-label="' + S.esc(s.name + '，' + r.name + '，' + n + ' 家公司') + '">' + n + '</button></td>';
+        }).join("");
+        return '<tr>' + heading + counts + '<td><b>' + cases.length + '</b></td></tr>' +
+          '<tr class="coverage-detail" id="' + detailId + '" hidden><td colspan="' + (regions.length + 2) + '"></td></tr>';
+      }).join("");
+      if (!nShown) rows = '<tr><td colspan="3">此地區沒有符合條件的環節。</td></tr>';
+      var scope = region ? region.name : "全部地區";
+      document.getElementById("coverage-help").textContent = region ?
+        '選擇收錄狀態可查看尚缺案例的環節。點選公司名稱可開啟檔案。' :
+        '選取表格中的家數可展開公司名單。底色由淺到深依序表示 1–2 家、3–4 家、5 家以上。手機可左右捲動或選擇單一地區。';
+      status.textContent = scope + '共收錄 ' + nCompanies + ' 家公司，涵蓋 ' + nCovered + ' 個環節，尚有 ' +
+        (segments.length - nCovered) + ' 個環節未收錄。' + (region && filter.value ? '目前顯示 ' + nShown + ' 個環節。' : '');
+      table.className = region ? "" : "matrix";
+      table.innerHTML = '<caption>' + S.esc(scope) + '的公司案例家數</caption><thead><tr><th scope="col">環節</th>' +
+        (region ? '<th scope="col" class="case-number">家數</th><th scope="col">公司檔案</th>' :
+          regions.map(function(r){ return '<th scope="col">' + S.esc(r.name.split('（')[0]) + '</th>'; }).join("") + '<th scope="col">合計</th>') +
+        '</tr></thead><tbody>' + rows + '</tbody>' +
+        (region ? '' : '<tfoot><tr><th scope="row">地區合計</th>' + regions.map(function(r){ return '<td>' + totals.get(r.id) + '</td>'; }).join("") +
+          '<td>' + nCompanies + '</td></tr></tfoot>');
+    }
+    table.addEventListener("click", function(event){
+      var button = event.target.closest(".case-count");
+      if (!button) return;
+      var previous = table.querySelector('[aria-expanded="true"]');
+      if (previous) {
+        document.getElementById(previous.getAttribute("aria-controls")).hidden = true;
+        previous.setAttribute("aria-expanded", "false");
+        if (previous === button) return;
+      }
+      var segment = segments.find(function(s){ return s.id === button.dataset.segment; });
+      var region = regions.find(function(r){ return r.id === button.dataset.region; });
+      var cases = cells.get(segment.id).get(region.id);
+      var details = document.getElementById(button.getAttribute("aria-controls"));
+      details.cells[0].innerHTML = '<div><b>' + S.esc(segment.name + ' · ' + region.name) + '</b>' + companyList(cases) + '</div>';
+      details.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    });
+    regionSelect.addEventListener("change", function(){ filter.value = ""; render(); });
+    filter.addEventListener("change", render);
+    render();
+  }
   S.loadAll(["segments","companies","events"]).then(function(d){
+    S.loadCSV("regions").then(function(regions){ showCoverage(regions, d.segments, d.companies); }).catch(function(e){
+      document.getElementById("coverage-status").textContent = e.message;
+    });
     var toc = document.getElementById("toc"), lastBand = "";
     d.segments.forEach(function(s){
       if (s.band !== lastBand) { toc.insertAdjacentHTML("beforeend", '<div class="band-label">'+S.esc(s.band)+'</div>'); lastBand = s.band; }
@@ -87,32 +269,37 @@
     var missing;
     function field(label, value, col){
       if (!value) { missing.push([label, col]); return ""; }
-      return '<dt>'+label+'</dt><dd>'+S.md(value)+'</dd>';
+      return row(label, formatCopy(value));
     }
     function missingRow(file){
       if (!missing.length) return "";
-      return '<dt>待補</dt><dd><div class="todo">' + missing.map(function(m){ return '<b>'+m[0]+'</b>'; }).join("、") +
-        '　<span class="small">（填在 <code>data/'+file+'</code> 的 ' + missing.map(function(m){ return '<code>'+m[1]+'</code>'; }).join("、") + ' 欄）</span></div></dd>';
+      return row("待補", '<div class="todo">' + missing.map(function(m){ return '<b>'+m[0]+'</b>'; }).join("、") +
+        '　<span class="small">（填在 <code>data/'+file+'</code> 的 ' + missing.map(function(m){ return '<code>'+m[1]+'</code>'; }).join("、") + ' 欄）</span></div>');
     }
     document.getElementById("segments").innerHTML = d.segments.map(function(s){
       var cos = d.companies.filter(function(c){ return c.segment_id === s.id && c.country === "台灣"; });
+      var overseas = d.companies.filter(function(c){ return c.segment_id === s.id && c.country !== "台灣"; });
       var evs = d.events.filter(function(e){ return S.list(e.segments).indexOf(s.id) > -1; });
       missing = [];
-      var tw = (s.taiwan ? S.md(s.taiwan) : "") +
+      var tw = (s.taiwan ? formatCopy(s.taiwan) : "") +
         (cos.length ? '<p class="small" style="margin-top:.5rem">本站收錄的台灣公司：</p><ul class="mini-list">' + cos.map(function(c){ return '<li>'+S.companyLink(c)+'</li>'; }).join("") + '</ul>' : "");
       return '<section class="page-section" id="seg-'+s.id+'">' +
         '<div class="seg-head"><span class="tag band-'+s.band+'">'+S.esc(s.band)+'</span><h2 class="section-title">'+S.esc(s.name)+'</h2><span class="en">'+S.esc(s.name_en)+'</span></div>' +
-        '<p class="lead">'+S.esc(s.what)+'</p><dl class="fieldgrid">' +
+        '<dl class="segment-fields">' + field("環節介紹", s.what, "what") +
         field("商業模式", s.business_model, "business_model") +
-        field("全球主要玩家", s.global_players, "global_players") +
+        field("主要玩家", s.global_players, "global_players") +
+        (overseas.length ? row("海外公司檔案", '<ul class="mini-list">' + overseas.map(function(c){ return '<li>'+S.companyLink(c)+' · '+S.esc(c.country)+'</li>'; }).join("") + '</ul>') : "") +
         field("各國位置", s.regions, "regions") +
-        (tw ? '<dt>台灣的角色</dt><dd>' + tw + '</dd>' : (missing.push(["台灣的角色", "taiwan"]), "")) +
-        '<dt>相關事件</dt><dd>' + (evs.length ? '<ul class="event-links">' + evs.map(function(e){ return '<li><span class="d">'+S.esc(e.date_label)+'</span><a href="events.html#'+e.id+'">'+S.esc(e.title)+'</a></li>'; }).join("") + '</ul>' : '<span class="small">尚無。在 <code>data/events.csv</code> 的 <code>segments</code> 欄填入 <code>'+s.id+'</code> 就會出現在這裡。</span>') + '</dd>' +
-        (s.notes ? '<dt>補充</dt><dd>'+S.md(s.notes)+'</dd>' : '') +
+        (tw ? row("台灣的角色", tw) : (missing.push(["台灣的角色", "taiwan"]), "")) +
+        row("相關事件", evs.length ? '<ul class="event-links">' + evs.map(function(e){ return '<li><span class="d">'+S.esc(e.date_label)+'</span><a href="events.html#'+e.id+'">'+S.esc(e.title)+'</a></li>'; }).join("") + '</ul>' : '<span class="small">尚無。在 <code>data/events.csv</code> 的 <code>segments</code> 欄填入 <code>'+s.id+'</code> 就會出現在這裡。</span>') +
+        (s.notes ? row("補充", formatCopy(s.notes)) : '') +
         missingRow("segments.csv") + '</dl></section>';
     }).join("");
-    if (location.hash) { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
-  }).catch(function(e){ document.getElementById("segments").innerHTML = '<p class="error">'+e.message+'</p>'; });
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }).catch(function(e){
+    document.getElementById("coverage-status").textContent = e.message;
+    document.getElementById("segments").innerHTML = '<p class="error">'+S.esc(e.message)+'</p>';
+  });
 })();
 </script>
 </body>

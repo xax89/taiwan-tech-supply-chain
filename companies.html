@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102330">
   <title>公司｜全球科技硬體產業鏈知識庫</title>
-  <meta name="description" content="全球科技硬體公司資料庫與供需關係圖：核心產品、客戶、供應商與附來源的事實。">
+  <meta name="description" content="全球科技硬體公司資料庫與供需關係圖：台美代工、封測、設備、設計合作及品牌供應關係，附公司資料與原始出處。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102330'/%3E%3Cpath d='M8 22V10h3v9h9v3z' fill='%23f0c26b'/%3E%3Ccircle cx='22' cy='10' r='2.6' fill='%23f0c26b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-logos">
   <style>
     dialog.drawer { margin: 0 0 0 auto; padding: 0; left: auto; max-width: 100%; max-height: 100%; border: 0; color: inherit; }
     dialog.drawer[open] { transform: none; }
@@ -19,6 +19,24 @@
     #relationRows li { margin-block: .65rem; }
     #graph details { margin: 1rem 0; }
     #graph summary { cursor: pointer; }
+    .bilat-analysis { margin: 1.25rem 0; border-block: 1px solid var(--line); padding: 1rem 0; }
+    .bilat-analysis h3 { margin: 0; }
+    .bilat-analysis p { margin: .2rem 0 .65rem; }
+    .bilat-mix-row { width: 100%; min-height: 2.9rem; display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(4rem, 1.5fr) 7rem;
+      align-items: center; gap: 1rem; text-align: left; padding: .45rem .6rem; border: 1px solid transparent; border-radius: .35rem; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+    .bilat-mix-row:hover:not(:disabled), .bilat-mix-row[aria-pressed="true"] { background: #edf5f5; border-color: var(--link); }
+    .bilat-mix-row:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; }
+    .bilat-mix-row:disabled { color: var(--muted); cursor: default; }
+    .bilat-mix-label { min-width: 0; font-weight: 700; }
+    .bilat-mix-label small { display: block; font-size: .78rem; line-height: 1.45; color: var(--muted); font-weight: 400; overflow-wrap: anywhere; }
+    .bilat-mix-track { height: .55rem; background: #e1e8e6; border-radius: 1rem; overflow: hidden; }
+    .bilat-mix-track i { display: block; height: 100%; background: var(--link); }
+    .bilat-mix-value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bilat-analysis .chip { margin-top: .45rem; }
+    @media (max-width: 600px) {
+      .bilat-mix-row { grid-template-columns: minmax(0,1fr) auto; gap: .3rem .5rem; padding: .45rem .25rem; }
+      .bilat-mix-track { grid-column: 1 / -1; grid-row: 2; }
+    }
   </style>
   <script src="assets/echarts/echarts.min.js" defer></script>
 </head>
@@ -29,6 +47,7 @@
   <div class="kicker">公司</div>
   <h1>公司資料庫與供需關係圖</h1>
   <p><span id="coverage">依價值鏈環節瀏覽各地公司。</span>可依國家或產業篩選，也能搜尋產品、客戶或股票代碼。點選公司可查供需關係、揭露時間與出處。</p>
+  <nav class="company-shortcuts" aria-label="公司頁目錄"><a href="#us-tw">台美供應鏈關係</a><a href="#graph">全站關係圖</a><a href="#list">公司列表</a></nav>
 </div></div>
 <div class="shell">
   <section class="page-section" id="graph">
@@ -37,8 +56,30 @@
     <div class="filters" id="gBand"><span class="label">篩選</span></div>
     <div class="filters"><button class="chip" id="toggleExt" aria-pressed="false">顯示外部關係節點</button></div>
     <p id="graphFallback" class="small" hidden>互動圖暫未載入，可展開下方關係清單，或從公司列表查個別企業。</p>
-    <div class="graph-wrap"><div id="chainChart" role="img" aria-label="供需關係圖，文字資料見下方關係清單"></div><div class="legend" id="legend"></div></div>
+    <div class="graph-wrap"><div class="graph-scroll" tabindex="0" role="region" aria-label="供需關係圖，可左右捲動"><div id="chainChart" role="img" aria-label="供需關係圖，文字資料見下方關係清單"></div></div><div class="legend" id="legend"></div></div>
     <details id="relationList"><summary id="relationCount">查看關係清單</summary><ul id="relationRows"></ul></details>
+  </section>
+  <section class="page-section" id="us-tw" aria-labelledby="us-tw-title">
+    <h2 id="us-tw-title">台美供應鏈關係</h2>
+    <p class="lead">依公司總部所在地對照台美兩端。箭頭由供應方指向客戶，技術合作、股權、機型用料與預約產能以無箭頭連線表示。供應商名錄可確認企業列名，個別品項、出貨量與合作期間需依各筆來源判讀。</p>
+    <div class="bilateral-filters">
+      <label>台灣公司<select id="bilatTaiwan"><option value="">全部公司</option></select></label>
+      <label>美國公司<select id="bilatCompany"><option value="">全部公司</option></select></label>
+      <label>供應方向<select id="bilatDirection"><option value="">全部方向</option><option value="tw-us">台灣供應美國</option><option value="us-tw">美國供應台灣</option><option value="neutral">其他關係（無箭頭）</option></select></label>
+      <label>關係類型<select id="bilatType"><option value="">全部類型</option></select></label>
+      <label>證據狀態<select id="bilatEvidence"><option value="">全部狀態</option><option value="已查證">已查證且附來源</option><option value="一方稱">一方稱且附來源</option><option value="missing">待補來源</option></select></label>
+    </div>
+    <section class="bilat-analysis" id="bilatAnalysis" aria-labelledby="bilatAnalysisTitle" hidden>
+      <h3 id="bilatAnalysisTitle">台美關係如何分工</h3>
+      <p id="bilatScope" class="small"></p>
+      <div id="bilatMix" role="group" aria-label="選擇分工，查看下方公司名單"></div>
+      <button class="chip" id="bilatAllGroups" type="button" aria-controls="bilatRows" hidden>查看全部分工</button>
+    </section>
+    <div class="bilateral-paging">
+      <p id="bilatCount" class="small" aria-live="polite"></p>
+      <div id="bilatPages" hidden><button class="chip" id="bilatPrevious" type="button">上一頁</button> <button class="chip" id="bilatNext" type="button">下一頁</button></div>
+    </div>
+    <ul id="bilatRows" class="bilateral-rows"><li class="loading">載入台美公司關係中…</li></ul>
   </section>
   <section class="page-section" id="list">
     <h2>公司列表</h2>
@@ -63,7 +104,7 @@
   <div class="inner" id="drawerScroll"><button class="close" id="drawerClose" autofocus>關閉 ✕</button><div id="drawerBody"></div></div></dialog>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=20261213-map"></script>
+<script src="assets/site.js?v=20261213-logos"></script>
 <script src="assets/drawer-size.js"></script>
 <script>
 (function(){
@@ -89,11 +130,35 @@
     return '<a href="'+S.esc(value.trim())+'" target="_blank" rel="noopener">查看來源</a>';
   }
   function hasSupplyDirection(r){
-    if (!hasSource(r.source) || /合作|集團|鄰接|平台|待查|沿革|關係企業|未具名|匿名|適用範圍/.test(r.type)) return false;
+    if (r.nature) return r.nature === "supply";
+    if (!hasSource(r.source) || /合作|集團|鄰接|平台|待查|沿革|關係企業|未具名|匿名|適用範圍|品牌客戶名錄|認證|驗證|獎|共同開發|聯盟|備忘錄|相容/.test(r.type)) return false;
     return !/未具名|未揭露(?:客戶|供應商)(?:名|身分)|不具名|匿名/.test(r.detail);
   }
 
   /* ---------- 關係圖 ---------- */
+  var graphInset = { left: 60, right: 60, top: 30, bottom: 40 };
+  function graphSymbol(id, external) {
+    var logo = graphLogos[id];
+    if (!logo) return { symbol: "circle", symbolSize: external ? 12 : 24 };
+    var scale = Math.min((external ? 48 : 66) / logo.width, (external ? 20 : 32) / logo.height);
+    // ECharts first paints an image inside a unit square. Apply its aspect ratio exactly once.
+    return { symbol: "image://" + logo.url, symbolSize: [logo.width * scale, logo.height * scale], symbolKeepAspect: false };
+  }
+  function fitGraphCoordinates(nodes) {
+    var surface = document.getElementById("chainChart");
+    var width = surface.clientWidth - graphInset.left - graphInset.right;
+    var height = surface.clientHeight - graphInset.top - graphInset.bottom;
+    if (!(width > 0 && height > 0) || !nodes.length) return;
+    var xs = nodes.map(function(n) { return n.x; }), ys = nodes.map(function(n) { return n.y; });
+    var left = Math.min.apply(null, xs), top = Math.min.apply(null, ys);
+    var spanX = Math.max.apply(null, xs) - left, spanY = Math.max.apply(null, ys) - top;
+    // The graph's view maps both these extents to its plot box. Keep both axis scales identical
+    // so the canvas transform cannot stretch a node on resize or after filtering.
+    nodes.forEach(function(n) {
+      if (spanX) n.x = (n.x - left) * width / spanX;
+      if (spanY) n.y = (n.y - top) * height / spanY;
+    });
+  }
   function graphData(){
     var cols = D.segments.filter(function(s){ return D.companies.some(function(c){ return c.segment_id === s.id; }); });
     var colW = 150, nodes = [], links = [], stack = {};
@@ -104,11 +169,10 @@
     D.companies.forEach(function(c){
       var i = cols.findIndex(function(s){ return s.id === c.segment_id; });
       stack[c.segment_id] = (stack[c.segment_id] || 0) + 1;
-      nodes.push({ id: c.id, name: c.name_zh, x: i*colW, y: stack[c.segment_id]*80, company: c,
-        symbol: graphLogos[c.id] ? "image://" + graphLogos[c.id] : "circle", symbolKeepAspect: true, symbolSize: graphLogos[c.id] ? 34 : 24,
+      nodes.push(Object.assign({ id: c.id, name: c.name_zh, x: i*colW, y: stack[c.segment_id]*80, company: c,
         itemStyle: { color: BAND_COLOR[bandOf(c)], borderColor: "#fff", borderWidth: 2 },
         label: { show: true, position: "bottom", fontSize: 11.5, color: "#192d36", distance: 4,
-          backgroundColor: "#fff", borderColor: BAND_COLOR[bandOf(c)], borderWidth: 1, borderRadius: 3, padding: [2, 4] } });
+          backgroundColor: "#fff", borderColor: BAND_COLOR[bandOf(c)], borderWidth: 1, borderRadius: 3, padding: [2, 4] } }, graphSymbol(c.id, false)));
     });
     var extUsed = {};
     D.relations.forEach(function(r){
@@ -125,10 +189,9 @@
       D.external_nodes.forEach(function(n){
         var side = extUsed[n.id]; if (!side) return;
         var left = side === "L";
-        nodes.push({ id: n.id, name: n.name_zh, x: left ? -colW : cols.length*colW, y: (left ? ++L : ++R) * 34, external: true,
-          symbol: graphLogos[n.id] ? "image://" + graphLogos[n.id] : "circle", symbolKeepAspect: true, symbolSize: graphLogos[n.id] ? 23 : 12,
+        nodes.push(Object.assign({ id: n.id, name: n.name_zh, x: left ? -colW : cols.length*colW, y: (left ? ++L : ++R) * 34, external: true,
           itemStyle: { color: "#fff", borderColor: "#8a9aa3", borderWidth: 2 },
-          label: { show: true, position: left ? "left" : "right", fontSize: 10.5, color: "#536a72" } });
+          label: { show: true, position: left ? "left" : "right", fontSize: 10.5, color: "#536a72" } }, graphSymbol(n.id, true)));
       });
     }
     if (gBand !== "全部") {
@@ -138,6 +201,7 @@
       nodes = nodes.filter(function(n){ return n.header || keep[n.id]; });
       links = links.filter(function(l){ return keep[l.source] === 1 || keep[l.target] === 1; });
     }
+    fitGraphCoordinates(nodes);
     return { nodes: nodes, links: links };
   }
   function renderChart(){
@@ -150,17 +214,23 @@
     document.getElementById("graphFallback").hidden = !!window.echarts;
     document.getElementById("chainChart").hidden = !window.echarts;
     if (!window.echarts) return;
-    if (!chart) { chart = echarts.init(document.getElementById("chainChart")); window.addEventListener("resize", function(){ chart.resize(); }); }
+    if (!chart) {
+      chart = echarts.init(document.getElementById("chainChart"));
+      window.addEventListener("resize", function(){
+        chart.resize();
+        chart.setOption({ series: [{ data: graphData().nodes }] });
+      });
+    }
     chart.setOption({
       tooltip: { trigger: "item", confine: true, formatter: function(p){
         if (p.dataType === "edge") return "<b>" + S.esc(nameOf(p.data.source)) + (p.data.directional ? " → " : " 與 ") + S.esc(nameOf(p.data.target)) + "</b><br>" + S.esc(p.data.value) + "（" + S.esc(p.data.verified) + "）<br><span style='font-size:11px'>" + S.esc(p.data.detail) + "</span>";
         if (p.data.header) return "";
         var c = p.data.company;
-        if (c) return S.companyMark(c) + ' <b>' + S.esc(c.name_zh) + '</b> ' + S.esc(c.ticker) + '<br>' + S.esc(c.niche);
+        if (c) return S.companyMark(c) + ' <b>' + S.esc(c.name_zh) + '</b> · ' + S.esc(c.country) + ' · ' + S.esc(c.ticker) + '<br>' + S.esc(c.niche);
         var ext = extById[p.data.id];
         return (ext && graphLogos[ext.id] ? S.companyMark(ext) + ' ' : '') + S.esc(p.data.name);
       }, extraCssText: "max-width:320px;white-space:normal;" },
-      series: [{ type: "graph", layout: "none", roam: true, left: 30, right: 30, top: 30, bottom: 40, draggable: true, data: g.nodes, links: g.links,
+      series: [{ type: "graph", layout: "none", roam: true, left: graphInset.left, right: graphInset.right, top: graphInset.top, bottom: graphInset.bottom, draggable: true, data: g.nodes, links: g.links,
         lineStyle: { color: "#9fb0b7", width: 1, opacity: .7, curveness: .15 }, edgeSymbol: ["none", "arrow"], edgeSymbolSize: 6,
         emphasis: { focus: "adjacency", lineStyle: { width: 2.2, color: "#e2ac56", opacity: 1 } } }]
     }, true);
@@ -176,12 +246,146 @@
       var img = new Image();
       var url = S.logoURL(c);
       img.onload = img.onerror = function(event) {
-        if (event.type === "load" && img.naturalWidth) graphLogos[c.id] = url;
+        if (event.type === "load" && img.naturalWidth > 0 && img.naturalHeight > 0) {
+          graphLogos[c.id] = { url: url, width: img.naturalWidth, height: img.naturalHeight };
+        }
         remaining--;
         if (!remaining && chart) chart.setOption({ series: [{ data: graphData().nodes }] });
       };
       img.src = url;
     });
+  }
+
+  /* ---------- 台美供應鏈關係 ---------- */
+  function mountBilateralIndex() {
+    var taiwanSelect = document.getElementById("bilatTaiwan");
+    var companySelect = document.getElementById("bilatCompany");
+    var directionSelect = document.getElementById("bilatDirection");
+    var typeSelect = document.getElementById("bilatType");
+    var evidenceSelect = document.getElementById("bilatEvidence");
+    var list = document.getElementById("bilatRows");
+    var previous = document.getElementById("bilatPrevious");
+    var next = document.getElementById("bilatNext");
+    var page = 0, pageSize = 6, records = [];
+    var activeGroup = "", allGroups = document.getElementById("bilatAllGroups");
+    var groupLabels = { "tw-us": "台灣供應美國", "us-tw": "美國供應台灣", cooperation: "技術合作、名錄與企業關聯",
+      product: "機型與平台用料", planned: "預約產能與服務協議", other: "其他或待釐清關係" };
+
+    D.relations.forEach(function(r) {
+      var from = byId[r.from] || extById[r.from], to = byId[r.to] || extById[r.to];
+      if (!from || !to) return;
+      var taiwanFirst = from.country === "台灣" && to.country === "美國";
+      if (!taiwanFirst && !(from.country === "美國" && to.country === "台灣")) return;
+      var direction = hasSupplyDirection(r) ? (taiwanFirst ? "tw-us" : "us-tw") : "neutral";
+      var group = direction === "neutral" ? r.nature : direction;
+      records.push({ row: r, taiwan: taiwanFirst ? from : to, usa: taiwanFirst ? to : from,
+        direction: direction, group: Object.hasOwn(groupLabels, group) ? group : "other",
+        evidence: hasSource(r.source) ? r.verified : "missing" });
+    });
+    var priority = { "已查證": 0, "一方稱": 1, missing: 2 };
+    records.sort(function(a, b) {
+      return priority[a.evidence] - priority[b.evidence] ||
+        a.usa.name_zh.localeCompare(b.usa.name_zh, "zh-Hant") ||
+        a.taiwan.name_zh.localeCompare(b.taiwan.name_zh, "zh-Hant");
+    });
+    function fillOptions(select, values, label) {
+      Array.from(new Set(values)).sort(function(a, b){ return label(a).localeCompare(label(b), "zh-Hant"); }).forEach(function(value) {
+        var option = document.createElement("option");
+        option.value = value; option.textContent = label(value); select.appendChild(option);
+      });
+    }
+    fillOptions(taiwanSelect, records.map(function(x){ return x.taiwan.id; }), nameOf);
+    fillOptions(companySelect, records.map(function(x){ return x.usa.id; }), nameOf);
+    fillOptions(typeSelect, records.map(function(x){ return x.row.type; }), function(type){ return type; });
+
+    var groupButtons = {};
+    Object.keys(groupLabels).forEach(function(group) {
+      if (group === "other" && !records.some(function(x){ return x.group === group; })) return;
+      var button = document.createElement("button");
+      button.type = "button"; button.className = "bilat-mix-row";
+      button.setAttribute("aria-controls", "bilatRows");
+      button.onclick = function(){ activeGroup = activeGroup === group ? "" : group; page = 0; render(); };
+      document.getElementById("bilatMix").appendChild(button);
+      groupButtons[group] = button;
+    });
+    allGroups.onclick = function(){
+      var previousGroup = activeGroup;
+      activeGroup = ""; page = 0; render();
+      if (groupButtons[previousGroup]) groupButtons[previousGroup].focus();
+    };
+    function updateAnalysis(filtered) {
+      var total = filtered.length;
+      var countryCount = function(key){ return new Set(filtered.map(function(x){ return x[key].id; })).size; };
+      document.getElementById("bilatScope").textContent = total ?
+        "以目前符合篩選的 "+total+" 筆站內台美關係紀錄為分母，涵蓋台灣 "+countryCount("taiwan")+" 家、美國 "+countryCount("usa")+" 家公司。點選分工可查看公司與來源。" :
+        "目前篩選的站內台美關係為 0 筆，沒有可計算的比重。";
+      Object.keys(groupButtons).forEach(function(group) {
+        var matches = filtered.filter(function(x){ return x.group === group; });
+        var types = new Map();
+        matches.forEach(function(x){ types.set(x.row.type, (types.get(x.row.type) || 0) + 1); });
+        var examples = Array.from(types.keys()).sort(function(a,b){
+          return types.get(b)-types.get(a) || a.localeCompare(b, "zh-Hant");
+        }).slice(0,2).join("、");
+        var share = total ? 100 * matches.length / total : 0;
+        var button = groupButtons[group];
+        button.disabled = !matches.length;
+        button.setAttribute("aria-pressed", String(activeGroup === group));
+        button.innerHTML = '<span class="bilat-mix-label">'+S.esc(groupLabels[group])+
+          (examples ? '<small>'+S.esc(examples)+'</small>' : '')+'</span>'+
+          '<span class="bilat-mix-track" aria-hidden="true"><i style="width:'+share+'%"></i></span>'+
+          '<span class="bilat-mix-value">'+matches.length+' 筆'+(total ? ' · '+Number(share.toFixed(1))+'%' : '')+'</span>';
+      });
+      allGroups.hidden = !activeGroup;
+      document.getElementById("bilatAnalysis").hidden = false;
+    }
+
+    function companyCell(c) {
+      var body = S.companyMark(c) + S.esc(c.name_zh);
+      var name = byId[c.id] ? '<a href="#c-'+encodeURIComponent(c.id)+'" data-profile="'+S.esc(c.id)+'">'+body+'</a>' : '<span>'+body+'</span>';
+      var role = seg[c.segment_id] ? " · "+seg[c.segment_id].name : "";
+      return '<div class="bilateral-company"><small>'+S.esc(c.country+role)+'</small>'+name+'</div>';
+    }
+    function rowHtml(record) {
+      var r = record.row;
+      var direction = { "tw-us": ["→", "台灣供應美國"], "us-tw": ["←", "美國供應台灣"], neutral: ["—", "其他關係（無箭頭）"] }[record.direction];
+      var neutralLabels = { cooperation: "合作、股權或名錄", product: "特定產品用料", planned: "協議或產能規劃" };
+      if (record.direction === "neutral" && neutralLabels[r.nature]) direction = ["—", neutralLabels[r.nature]];
+      return '<li><div class="bilateral-pair">'+companyCell(record.taiwan)+
+        '<span class="bilateral-arrow" role="img" aria-label="'+direction[1]+'" title="'+direction[1]+'">'+direction[0]+'</span>'+
+        companyCell(record.usa)+'</div><div class="bilateral-detail"><b>'+S.esc(r.type)+'</b> '+S.verifiedTag(r.verified)+
+        '<p>'+S.esc(r.detail)+'</p><span class="small">'+sourceLabel(r.source)+'</span></div></li>';
+    }
+    function render() {
+      var filtered = records.filter(function(x) {
+        return (!taiwanSelect.value || x.taiwan.id === taiwanSelect.value) &&
+          (!companySelect.value || x.usa.id === companySelect.value) &&
+          (!directionSelect.value || x.direction === directionSelect.value) &&
+          (!typeSelect.value || x.row.type === typeSelect.value) &&
+          (!evidenceSelect.value || x.evidence === evidenceSelect.value);
+      });
+      updateAnalysis(filtered);
+      var listed = activeGroup ? filtered.filter(function(x){ return x.group === activeGroup; }) : filtered;
+      var start = page * pageSize, visible = listed.slice(start, start + pageSize);
+      var prefix = activeGroup ? groupLabels[activeGroup]+" · " : "";
+      document.getElementById("bilatCount").textContent = prefix + (listed.length ? "顯示第 "+(start+1)+"–"+(start+visible.length)+" 筆，共 "+listed.length+" 筆" : "共 0 筆");
+      document.getElementById("bilatPages").hidden = listed.length <= pageSize;
+      previous.disabled = page === 0;
+      next.disabled = start + visible.length >= listed.length;
+      list.innerHTML = visible.map(rowHtml).join("") || '<li class="small">目前篩選下沒有符合的關係。</li>';
+    }
+    [taiwanSelect, companySelect, directionSelect, typeSelect, evidenceSelect].forEach(function(select) {
+      select.onchange = function(){ activeGroup = ""; page = 0; render(); };
+    });
+    previous.onclick = function(){ if (!previous.disabled) { page--; render(); } };
+    next.onclick = function(){ if (!next.disabled) { page++; render(); } };
+    list.addEventListener("click", function(event) {
+      var link = event.target.closest("a[data-profile]");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      link.focus();
+      openDrawer(link.getAttribute("data-profile"));
+    });
+    render();
   }
 
   /* ---------- 公司卡片 ---------- */
@@ -265,12 +469,16 @@
     document.getElementById("legend").innerHTML = bands.map(function(b){ return '<span><span class="dot" style="background:'+BAND_COLOR[b]+'"></span>'+b+'</span>'; }).join("") + '<span><span class="dot ext"></span>外部關係節點</span>';
     var tb = document.getElementById("toggleExt");
     tb.onclick = function(){ showExt = !showExt; tb.setAttribute("aria-pressed", showExt); renderChart(); };
+    mountBilateralIndex();
     renderCards();
     renderChart();
     loadGraphLogos(d.companies.concat(d.external_nodes));
     if (!window.echarts && document.readyState !== "complete") window.addEventListener("load", renderChart, { once: true });
     var m = location.hash.match(/^#c-(.+)$/); if (m) openDrawer(m[1]);
-  }).catch(function(e){ document.getElementById("cards").innerHTML = '<p class="error">'+e.message+'</p>'; });
+  }).catch(function(e){
+    document.getElementById("cards").innerHTML = '<p class="error">'+S.esc(e.message)+'</p>';
+    document.getElementById("bilatRows").innerHTML = '<li class="error">台美關係無法載入，請重新整理，或查看<a href="data/relations.csv">關係資料表</a>。</li>';
+  });
 })();
 </script>
 </body>

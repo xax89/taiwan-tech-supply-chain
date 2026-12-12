@@ -5,12 +5,12 @@
     { key: "tw", shortRole: "晶圓代工", name: "台灣", region: "台灣", role: "晶片設計與晶圓代工",
       detail: "聯發科設計系統單晶片，台積電承接受託製造。OECD 的 2025 年廠址調查顯示，台灣的先進邏輯晶圓產能居首。", pin: [773,149], label: [865,164] },
     { key: "us", shortRole: "晶片設計", name: "美國", region: "美國", role: "晶片設計與邏輯製造",
-      detail: "NVIDIA 在美國設計晶片，向海外夥伴採購晶圓與記憶體。亞利桑那等州也設有晶圓廠，可從廠址追蹤境內產能。", pin: [246,101], label: [219,140] },
-    { key: "kr", shortRole: "記憶體", name: "南韓", region: "南韓", role: "DRAM 與 NAND 記憶體",
+      detail: "NVIDIA 設計晶片，FY2025 報告列出台積電與三星提供晶圓製造，美光、SK 海力士與三星供應記憶體。美國亞利桑那州另有晶圓廠，可依廠址追蹤境內產能。", pin: [246,101], label: [219,140] },
+    { key: "kr", shortRole: "記憶體", name: "南韓", region: "南韓", role: "記憶體、顯示面板與電子零件",
       detail: "三星電子、SK 海力士在南韓製造記憶體。DRAM 提供運算時的短期資料存取，NAND 則用於斷電後仍能保存資料的儲存裝置。", pin: [773,109], label: [801,62] },
-    { key: "jp", shortRole: "快閃記憶體", name: "日本", region: "日本", role: "快閃記憶體與功率晶片",
+    { key: "jp", shortRole: "快閃記憶體", name: "日本", region: "日本", role: "半導體設備、材料與影像感測",
       detail: "鎧俠在四日市製造 NAND 快閃記憶體。日本也有成熟邏輯與功率半導體製造；熊本的 JASM 一廠於 2024 年底進入量產。", pin: [797,108], label: [877,109] },
-    { key: "cn", shortRole: "成熟製程", name: "中國", region: "中國", role: "成熟製程、類比與功率元件",
+    { key: "cn", shortRole: "成熟製程", name: "中國", region: "中國", role: "成熟製程、顯示面板與電腦品牌",
       detail: "中芯國際提供晶圓代工服務。按晶圓廠所在地，OECD 調查把中國列為成熟邏輯、類比、功率與離散元件產能的主要所在地。", pin: [715,110], label: [682,72] },
     { key: "nl", shortRole: "微影設備", name: "荷蘭", region: "歐洲", role: "微影設備",
       detail: "ASML 供應晶圓製造使用的微影設備，包括極紫外光（EUV）系統。追蹤這個環節時可查設備出貨、認列銷售與客戶資本支出。", pin: [486,63], label: [425,39] },
@@ -50,6 +50,21 @@
   choices.innerHTML = places.map(p => '<button type="button" data-place="' + p.key +
     '" aria-pressed="false" aria-controls="atlas-selected"><b>' + esc(p.name) + '</b><span>' + esc(p.role) + '</span></button>').join("");
 
+  // These are company profiles related to each map example, including local manufacturing sites.
+  const featured = {
+    tw: ["tsmc", "mediatek", "foxconn"], us: ["nvidia", "globalfoundries", "amkor"],
+    jp: ["sony", "tel", "shinetsu", "advantest"], kr: ["samsung", "sk-hynix", "lg-display", "samsung-em"],
+    cn: ["smic", "boe", "tcl", "lenovo"], nl: ["asml"], de: ["globalfoundries"],
+    sg: ["globalfoundries"], my: ["intel"], in: ["tata-electronics"]
+  };
+  let selectedCountry = "tw";
+  let profiles = new Map();
+  function showProfiles() {
+    const list = document.getElementById("atlas-companies");
+    const matches = featured[selectedCountry].map(id => profiles.get(id)).filter(Boolean);
+    list.innerHTML = matches.map(company => '<li>' + Site.companyLink(company) + '</li>').join("");
+    list.hidden = matches.length === 0;
+  }
   function select(key) {
     const p = places.find(place => place.key === key);
     if (!p) return;
@@ -61,6 +76,8 @@
     document.getElementById("atlas-name").textContent = p.name;
     document.getElementById("atlas-role").textContent = p.role;
     document.getElementById("atlas-detail").textContent = p.detail;
+    selectedCountry = key;
+    showProfiles();
     const link = document.getElementById("atlas-link");
     link.href = "#r-" + p.region;
     link.textContent = "查看" + p.region + "的企業、政策與來源 →";
@@ -77,4 +94,10 @@
     }
   });
   select("tw");
+  if (Site.loadAll) {
+    Site.loadAll(["companies"]).then(data => {
+      profiles = new Map(data.companies.map(company => [company.id, company]));
+      showProfiles();
+    }).catch(() => {}); // Country summaries and regional details remain available.
+  }
 })();

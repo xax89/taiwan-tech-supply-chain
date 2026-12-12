@@ -17,6 +17,13 @@
     .policy-dates time, .policy-dates strong { display: block; }
     .policy-dates time { color: var(--muted); font: 600 .82rem/1.6 var(--sans); font-variant-numeric: tabular-nums; }
     .policy-dates span { font-size: .9rem; }
+    .event-segments { margin: 1.5rem 0 1rem; }
+    .event-segments h2 { margin-bottom: .35rem; }
+    .event-segment-bars { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13.5rem),1fr)); gap: .4rem; margin: .7rem 0; }
+    .event-segment-bars button { display: grid; grid-template-columns: 1fr auto; gap: .2rem .5rem; border: 1px solid var(--line); border-radius: .35rem; padding: .45rem .65rem; background: var(--card); color: var(--ink); font: inherit; font-size: .87rem; text-align: left; cursor: pointer; }
+    .event-segment-bars button[aria-pressed="true"] { border-color: var(--link); outline: 1px solid var(--link); background: var(--soft); }
+    .event-segment-bars .track { grid-column: 1 / -1; height: .33rem; background: var(--soft); }
+    .event-segment-bars .measure { display: block; height: 100%; background: var(--link); }
     @media (max-width: 540px) {
       .policy-dates { grid-template-columns: 1fr; gap: .35rem; }
       .policy-dates li { border-top: 0; border-left: 3px solid var(--link); }
@@ -41,6 +48,14 @@
     <div class="filters" id="fType"><span class="label">類型</span></div>
     <div class="filters" id="fRegion"><span class="label">國家／區域</span></div>
     <div class="filters" id="policy-dates"><span class="label">日期對照</span><button class="chip" id="datesBtn" aria-pressed="false">只看已拆解日期的政策</button></div>
+    <section class="event-segments" id="event-exposure" aria-labelledby="event-segment-title">
+      <h2 id="event-segment-title">哪些環節出現在事件紀錄中？</h2>
+      <p class="small">選一個環節，查看時間軸上的事件、企業因應與來源。同一事件可涉及多個環節。圖條顯示本站收錄次數，長度依目前篩選的事件總數計算。</p>
+      <div class="event-segment-bars" id="event-segment-bars" role="group" aria-label="按涉及的價值鏈環節篩選"></div>
+      <button type="button" class="chip" id="clear-event-segment" aria-controls="timeline">顯示全部環節</button>
+      <span class="small" id="event-segment-summary" aria-live="polite"></span>
+      <p class="source-line"><a href="data/events.csv">下載事件、日期與來源（CSV）</a></p>
+    </section>
     <div class="filters"><span class="label">排序</span><button class="chip" id="sortBtn" aria-pressed="false">由舊到新</button><span class="small" id="count" aria-live="polite"></span></div>
     <ol class="timeline" id="timeline"><li class="loading">載入中…</li></ol>
   </section>
@@ -69,10 +84,50 @@
     }).join("");
     return steps ? '<ol class="policy-dates" aria-label="公告、生效與相關日期">'+steps+'</ol>' : "";
   }
+  var selectedSegment = "", segmentControls = [];
+  function mountSegmentChart(segments) {
+    var container = document.getElementById("event-segment-bars");
+    var choices = segments.map(function(segment) { return { id: segment.id, name: segment.name }; });
+    choices.push({ id: "unassigned", name: "未指定環節" });
+    choices.forEach(function(choice) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-controls", "timeline");
+      button.innerHTML = '<span>'+S.esc(choice.name)+'</span><b class="number"></b><span class="track" aria-hidden="true"><span class="measure"></span></span>';
+      button.onclick = function() { selectedSegment = selectedSegment === choice.id ? "" : choice.id; render(); };
+      container.appendChild(button);
+      segmentControls.push({ id: choice.id, name: choice.name, button: button,
+        number: button.querySelector(".number"), bar: button.querySelector(".measure") });
+    });
+    document.getElementById("clear-event-segment").onclick = function() { selectedSegment = ""; render(); };
+  }
+  function updateSegmentChart(rows) {
+    var counts = Object.create(null);
+    rows.forEach(function(event) {
+      var ids = new Set(S.list(event.segments));
+      if (ids.size === 0) ids.add("unassigned");
+      ids.forEach(function(id) { counts[id] = (counts[id] || 0) + 1; });
+    });
+    segmentControls.forEach(function(control) {
+      var total = counts[control.id] || 0;
+      control.button.setAttribute("aria-pressed", selectedSegment === control.id);
+      control.button.setAttribute("aria-label", control.name+"，"+total+" 則");
+      control.number.textContent = total;
+      control.bar.style.width = (rows.length ? 100 * total / rows.length : 0) + "%";
+    });
+    document.getElementById("event-segment-summary").textContent = "比較基準為 " + rows.length + " 則事件";
+  }
   function render(){
     var rows = all.filter(function(e){
       return (fType === "全部" || e.type === fType) && (fRegion === "全部" || S.list(e.regions).indexOf(fRegion) > -1) && (!datesOnly || e.policy_dates);
     });
+    updateSegmentChart(rows);
+    if (selectedSegment) {
+      rows = rows.filter(function(e) {
+        var ids = S.list(e.segments);
+        return selectedSegment === "unassigned" ? ids.length === 0 : ids.indexOf(selectedSegment) !== -1;
+      });
+    }
     if (newestFirst) rows = rows.slice().reverse();
     document.getElementById("count").textContent = "　顯示 " + rows.length + " / " + all.length + " 則";
     var html = "", year = "";
@@ -93,6 +148,7 @@
     d.segments.forEach(function(s){ segName[s.id] = s.name; });
     all = d.events.slice().sort(function(a,b){ return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; });
     var types = []; all.forEach(function(e){ if (types.indexOf(e.type) < 0) types.push(e.type); });
+    mountSegmentChart(d.segments);
     chips("fType", types.sort(), function(v){ fType = v; render(); });
     chips("fRegion", ["全球"].concat(d.regions.map(function(r){ return r.id; })), function(v){ fRegion = v; render(); });
     document.getElementById("datesBtn").onclick = function(){
@@ -108,7 +164,7 @@
     };
     render();
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) { t.scrollIntoView(); t.style.background = "#fff6df"; } }
-  }).catch(function(e){ document.getElementById("timeline").innerHTML = '<li class="error">'+e.message+'</li>'; });
+  }).catch(function(e){ document.getElementById("timeline").innerHTML = '<li class="error">'+S.esc(e.message)+'</li>'; });
 })();
 </script>
 </body>

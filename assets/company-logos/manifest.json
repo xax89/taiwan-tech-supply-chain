@@ -270,5 +270,113 @@
     "source": "https://www.trustbond.com.tw/store_image/E1157621591367.jpg",
     "kind": "公司標誌",
     "reference": "https://www.mouser.com/datasheet/2/210/kamaya_rf_productcatalog_feb08-1172882.pdf#page=48"
+  },
+  "ti": {
+    "file": "ti.png",
+    "website": "https://www.ti.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/36/Texas_Instruments_logo_2024.svg",
+    "kind": "公司標誌"
+  },
+  "synopsys": {
+    "file": "synopsys.png",
+    "website": "https://www.synopsys.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Synopsys_Logo.svg",
+    "kind": "公司標誌"
+  },
+  "cadence": {
+    "file": "cadence.png",
+    "website": "https://www.cadence.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cadence_Logo.svg",
+    "kind": "公司標誌"
+  },
+  "amat": {
+    "file": "amat.png",
+    "website": "https://www.appliedmaterials.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/03/Applied_Materials_Logo.svg",
+    "kind": "公司標誌"
+  },
+  "globalfoundries": {
+    "file": "globalfoundries.png",
+    "website": "https://gf.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/0f/GF_logo_horz_rgb_R_2025.svg",
+    "kind": "公司標誌"
+  },
+  "amkor": {
+    "file": "amkor.png",
+    "website": "https://amkor.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/AMKR.png",
+    "kind": "公司標誌"
+  },
+  "asml": {
+    "file": "asml.png",
+    "website": "https://www.asml.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/6c/ASML_Holding_N.V._logo.svg",
+    "kind": "公司標誌"
+  },
+  "sony": {
+    "file": "sony.png",
+    "website": "https://www.sony.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/SONY.png",
+    "kind": "公司標誌"
+  },
+  "boe": {
+    "file": "boe.png",
+    "website": "https://www.boe.com",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Boe_Technology_Group_logo.svg",
+    "kind": "公司標誌"
+  },
+  "tata-electronics": {
+    "file": "tata-electronics.png",
+    "website": "https://www.tataelectronics.com",
+    "source": "https://www.google.com/s2/favicons?domain=www.tataelectronics.com&sz=128",
+    "kind": "集團官網圖示"
+  },
+  "tel": {
+    "file": "tel.png",
+    "website": "https://www.tel.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/8035.T.png",
+    "kind": "公司標誌"
+  },
+  "shinetsu": {
+    "file": "shinetsu.png",
+    "website": "https://www.shinetsu.co.jp",
+    "source": "https://www.shinetsu.co.jp/wp-content/uploads/2019/04/big_logo-1.gif",
+    "kind": "公司標誌"
+  },
+  "advantest": {
+    "file": "advantest.png",
+    "website": "https://www.advantest.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/6857.T.png",
+    "kind": "公司標誌"
+  },
+  "sk-hynix": {
+    "file": "sk-hynix.png",
+    "website": "https://www.skhynix.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/000660.KS.png",
+    "kind": "公司標誌"
+  },
+  "tcl": {
+    "file": "tcl.png",
+    "website": "https://www.tclcsot.com",
+    "source": "https://www.google.com/s2/favicons?domain=www.tclcsot.com&sz=128",
+    "kind": "官網圖示"
+  },
+  "smic": {
+    "file": "smic.png",
+    "website": "https://www.smics.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/0981.HK.png",
+    "kind": "公司標誌"
+  },
+  "samsung-em": {
+    "file": "samsung-em.png",
+    "website": "https://www.samsungsem.com",
+    "source": "https://companiesmarketcap.com/img/company-logos/256/009150.KS.png",
+    "kind": "公司標誌"
+  },
+  "lg-display": {
+    "file": "lg-display.png",
+    "website": "https://www.lgdisplay.com",
+    "source": "https://www.google.com/s2/favicons?domain=www.lgdisplay.com&sz=128",
+    "kind": "LG Display 官網圖示（集團共用識別）"
   }
 }

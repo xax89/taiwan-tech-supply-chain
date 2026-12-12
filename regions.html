@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
-  <link rel="stylesheet" href="assets/region-map.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-logos">
+  <link rel="stylesheet" href="assets/region-map.css?v=20261213-east">
   <style>
     .capacity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; margin:1rem 0; }
     .capacity-grid figure { margin:0; padding:.8rem 1rem; border:1px solid var(--line); border-radius:6px; background:var(--card); }
@@ -29,11 +29,11 @@
 <div class="hero"><div class="shell">
   <div class="kicker">國家與區域</div>
   <h1>各國在全球分工中的位置</h1>
-  <p>從晶圓廠的位置、公司的分工與政府投資，看七個國家及區域如何參與同一條供應鏈。</p>
+  <p>從地圖上的十個地點比較各國的產業角色，再到下方七組區域資料查晶圓廠位置、公司分工與政府投資。</p>
 </div></div>
 <section class="shell page-section" id="industry-atlas" aria-labelledby="atlas-title">
   <h2 id="atlas-title">全球硬體產業分工地圖</h2>
-  <p class="lead">點選地圖上的國家或下方的產業環節，可查看當地代表企業、製造據點與投資計畫。</p>
+  <p class="lead">點選國家可查看當地企業、製造據點與投資計畫。地圖也收錄在當地設廠的外商，下方各區的公司名單則依營運總部分組。</p>
   <div class="atlas-layout">
     <figure aria-label="全球產業分工地圖">
       <svg id="industry-map" viewBox="0 0 950 423" role="group" aria-labelledby="map-title map-desc">
@@ -45,9 +45,11 @@
       <h3 id="atlas-name">台灣</h3>
       <p id="atlas-role">晶片設計與晶圓代工</p>
       <p id="atlas-detail">聯發科設計系統單晶片，台積電承接受託製造。</p>
+      <ul id="atlas-companies" aria-label="相關公司檔案" hidden></ul>
       <a id="atlas-link" href="#r-台灣">查看台灣的企業、政策與來源 →</a>
     </div>
   </div>
+  <p><a href="companies.html#us-tw">查看台灣與美國公司的供應及合作關係 →</a></p>
   <div class="atlas-choices" id="atlas-choices" role="group" aria-label="按國家及產業環節選擇"></div>
   <p class="source-line">分工摘要取自本頁七個區域的資料與來源。歐洲標示荷蘭及德國，東南亞標示新加坡及馬來西亞。底圖採 <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/">Natural Earth 1:110m 國界</a>，小國以圓點定位。</p>
 </section>
@@ -66,9 +68,9 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=20261213-map"></script>
+<script src="assets/site.js?v=20261213-logos"></script>
 <script src="assets/region-map-geometry.js"></script>
-<script src="assets/region-map.js"></script>
+<script src="assets/region-map.js?v=20261213-east"></script>
 <script>
 (function(){
   var S = Site;
@@ -101,7 +103,7 @@
         field("強項環節", r.strengths, "strengths") +
         field("代表公司", r.key_companies, "key_companies") +
         field("產業政策", r.policies, "policies") +
-        (cos.length ? '<dt>本站收錄公司</dt><dd><ul class="mini-list">'+cos.map(function(c){ return '<li>'+S.companyLink(c)+'</li>'; }).join("")+'</ul></dd>' : '') +
+        (cos.length ? '<dt>總部設於本區的收錄公司</dt><dd><ul class="mini-list">'+cos.map(function(c){ return '<li>'+S.companyLink(c)+'</li>'; }).join("")+'</ul></dd>' : '') +
         '<dt>相關事件</dt><dd>'+(evs.length ? '<ul class="event-links">'+evs.map(function(e){ return '<li><span class="d">'+S.esc(e.date_label)+'</span><a href="events.html#'+e.id+'">'+S.esc(e.title)+'</a></li>'; }).join("")+'</ul>' : '<span class="small">尚無</span>')+'</dd>' +
         (r.notes ? '<dt>補充</dt><dd>'+S.md(r.notes)+'</dd>' : '') +
         (missing.length ? '<dt>待補</dt><dd><div class="todo">' + missing.map(function(m){ return '<b>'+m[0]+'</b>'; }).join("、") + '　<span class="small">（填在 <code>data/regions.csv</code> 的 ' + missing.map(function(m){ return '<code>'+m[1]+'</code>'; }).join("、") + ' 欄）</span></div></dd>' : '') +

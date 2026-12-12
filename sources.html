@@ -21,7 +21,7 @@
   <p>說明本站使用的來源類型、查證標示的意思、各類資料的更新時機，以及完整的更新紀錄。</p>
 </div></div>
 <div class="shell layout">
-  <nav class="toc" aria-label="本頁目錄"><h2>本頁目錄</h2><a href="#levels">來源分級</a><a href="#guide">常用資料來源</a><a href="#company-logos">公司標誌</a><a href="#verify">查證標示</a><a href="#coverage">資料涵蓋與待查</a><a href="#cadence">更新節奏</a><a href="#changelog">更新紀錄</a><a href="#about">關於本站</a></nav>
+  <nav class="toc" aria-label="本頁目錄"><h2>本頁目錄</h2><a href="#levels">來源分級</a><a href="#guide">常用資料來源</a><a href="#company-logos">公司標誌</a><a href="#verify">查證標示</a><a href="#coverage">資料涵蓋與待查</a><a href="#open-evidence">具名關係待查清單</a><a href="#cadence">更新節奏</a><a href="#changelog">更新紀錄</a><a href="#about">關於本站</a></nav>
   <article>
     <section class="page-section" id="levels">
       <h2>來源分級</h2>
@@ -58,10 +58,10 @@
     </section>
     <section class="page-section" id="verify">
       <h2>查證標示</h2>
-      <p><span class="tag ok">已查證</span>　至少有一個可信的公開來源佐證。</p>
-      <p><span class="tag warn">一方稱</span>　只有單一來源、公司自述或業界推斷，尚未獲得獨立佐證。</p>
+      <p><span class="tag ok">已查證</span>　可在列出的公開文件核對該筆敘述，例如公司申報的金額、聯合發布的合作範圍或規格表列出的機型。</p>
+      <p><span class="tag warn">一方稱</span>　此說法僅見於一方的陳述或單一報導。即使採購方公開列出供應商，也要以名錄涵蓋的年度、品項和廠區為限。</p>
       <div class="stats" id="vstats"></div>
-      <p class="small" style="margin-top:.8rem">公司資料庫最早於 2026 年 10 月建立，部分來源為二手整理網站，日後更新時會逐步換成官方或公司揭露。</p>
+      <p class="small" style="margin-top:.8rem">舊的公司紀錄建立於 2026 年 10 月。12 月複核時依年報、具名名錄和產品文件重新界定品項與年份。仍缺直接證據的配對可在下方待查清單逐筆核對。</p>
     </section>
     <section class="page-section" id="coverage">
       <h2>資料涵蓋與待查</h2>
@@ -70,6 +70,17 @@
         <thead><tr><th scope="col">查閱項目</th><th scope="col" class="num">已填／總數</th><th scope="col" class="num">待補</th></tr></thead>
         <tbody id="coverageRows"></tbody>
       </table></div>
+    </section>
+    <section class="page-section" id="open-evidence">
+      <h2>哪些公司關係還待查？</h2>
+      <p>下表逐項記錄哪些說法仍缺證據。同一對公司可能有多種關係，例如群創年報可核對鴻海當時的直接持股，但子公司身分與直接供貨仍待補證。已列入關係圖的紀錄可在<a href="companies.html#relationList">公司關係清單</a>查看來源與查證標示。</p>
+      <details><summary id="gap-count">展開待查紀錄</summary>
+        <div class="tablescroll"><table>
+          <thead><tr><th scope="col">公司配對</th><th scope="col">查核結果</th><th scope="col">待補證據</th><th scope="col">查核線索</th></tr></thead>
+          <tbody id="evidence-gap-rows"></tbody>
+        </table></div>
+      </details>
+      <p class="source-line"><a href="data/evidence_gaps.csv">下載逐筆查核紀錄（CSV）</a></p>
     </section>
     <section class="page-section" id="cadence">
       <h2>更新節奏</h2>
@@ -101,10 +112,10 @@
 <script>
 (function(){
   var S = Site;
-  S.loadAll(["company_facts","relations","events","changelog","segments","regions","companies","themes"]).then(function(d){
+  S.loadAll(["company_facts","relations","events","changelog","segments","regions","companies","external_nodes","themes","evidence_gaps"]).then(function(d){
     function cnt(arr){ var ok = 0, w = 0; arr.forEach(function(x){ if (x.verified === "已查證") ok++; else w++; }); return [ok, w]; }
     var f = cnt(d.company_facts), r = cnt(d.relations), e = cnt(d.events);
-    document.getElementById("vstats").innerHTML = [["公司事實", f], ["供需關係", r], ["政策與事件", e]].map(function(x){
+    document.getElementById("vstats").innerHTML = [["公司事實", f], ["公司關係", r], ["政策與事件", e]].map(function(x){
       return '<div class="stat"><b>'+x[1][0]+' / '+(x[1][0]+x[1][1])+'</b><span>'+x[0]+'已查證</span></div>';
     }).join("");
     function linked(value) { return /^https?:\/\/[^\s/]+/i.test((value || "").trim()); }
@@ -112,11 +123,26 @@
     function complete(rows, fields) {
       return countRows(rows, function(row) { return fields.every(function(k) { return (row[k] || "").trim(); }); });
     }
+    var companyNames = {};
+    d.companies.concat(d.external_nodes).forEach(function(row) { companyNames[row.id] = row.name_zh; });
+    document.getElementById("gap-count").textContent = "展開 " + d.evidence_gaps.length + " 筆待查紀錄";
+    document.getElementById("evidence-gap-rows").innerHTML = d.evidence_gaps.map(function(row) {
+      var pair = companyNames[row.company_a] + "、" + companyNames[row.company_b];
+      var source = linked(row.source) ? '<a href="' + S.esc(row.source) + '" target="_blank" rel="noopener">查看線索</a>' : "";
+      return '<tr><th scope="row">' + S.esc(pair) + '</th><td>' + S.esc(row.review) + '</td><td>' + S.esc(row.missing) + '</td><td>' + source + '</td></tr>';
+    }).join("");
+    function linkedFields(rows, fields) {
+      return rows.reduce(function(count, row) {
+        return count + fields.filter(function(field) { return /\[[^\]]+\]\(https?:\/\//.test(row[field]); }).length;
+      }, 0);
+    }
     var represented = new Set(d.companies.map(function(c) { return c.segment_id; }));
     var entries = [
       ["價值鏈環節有代表公司", "value-chain.html", countRows(d.segments, function(s) { return represented.has(s.id); }), d.segments.length],
       ["環節備齊商業模式、代表企業、各國位置與台灣角色", "value-chain.html", complete(d.segments, ["business_model","global_players","regions","taiwan"]), d.segments.length],
       ["區域備齊強項、代表企業、政策與說明", "regions.html", complete(d.regions, ["strengths","key_companies","policies","notes"]), d.regions.length],
+      ["環節核心欄位附來源", "value-chain.html", linkedFields(d.segments, ["business_model","global_players","regions","taiwan"]), 4 * d.segments.length],
+      ["區域核心欄位附來源", "regions.html", linkedFields(d.regions, ["strengths","key_companies","policies"]), 3 * d.regions.length],
       ["公司事實附來源網址", "companies.html", countRows(d.company_facts, function(f) { return linked(f.source); }), d.company_facts.length],
       ["公司關係附來源網址", "companies.html#relationList", countRows(d.relations, function(r) { return linked(r.source); }), d.relations.length],
       ["事件附影響說明", "events.html", complete(d.events, ["impact"]), d.events.length],

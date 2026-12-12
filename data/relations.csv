@@ -1,82 +1,134 @@
-﻿from,to,type,detail,verified,source
-tsmc,apple,晶圓代工,Apple 於 2025 年 8 月揭露，台積電亞利桑那廠正在為 Apple 製造晶片；Apple 是該廠的首位及最大客戶。這項排名限於亞利桑那廠。,一方稱,https://www.apple.com/newsroom/2025/08/apple-increases-us-commitment-to-600-billion-usd-announces-ambitious-program/
-tsmc,nvidia,晶圓代工,NVIDIA FY2025 永續報告的供應鏈章節列出台積電與三星為晶圓代工廠，未列單一廠商占比。,一方稱,https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2025.pdf#page=19
-tsmc,amd,晶圓代工,AMD 2024 財年 10-K 的風險因素揭露， 7 奈米及更先進節點的微處理器與 GPU 晶圓全由台積電製造（第 20 頁）。,已查證,https://ir.amd.com/financial-information/sec-filings/content/0000002488-25-000012/0000002488-25-000012.pdf#page=23
-tsmc,qualcomm,晶圓代工,Qualcomm Snapdragon 系列由台積電先進製程為主要代工夥伴。,一方稱,https://valuechain.wiki/tsmc?lang=en
-tsmc,broadcom,晶圓代工,Broadcom ASIC/網通晶片由台積電先進製程代工。,一方稱,https://valuechain.wiki/tsmc?lang=en
-tsmc,intel,晶圓代工,Intel 部分消費/連網晶片委託台積電代工。,一方稱,無公開來源，待確認
-tsmc,mediatek,晶圓代工,聯發科在 2025 年 9 月 16 日公告，旗艦 SoC 已採台積電 N2P 製程完成設計定案（tape-out），當時預期 2026 年底量產。公告未揭露聯發科交由台積電代工的百分比。,已查證,https://www.mediatek.com/press-room/mediatek-develops-chip-utilizing-tsmcs-2nm-process-achieving-milestones-in-performance-andpower-efficiency?hs_amp=true
-tsmc,novatek,晶圓代工,聯詠的 2025 年 10 月技術里程碑列出採用台積電 4 奈米製程的晶片，應用於高速運算及邊緣伺服器 ASIC。,已查證,https://www.novatek.com.tw/zh-TW/Milestone/aboutus_milestones
-tsmc,realtek,晶圓代工待查,台積電與瑞昱在晶圓代工的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-umc,mediatek,晶圓代工待查,既有連結是聯電證券行情或法說入口。仍需能指明聯電替聯發科代工的原始段落、期間與產品。,一方稱,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22
-umc,novatek,晶圓代工待查,原線索為文件分享頁。聯電是否替聯詠製造指定 OLED 驅動 IC，仍待可辨識書目及頁碼的原始揭露。,一方稱,https://www.docin.com/touch_new/preview_new.do?id=4899925446
-umc,realtek,晶圓代工待查,既有連結是聯電證券行情或法說入口。仍需能指明聯電替瑞昱代工的原始段落、期間與產品。,一方稱,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22
-umc,qualcomm,晶圓代工,Qualcomm 部分成熟製程訂單由聯電代工。,一方稱,https://valuechain.wiki/umc?lang=en
-umc,broadcom,晶圓代工待查,既有連結是聯電證券行情或法說入口。仍需能指明聯電替Broadcom代工的原始段落、期間與產品。,一方稱,https://www.morningstar.com/stocks/xnys/umc/quote?category=earnings&date=2026-04-22
-umc,intel,製程開發合作,Intel 與聯電在 2024 年 1 月共同宣布開發 12 奈米製程平台，規劃由 Intel 在亞利桑那州的晶圓廠生產。公告證實雙方的開發分工。,已查證,https://www.intel.com/content/www/us/en/newsroom/news/ifs-manufacturing-news-2024.html
-psmc,novatek,晶圓代工待查,力積電與聯詠在晶圓代工的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-psmc,amd,技術合作,AMD 將採用力積電 Logic-DRAM 與 2.5D 中介層技術，與領先廠先進邏輯整合。,已查證,https://www.digitimes.com/news/a20240905PD203/3d-ai-chips-powerchip-psmc-semicon-taiwan-2024-technology.html?mod=0
-vis,nanya,集團歸屬待查,舊紀錄曾將世界先進與南亞科列為同一集團，尚缺持股或控制證據。供貨及集團歸屬均待核實。,一方稱,無公開來源，待確認
-nanya,nvidia,記憶體客戶報導,TrendForce 於 2026 年 8 月引述 MoneyDJ，將NVIDIA列入南亞科 AI 基礎設施與伺服器相關業務的客戶名單。報導未揭露該公司的產品規格、訂單或長約占比。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
-nanya,google,記憶體客戶報導,TrendForce 於 2026 年 8 月引述 MoneyDJ，將Google列入南亞科 AI 基礎設施與伺服器相關業務的客戶名單。報導未揭露該公司的產品規格、訂單或長約占比。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
-nanya,microsoft,記憶體客戶報導,TrendForce 於 2026 年 8 月引述 MoneyDJ，將Microsoft列入南亞科 AI 基礎設施與伺服器相關業務的客戶名單。報導未揭露該公司的產品規格、訂單或長約占比。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
-nanya,intel,記憶體客戶報導,TrendForce 於 2026 年 8 月引述 MoneyDJ，將Intel列入南亞科 AI 基礎設施與伺服器相關業務的客戶名單。報導未揭露該公司的產品規格、訂單或長約占比。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
-nanya,amd,記憶體客戶報導,TrendForce 於 2026 年 8 月引述 MoneyDJ，將AMD列入南亞科 AI 基礎設施與伺服器相關業務的客戶名單。報導未揭露該公司的產品規格、訂單或長約占比。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
-nanya,qualcomm,記憶體客戶報導,TrendForce 於 2026 年 8 月引述 MoneyDJ，將Qualcomm列入南亞科 AI 基礎設施與伺服器相關業務的客戶名單。報導未揭露該公司的產品規格、訂單或長約占比。,一方稱,https://www.trendforce.com/news/2026/08/06/news-nanya-unveils-up-to-us10-7b-fab-5a-investment-plan-through-2029-targets-10nm-class-dram-with-euv/
-ase,mediatek,封裝代工,日月光以FOCoS先進封裝承接聯發科訂單，聯發科據稱為日月光最大客戶。,一方稱,https://finance.sina.com.cn/stock/t/2026-08-17/doc-ininruym7705453.shtml.md
-ase,novatek,封裝代工,日月光提供DDIC專用bumping/COG/COF封裝服務給聯詠等顯示驅動IC客戶。,一方稱,https://www.aseglobal.com/ch/about/
-ase,realtek,封裝服務待查,日月光與瑞昱在封裝服務的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-kyec,mediatek,測試服務,京元電子投資人簡報明確將聯發科列為其測試服務客戶（標記*）。,已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf
-kyec,nvidia,測試服務,京元電子為NVIDIA等AI晶片大廠提供高階GPU/ASIC測試服務。,一方稱,https://www.kyec.com.tw/en/About/company-profile
-kyec,apple,測試服務,京元電子投資人簡報將Apple列為其測試服務客戶（標記*）。,已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf
-ase,apple,具名供應商,Apple 2023 年環境報告的供應商名單列有日月光投控（ASE Technology Holding）。這份名單以集團為單位，未細分子公司、服務或訂單。,一方稱,https://www.apple.com/tw/environment/pdf/Apple_Environmental_Progress_Report_2023.pdf#page=97
-ase,amd,先進封裝,AMD已與日月光簽約並共同投資數億美元於FOCoS-Bridge先進封裝（對標CoWoS-L）。,一方稱,https://finance.sina.com.cn/stock/t/2026-08-17/doc-ininruym7705453.shtml.md
-novatek,auo,產業鄰接／具名交易待查,聯詠的公開產品資料可核對顯示驅動 IC 用於面板。友達是否為該產品的直接採購方、交易年份與機型，仍待雙方具名資料。,一方稱,https://www.novatek.com.tw/zh-TW/Product/product/Index/display_driver_ic
-novatek,innolux,產業鄰接／具名交易待查,聯詠的公開產品資料可核對顯示驅動 IC 用於面板。群創是否為該產品的直接採購方、交易年份與機型，仍待雙方具名資料。,一方稱,https://www.novatek.com.tw/zh-TW/Product/product/Index/display_driver_ic
-foxconn,apple,組裝代工,鴻海是 Apple iPhone 最大組裝夥伴，包攬幾乎全部高端 iPhone 訂單。,已查證,https://www.caixin.com/2023-03-15/102008517.html
-foxconn,nvidia,製造服務,NVIDIA FY2025 永續報告具名鴻海為受託組裝、測試與包裝最終產品的合作廠商之一，並未分列機櫃訂單或市占。,已查證,https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2025.pdf#page=19
-foxconn,meta,雲端伺服器組裝,鴻海 AI 伺服器供應大型雲端與 hyperscaler 客戶(含 Meta)。,一方稱,https://www.foxconn.com/en-us/press-center/press-releases/latest-news?year=2024
-quanta,apple,組裝代工,廣達與鴻海共同包攬 Apple 大部分 Mac 電腦訂單，為 MacBook 主力 ODM。,已查證,https://www.caixin.com/2023-03-15/102008517.html
-quanta,nvidia,系統平台合作,NVIDIA 於 2024 年 6 月公告與廣達等廠商在 Blackwell 系統生態的合作，未揭露廣達對 NVIDIA 的具名採購或出貨比重。,已查證,https://nvidianews.nvidia.com/news/computer-industry-ai-factories-data-centers
-quanta,meta,雲端伺服器 ODM Direct,廣達 ODM Direct 雲端客戶含 Meta(滲透率約 45%)。,一方稱,https://www.athsinchu.com/post/241231-aiserver
-quanta,microsoft,雲端伺服器 ODM Direct,廣達 ODM Direct 雲端客戶含 Microsoft(滲透率約 31%)。,一方稱,https://www.athsinchu.com/post/241231-aiserver
-quanta,google,雲端伺服器 ODM Direct,廣達 ODM Direct 雲端客戶含 Google(滲透率約 45%)。,一方稱,https://www.athsinchu.com/post/241231-aiserver
-pegatron,apple,組裝代工,和碩為 Apple 第二大 iPhone 組裝夥伴。,已查證,https://startupnews.fyi/2024/02/02/tata-eyes-jv-with-pegatron-for-setting-up-iphone-assembly-plant-in-tn-2/
-pegatron,tesla,零組件供應,和碩供應 Tesla Model 3 中控系統。,一方稱,https://news.metal.com/newscontent/101343828/a-big-expansion-of-production-teslas-demand-for-spare-parts-increases/
-pegatron,asus,企業沿革,和碩合併財報附註 1 記載，華碩 OEM 業務分割移轉至和碩的生效日為 2008 年 1 月 1 日。當期客戶或訂單需另查。,已查證,https://www.pegatroncorp.com/files/backend/ir_issued_securities_files/Pro_Forma_Consolidated_Fncl_Rprt_08-09_eng.pdf#page=11
-wistron,dell,筆電或伺服器組裝待查,緯創與Dell在筆電或伺服器組裝的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-wistron,nvidia,製造服務,NVIDIA FY2025 永續報告具名緯創為受託組裝、測試與包裝最終產品的合作廠商之一。具體機種與數量未列出。,已查證,https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2025.pdf#page=19
-compal,dell,筆電組裝待查,仁寶與Dell在筆電組裝的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-compal,lenovo,筆電組裝待查,仁寶與Lenovo在筆電組裝的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-compal,apple,具名供應商,Apple 2023 年環境報告的供應商名單列出仁寶（Compal Electronics）。該表未指定 iPad 型號或組裝數量。,一方稱,https://www.apple.com/tw/environment/pdf/Apple_Environmental_Progress_Report_2023.pdf#page=97
-inventec,hpe,伺服器代工待查,英業達與HPE在伺服器代工的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-inventec,dell,伺服器代工待查,英業達與Dell在伺服器代工的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-inventec,nvidia,伺服器平台採用,英業達在 2024 年 P8000IG6 發表資料說明，這款伺服器採用 NVIDIA HGX 平台，可選用 H100、H200 或 B100 GPU。,已查證,https://ebg.inventec.com/en/news/Press%20Release/2024/81
-quanta,dell,組裝代工,廣達為 Dell 筆電 ODM 客戶之一。,一方稱,https://www.aiwiki.ai/wiki/quanta_computer
-compal,acer,最終組裝供應商,宏碁 2022 年生產供應商名單將仁寶列入 Final Assembly Suppliers，未按產品或訂單比重細分。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf
-quanta,acer,最終組裝供應商,宏碁 2022 年生產供應商名單將廣達列入 Final Assembly Suppliers，未按產品或訂單比重細分。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf
-nvidia,asus,產品平台採用,華碩 ROG Zephyrus G16（2025，GU605）原廠規格列出採用 NVIDIA GeForce RTX 50 系列筆電 GPU 的機型。採購契約與中介供應方式未揭露。,一方稱,https://rog.asus.com/tw/laptops/rog-zephyrus/rog-zephyrus-g16-2025-gu605/spec/
-intel,asus,產品平台採用,華碩 ROG Zephyrus G16（2025，GU605）規格列有 Intel Core Ultra 9 285H 處理器。該資料可用來確認機型配置。,一方稱,https://rog.asus.com/tw/laptops/rog-zephyrus/rog-zephyrus-g16-2025-gu605/spec/
-delta,apple,電源/充電元件供應,台達為 Apple 供應電源/充電相關電力元件（Reuters 報導）。,已查證,https://au.investing.com/news/stock-market-news/taiwans-delta-electronics-expanding-everywhere-on-ev-server-boom-2562050
-delta,tesla,車用電力元件供應,台達為 Tesla 供應電力元件（車載充電/電力電子）。,已查證,https://au.investing.com/news/stock-market-news/taiwans-delta-electronics-expanding-everywhere-on-ev-server-boom-2562050
-delta,nvidia,電源散熱平台相容,台達 2024 年 OCP 展示方案依 NVIDIA MGX 平台設計，包括 33 kW 電源機框及液冷設備。公開內容限於產品展示與平台設計。,已查證,https://www.delta-americas.com/en-us/news/delta-unveils-a-total-cutting-edge-power-and-cooling-solution-tailored-for-the-nvidia-mgx-platform-at-ocp-global-summit-2024
-delta,foxconn,伺服器電源待查,台達與鴻海在伺服器電源的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-delta,quanta,伺服器電源待查,台達與廣達在伺服器電源的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-liteon,apple,具名供應商,Apple 2023 年環境報告的供應商名單列出光寶科技。該表未細分 USB-PD 轉接器品項或數量。,一方稱,https://www.apple.com/tw/environment/pdf/Apple_Environmental_Progress_Report_2023.pdf#page=98
-liteon,nvidia,電源系統平台相容,光寶 2026 年展會公告列出支援 NVIDIA Vera Rubin NVL72 平台的 110 kW 機架式電源。公告未說明 NVIDIA 是否直接採購。,已查證,https://www.liteon.com/zh-tw/news/press-center/content/liteon-qct-computex-2026
-liteon,quanta,電力系統展示合作,光寶與廣達旗下雲達（QCT）於 COMPUTEX 2026 聯合展出 800 VDC 液冷電源機櫃及支援 Vera Rubin NVL72 的 110 kW 機架式電源。,已查證,https://www.liteon.com/zh-tw/news/press-center/content/liteon-qct-computex-2026
-largan,apple,具名供應商,Apple 2023 年環境報告的供應商名單列有大立光（Largan Precision）。該表未揭露 iPhone 鏡頭型號或大立光對 Apple 的營收占比。,已查證,https://www.apple.com/tw/environment/pdf/Apple_Environmental_Progress_Report_2023.pdf#page=97
-largan,samsung,手機鏡頭供應,大立光供應 Samsung 等一線 Android 旗艦品牌手機鏡頭。,一方稱,https://barfinex.com/persons/adam-lin-largan
-yageo,foxconn,被動元件待查,國巨與鴻海在被動元件的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-yageo,quanta,被動元件待查,國巨與廣達在被動元件的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-walsin,foxconn,被動元件待查,華新科與鴻海在被動元件的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-auo,asus,筆電/顯示器面板供應,友達對華碩出貨筆記型電腦與顯示器面板。,一方稱,https://www.auo.com/en-global/products/index/Display_Panel_Products/Notebook
-auo,acer,零組件供應商,宏碁 2022 年生產供應商名單將友達（AUO）列入 Component Suppliers。該表未逐項列出面板規格或機種。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf
-auo,dell,顯示面板待查,友達與Dell在顯示面板的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
-auo,hpe,公司身分／交易待查,原線索混用 HP Inc. 與慧與 HPE。HP 文件載明兩家公司於 2015 年分拆，個人電腦業務屬 HP Inc.。尚缺友達供應慧與筆電面板的具名資料。,一方稱,https://h20195.www2.hp.com/v2/getpdf.aspx/c05154920.pdf#page=136
-auo,apple,Mac筆電面板供應,據產業報告友達主供 Apple Mac 用筆電面板。,一方稱,https://www.docin.com/touch_new/preview_new.do?id=4963663726
-innolux,foxconn,集團歸屬待查,群創與鴻海的控制關係及合併範圍待依指定年度的持股及合併報表核實。舊資料的子公司說法不作為出貨證據。,一方稱,https://policyrisk.com/supplymap/company/innolux-corporation
-innolux,apple,MacBook Air面板供應,群創面板用於 Apple MacBook Air 機型（經鴻海組裝體系）。,一方稱,https://policyrisk.com/supplymap/computers-and-laptops
-innolux,asus,筆電/顯示器面板供應,群創對華碩出貨筆記型電腦與顯示器面板（含遊戲用 Fast-IPS）。,一方稱,https://www.docin.com/touch_new/preview_new.do?id=4963663726
-innolux,acer,零組件供應商,宏碁 2022 年生產供應商名單將群創（Innolux）列入 Component Suppliers。該表未逐項列出面板規格或機種。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf
-innolux,samsung,電視面板待查,群創與三星在電視面板的具名交易仍待供應商名錄、客戶揭露或機型文件核對。,一方稱,無公開來源，待確認
+﻿from,to,type,detail,verified,source,nature
+tsmc,apple,晶圓代工,Apple 於 2025 年 8 月揭露，台積電亞利桑那廠正在為 Apple 製造晶片；Apple 是該廠的首位及最大客戶。這項排名限於亞利桑那廠。,一方稱,https://www.apple.com/newsroom/2025/08/apple-increases-us-commitment-to-600-billion-usd-announces-ambitious-program/,supply
+tsmc,nvidia,晶圓代工,輝達資料中心 Blackwell 架構產品頁揭露，該款 GPU 由台積電採客製化 4NP 製程製造。,已查證,https://www.nvidia.com/zh-tw/data-center/technologies/blackwell-architecture/,supply
+tsmc,amd,晶圓代工,超微 2025 財年 10-K 第 10 頁列出台積電承製高效能運算、FPGA 與自適應系統單晶片所用晶圓。,已查證,https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm,supply
+tsmc,qualcomm,晶圓代工,高通 2026 財年 10-K 第 1 項「QCT」將台積電列為主要晶圓代工廠之一。名單涵蓋數位、混合訊號、射頻及電源管理晶片，未逐一列出型號。,已查證,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm,supply
+tsmc,broadcom,晶圓代工,博通 2025 財年 10-K「Manufacturing」稱其多數前段晶圓製造委外，並具名台積電。年報未逐一指明代工的晶片型號。,已查證,https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm,supply
+tsmc,intel,晶圓代工,英特爾 Core Ultra 9 288V 的官方規格將 CPU 製程標為 TSMC N3B，可將代工關係定位至該型號的 CPU。,已查證,https://www.intel.com/content/www/us/en/products/sku/240961/intel-core-ultra-9-processor-288v-12m-cache-up-to-5-10-ghz/specifications.html,supply
+tsmc,mediatek,晶圓代工,聯發科在 2025 年 9 月 16 日公告，旗艦 SoC 已採台積電 N2P 製程完成設計定案（tape-out），當時預期 2026 年底量產。公告未揭露聯發科交由台積電代工的百分比。,已查證,https://www.mediatek.com/press-room/mediatek-develops-chip-utilizing-tsmcs-2nm-process-achieving-milestones-in-performance-andpower-efficiency?hs_amp=true,supply
+tsmc,novatek,晶圓代工,聯詠的 2025 年 10 月技術里程碑列出採用台積電 4 奈米製程的晶片，應用於高速運算及邊緣伺服器 ASIC。,已查證,https://www.novatek.com.tw/zh-TW/Milestone/aboutus_milestones,supply
+tsmc,realtek,晶圓代工,瑞昱在 2021 年報第 91 頁說明，晶圓製造委由代工廠，並點名台積電與聯電為主要晶圓供應商。年報的採購金額表採匿名編碼，無法把個別金額歸給台積電。,已查證,https://www.realtek.com/images/ar/-2021__20220518.pdf#page=95,supply
+umc,mediatek,晶圓代工,聯電 2025 年 20-F「Customers and Markets」將聯發科列為按銷售收入計的主要客戶之一；該段沒有揭露個別晶片、節點或採購金額。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm,supply
+umc,novatek,晶圓代工,聯電 2025 年 20-F「Customers and Markets」將聯詠列為按銷售收入計的主要客戶之一；該段沒有揭露個別晶片、節點或採購金額。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm,supply
+umc,realtek,晶圓代工,聯電 2025 年 20-F「Customers and Markets」將瑞昱列為按銷售收入計的主要客戶之一；該段沒有揭露個別晶片、節點或採購金額。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm,supply
+umc,qualcomm,歷史晶圓代工,聯電 2023 年 20-F「Customers and Markets」將高通列為主要客戶，未逐一揭露產品或製程。該段可確認的期間為 2023 年。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000119312524111429/d448612d20f.htm,supply
+umc,broadcom,歷史晶圓代工,聯電 2018 年 20-F 在代工客戶說明中具名博通。可確認該年度的客戶關係，較近期的產品與供貨期間仍待揭露。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000119312519117861/d603585d20f.htm,supply
+umc,intel,晶圓代工,聯電 2025 年 20-F「Customers and Markets」將英特爾列為按銷售收入計的主要客戶之一；該段沒有揭露個別晶片、節點或採購金額。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm,supply
+psmc,amd,堆疊技術開發,力積電於 2024 年 9 月表示，AMD 等業者將以其 Logic-DRAM 多層晶圓堆疊技術開發 3D AI 晶片。公告另述通過認證的 2.5D 中介層，未指名其客戶。,一方稱,https://www.powerchip.com/zh-tw/insights/press-releases/content/20240904,cooperation
+nanya,nvidia,歷史平台相容性,NVIDIA 2008 年更新的 nForce 記憶體相容清單列出南亞科模組與支援的平台，例如 1 GB 的 NT1GT64U8HB0BY-25C 對應 nForce 650i SLI。這項紀錄只涉及當年的主機板平台。,已查證,https://www.nvidia.com/content/nforce700i/nForce_Intel_Memory_List.pdf#page=10,cooperation
+nanya,google,終端產品用料,iFixit 於 2019 年拆解 Google Nest Wifi Point，在主機板辨認出南亞科 NT5CC128M16JR-EK DRAM，並附電路板照片。這項證據限於被拆解的消費性裝置，未揭露 Google 的直接採購合約或資料中心用料。,已查證,https://www.ifixit.com/Teardown/Google+Nest+Wifi+Point+Teardown/128027,product
+nanya,intel,歷史平台驗證,南亞科於 2008 年公布 1066 MHz DDR3 SO-DIMM 通過 Intel Centrino 2 筆電平台驗證，同份公告引述 Intel 主管確認已在其實驗室驗證。,已查證,https://www.nanya.com/en/IR/16/Press%20Release?IRId=286,cooperation
+nanya,amd,伺服器平台合作,南亞科與 AMD 在 2008 年的公告說明雙方配合四核心 Opteron 處理器推出支援 DDR2-800 的伺服器記憶體模組，產品包括 NT4GT72U4ND0BV 與 NT2GT72U4PD0BV。,已查證,https://www.nanya.com/en/IR/16/Press%20Release?IRId=280,cooperation
+ase,realtek,客戶具名表揚,日月光高雄廠 2024 永續報告書在「客戶表揚」中列出瑞昱頒發的 2024 最佳夥伴獎。報告未列出受託封裝或測試的晶片型號及訂單規模。,一方稱,https://ase.aseglobal.com/public/downloads/en/2024-asekh-csr-report-en.pdf#page=81,cooperation
+kyec,mediatek,測試服務,京元電子投資人簡報明確將聯發科列為其測試服務客戶（標記*）。,已查證,https://www.kyec.com.tw/Upfiles/EDUp/files/%E6%8A%95%E8%B3%87%E4%BA%BA%E9%97%9C%E4%BF%82/%E6%AF%8F%E5%AD%A3%E7%87%9F%E9%81%8B%E5%A0%B1%E5%91%8A/KYEC(2449)_2Q26%20Investor%20update_English.pdf,supply
+kyec,nvidia,測試產能預留,輝達 2026 年 10 月公告，向京元電子預付 11 億美元預留產能，以支援美國測試設施與設備；公告所列大量生產目標為 2027 年 4 月。,已查證,https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout,planned
+ase,apple,具名供應商,Apple 2023 會計年度供應商名單列有日月光投控。名錄未逐家分列供應品項、型號或採購金額。,一方稱,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+ase,amd,後段封測,超微 2025 財年 10-K 第 10 頁列日月光投控旗下矽品為組裝、測試、標記及封裝（ATMP）服務商。,已查證,https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm,supply
+foxconn,apple,具名供應商,Apple FY2023 供應商名錄列有鴻海，所列主要生產地包括中國大陸、印度與越南。名錄未逐項揭露所供機種或訂單占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+foxconn,nvidia,製造服務,輝達 2026 財年 10-K 第 8 頁列鴻海為負責最終產品組裝、測試與包裝的製造夥伴之一。,已查證,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm,supply
+quanta,apple,具名供應商,Apple FY2023 供應商名錄列有廣達，所列主要生產地包括中國大陸與泰國。名錄未逐項揭露所供機種或訂單占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+quanta,nvidia,系統平台合作,NVIDIA 於 2024 年 6 月公告與廣達等廠商在 Blackwell 系統生態的合作，未揭露廣達對 NVIDIA 的具名採購或出貨比重。,已查證,https://nvidianews.nvidia.com/news/computer-industry-ai-factories-data-centers,cooperation
+pegatron,apple,具名供應商,Apple FY2023 供應商名錄列有和碩，所列主要生產地包括中國大陸與印度。名錄未逐項揭露所供機種或訂單占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+pegatron,tesla,家用充電設備製造,Tesla 公開的 Intertek 認證文件於 2024 年 12 月 12 日核發，列 Tesla 為申請人、和碩為製造商，涵蓋 Tesla Universal Wall Connector 的 1734412 系列型號。,已查證,https://energylibrary.tesla.com/docs/Public/More/ProductCertificationInformation/105148120DET-001.pdf#page=1,supply
+pegatron,asus,企業沿革,和碩合併財報附註 1 記載，華碩 OEM 業務分割移轉至和碩的生效日為 2008 年 1 月 1 日。當期客戶或訂單需另查。,已查證,https://www.pegatroncorp.com/files/backend/ir_issued_securities_files/Pro_Forma_Consolidated_Fncl_Rprt_08-09_eng.pdf#page=11,cooperation
+wistron,dell,筆電與伺服器製造,Dell 2025 年 12 月名錄將緯創列於最終組裝／原始設計製造商。越南寧平廠產品欄有 Latitude 與 XPS 筆電，新竹湖口、竹北廠則列有伺服器與電路板組件（PCBA）。,已查證,https://www.delltechnologies.com/asset/pl-pl/solutions/business-solutions/briefs-summaries/dell-public-supplier-list.pdf,supply
+wistron,nvidia,製造服務,輝達 2026 財年 10-K 第 8 頁列緯創為負責最終產品組裝、測試與包裝的製造夥伴之一。,已查證,https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm,supply
+compal,dell,筆電製造,Dell 2025 年 12 月名錄將仁寶桃園平鎮廠列於最終組裝／原始設計製造商，產品欄包含 Latitude 與 Precision 筆電。,已查證,https://www.delltechnologies.com/asset/pl-pl/solutions/business-solutions/briefs-summaries/dell-public-supplier-list.pdf,supply
+compal,lenovo,電腦原始設計製造,聯想 2025 年 4 月的製造據點與供應商名錄，將仁寶昆山廠列為筆電、桌機及一體成型電腦的原始設計製造商（ODM）。,已查證,https://www.lenovo.com/content/dam/lenovo/site-design/esg-document-library/global/corp-policies/gsc/List_of_Lenovo_Mfg_Sites_and_Suppliers.pdf#page=2,supply
+compal,apple,具名供應商,Apple FY2023 供應商名錄列有仁寶，所列主要生產地包括中國大陸重慶及江蘇。名錄未逐項揭露所供機種或訂單占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+inventec,hpe,運算與儲存設備最終組裝,HPE 供應商名錄（a00151646ENW，第 9 版）將英業達列為最終組裝供應商，桃園大智路廠的產品類別為運算與儲存。此表未細分機型。,已查證,https://www.hpe.com/psnow/downloadDoc/Hewlett%20Packard%20Enterprise%20suppliers-a00151646enw.pdf?contentDisposition=attachment&deepLink=&form=false&hf=regular&id=a00151646enw&isFutureVersion=true&isLinearized=false&originalObjectName=&prelaunchSection=&preview=false&print=&r=&section=&softrollSection=&ver=1#page=4,supply
+inventec,dell,伺服器與電路板組件製造,Dell 2025 年 12 月名錄將英業達泰國北欖府廠的產品列為伺服器及電路板組件（PCBA），桃園大智路廠則列為零組件。,已查證,https://www.delltechnologies.com/asset/pl-pl/solutions/business-solutions/briefs-summaries/dell-public-supplier-list.pdf,supply
+inventec,nvidia,伺服器平台採用,英業達在 2024 年 P8000IG6 發表資料說明，這款伺服器採用 NVIDIA HGX 平台，可選用 H100、H200 或 B100 GPU。,已查證,https://ebg.inventec.com/en/news/Press%20Release/2024/81,product
+quanta,dell,歷史筆電組裝,美國聯邦巡迴上訴法院 2012 年 8 月 30 日判決第 6 頁記載，廣達當時為 Dell 等品牌組裝筆電。此為案涉期間的客戶關係。,已查證,https://www.cafc.uscourts.gov/opinions-orders/11-1440-1470.pdf#page=6,supply
+compal,acer,最終組裝供應商,宏碁 2022 年生產供應商名單將仁寶列入 Final Assembly Suppliers，未按產品或訂單比重細分。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf,supply
+quanta,acer,最終組裝供應商,宏碁 2022 年生產供應商名單將廣達列入 Final Assembly Suppliers，未按產品或訂單比重細分。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf,supply
+nvidia,asus,產品平台採用,華碩 ROG Zephyrus G16（2025，GU605）原廠規格列出採用 NVIDIA GeForce RTX 50 系列筆電 GPU 的機型。採購契約與中介供應方式未揭露。,一方稱,https://rog.asus.com/tw/laptops/rog-zephyrus/rog-zephyrus-g16-2025-gu605/spec/,product
+intel,asus,產品平台採用,華碩 ROG Zephyrus G16（2025，GU605）規格列有 Intel Core Ultra 9 285H 處理器。該資料可用來確認機型配置。,一方稱,https://rog.asus.com/tw/laptops/rog-zephyrus/rog-zephyrus-g16-2025-gu605/spec/,product
+delta,apple,具名供應商,Apple 2023 會計年度供應商名單列有台達電，製造據點包括中國大陸、台灣及泰國。Apple 未逐家列明供應品項及訂單量。,一方稱,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+delta,tesla,壁掛充電座製造,2016 年 NCC 壁掛式充電座審定紀錄 CCAH16LP2480T5 的申請廠商是台灣特斯拉，製造廠商是台達電子（江蘇），型號為 1050067。可據此辨識該型產品的製造方。,已查證,https://fccid.io/NCC/CCAH16LP2480T5,supply
+delta,nvidia,電源散熱平台相容,台達 2024 年 OCP 展示方案依 NVIDIA MGX 平台設計，包括 33 kW 電源機框及液冷設備。公開內容限於產品展示與平台設計。,已查證,https://www.delta-americas.com/en-us/news/delta-unveils-a-total-cutting-edge-power-and-cooling-solution-tailored-for-the-nvidia-mgx-platform-at-ocp-global-summit-2024,cooperation
+liteon,apple,具名供應商,Apple 2023 會計年度供應商名單列有光寶科。名錄未逐家分列供應品項、型號或採購金額。,一方稱,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+liteon,nvidia,電源系統平台相容,光寶 2026 年展會公告列出支援 NVIDIA Vera Rubin NVL72 平台的 110 kW 機架式電源。公告未說明 NVIDIA 是否直接採購。,已查證,https://www.liteon.com/zh-tw/news/press-center/content/liteon-qct-computex-2026,cooperation
+liteon,quanta,電力系統展示合作,光寶與廣達旗下雲達（QCT）於 COMPUTEX 2026 聯合展出 800 VDC 液冷電源機櫃及支援 Vera Rubin NVL72 的 110 kW 機架式電源。,已查證,https://www.liteon.com/zh-tw/news/press-center/content/liteon-qct-computex-2026,cooperation
+largan,apple,具名供應商,Apple 2023 會計年度供應商名單列有大立光，製造據點包括台灣。Apple 未逐家列明供應品項及訂單量。,一方稱,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+yageo,foxconn,組裝代工客戶名錄,國巨在 2024 年 11 月投資人簡報第 11 頁將鴻海列為組裝代工客戶。名錄未逐家列出採購的被動元件種類、料號與金額。,一方稱,https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%20Corporation_202411-C_20241105.pdf#page=11,supply
+yageo,quanta,組裝代工客戶名錄,國巨在 2024 年 11 月投資人簡報第 11 頁將廣達電腦列為組裝代工客戶。名錄未逐家列出採購的被動元件種類、料號與金額。,一方稱,https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%20Corporation_202411-C_20241105.pdf#page=11,supply
+walsin,foxconn,具名供應商獎,華新科在 2017 年獲獎紀錄列出鴻海的最佳合作廠商獎。名單未交代品項、用於哪款終端產品，或後續年度的採購量。,一方稱,https://www.passivecomponent.com/awards_categories/2017/,cooperation
+auo,asus,最終組裝供應商,華碩 2026 財年名錄將友達廈門廠列為最終組裝廠。可確認廠別與工作類型，產品型號仍未列出。,一方稱,https://esg.asus.com/files/documents/ASUS_Supplier_List.pdf#page=1,supply
+auo,acer,零組件供應商,宏碁 2022 年生產供應商名單將友達（AUO）列入 Component Suppliers。該表未逐項列出面板規格或機種。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf,supply
+auo,dell,液晶顯示器件供應,Dell 2025 年 12 月名錄將友達列於直接材料供應商，台中與桃園龍潭廠的產品類別為顯示器／液晶顯示器件。,已查證,https://www.delltechnologies.com/asset/pl-pl/solutions/business-solutions/briefs-summaries/dell-public-supplier-list.pdf,supply
+innolux,asus,顯示零組件供應,華碩 2026 財年主要供應商名錄將群創台南廠列為顯示類（Display），未細分機型。,一方稱,https://esg.asus.com/files/documents/ASUS_Supplier_List.pdf#page=4,supply
+innolux,acer,零組件供應商,宏碁 2022 年生產供應商名單將群創（Innolux）列入 Component Suppliers。該表未逐項列出面板規格或機種。,一方稱,https://www.acer.com/sustainability/uploads/files/shares/responsible-supply-chain/supplier-list.pdf,supply
+innolux,samsung,具名零組件供應商,三星電子 2023 版供應商名單收錄群創與竹南地址，未揭露零件型號、電視機種或採購金額。,已查證,https://www.samsung.com/sec/sustainability/policy-file/AYTGnGLaACIAIyAw/Supplier_List_2023.pdf,supply
+mediatek,nvidia,晶片共同設計,輝達 2025 年 1 月發表 GB10 時，具名聯發科參與晶片設計，包括功耗、效能與連線。,已查證,https://nvidianews.nvidia.com/news/nvidia-puts-grace-blackwell-on-every-desk-and-at-every-ai-developers-fingertips,cooperation
+ase,nvidia,光引擎產能合作,輝達 2026 年 10 月公告與矽品規劃在台灣擴充光引擎產能，用於共同封裝光學（CPO）。目標是在 2027 年中前增至原產能的 15 倍。,已查證,https://nvidianews.nvidia.com/news/nvidia-and-supply-chain-partners-expand-capacity-to-accelerate-ai-infrastructure-buildout,cooperation
+umc,amd,晶圓代工,超微 2025 財年 10-K 第 10 頁具名聯電為可程式化邏輯晶片的代工廠之一。,已查證,https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm,supply
+kyec,amd,後段封測,超微 2025 財年 10-K 第 10 頁將京元電子列為後段 ATMP 服務商，沒有將任一晶片型號或全部四道工序指定給京元電子。,已查證,https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm,supply
+ase,broadcom,後段封測,博通 2025 財年 10-K「Manufacturing」將日月光與矽品列為承作組裝測試的第三方製造商。,已查證,https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm,supply
+foxconn,broadcom,組裝與測試,博通 2025 財年 10-K「Manufacturing」將 Foxconn Technology Group（鴻海）列為組裝測試承包商之一。,已查證,https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm,supply
+ase,qualcomm,後段封測,高通 2026 財年 10-K 第 1 項「QCT」列日月光及矽品為其主要半導體封裝與測試供應商。,已查證,https://www.sec.gov/Archives/edgar/data/804328/000080432826000128/qcom-20260927.htm,supply
+umc,ti,晶圓代工,聯電 2025 年 20-F「Customers and Markets」將德州儀器列為按銷售收入計的主要客戶之一；該段沒有揭露個別晶片、節點或採購金額。,已查證,https://www.sec.gov/Archives/edgar/data/1033767/000119312526193757/d91630d20f.htm,supply
+pegatron,dell,強固型筆電製造,Dell 2025 年 12 月名錄把和碩桃園龜山廠列於最終組裝／原始設計製造商，產品欄包含 Latitude 與 Dell Pro 強固型筆電。,已查證,https://www.delltechnologies.com/asset/pl-pl/solutions/business-solutions/briefs-summaries/dell-public-supplier-list.pdf,supply
+compal,asus,最終組裝供應商,華碩 FY2026 供應商名錄第 1 頁將仁寶昆山廠列為最終組裝廠，未註明機型。,已查證,https://esg.asus.com/files/documents/ASUS_Supplier_List.pdf#page=1,supply
+wistron,apple,具名供應商,Apple FY2023 供應商名錄列有緯創，所列主要生產地包括中國大陸及印度。名錄未逐項揭露所供機種或訂單占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+yageo,apple,具名供應商,Apple FY2023 供應商名錄列有國巨，所列主要生產地包括中國大陸及印尼。名錄未逐項揭露所供機種或訂單占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+nanya-pcb,apple,具名供應商,Apple FY2023 供應商名錄列有南電，所列主要生產地包括台灣及中國大陸江蘇。名錄未逐項揭露所供機種或訂單占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+synopsys,tsmc,製程工具認證合作,2026 年 9 月雙方公布台積電 A14 認證，涵蓋 Synopsys 的數位與類比設計流程，供台積電客戶由設計實作一路驗證到投片前。,已查證,https://news.synopsys.com/2026-09-23-Synopsys-and-TSMC-Partner-to-Accelerate-AI-Systems-Innovation-with-Agentic-AI-and-Advanced-Design,cooperation
+synopsys,mediatek,EDA 分析工具採用,2026 年 6 月，聯發科具名分享使用 Synopsys Multiphysics Fusion 的經驗，可提早評估多晶粒系統中晶片、封裝與光學設計的相互影響。,已查證,https://news.synopsys.com/2026-06-17-Synopsys-Announces-Availability-of-the-First-Wave-of-Multiphysics-Fusion-Solutions,supply
+cadence,tsmc,製程工具認證合作,2026 年 9 月雙方公布 Cadence 數位、類比與最終驗證流程通過台積電 A16 與 A14 認證，供使用這些製程的設計公司選用。,已查證,https://newsroom.cadence.com/press-releases/press-release-details/2026/Cadence-Collaborates-With-TSMC-to-Deliver-Certified-Tool-Solutions-and-Industry-Leading-Silicon-Proven-UALink-IP-on-TSMC-Advanced-Processes/default.aspx,cooperation
+cadence,mediatek,EDA 設計工具採用,2025 年 1 月，聯發科確認在 2 奈米高速類比矽智財開發採用 Cadence Virtuoso Studio 與 Spectre X，設計電路並模擬電路布局後的表現。,已查證,https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/mediatek-adopts-ai-driven-cadence-virtuoso-studio-and-spectre.html,supply
+cadence,ase,先進封裝設計流程合作,2018 年 2 月，日月光半導體與 Cadence 發表 SiP-id 套件，將封裝設計及驗證工具整合進日月光 FOCoS 多晶片封裝參考流程。,已查證,https://ase.aseglobal.com/press-room/ase-high-performance-advanced-ic-package-technologies/,cooperation
+amat,tsmc,量產技術支援供應商,台積電 2026 年 11 月優良供應商得獎名單具名列出應用材料，表揚其技術與量產支援。公告未揭露採購額或設備型號。,已查證,https://pr.tsmc.com/chinese/news/3355,supply
+globalwafers,globalfoundries,SOI 晶圓供應,2021 年環球晶與格芯公布多年協議。環球晶旗下 MEMC 在密蘇里州製造，依約供應格芯紐約州廠 300 mm 和佛蒙特州廠 200 mm SOI 晶圓。,已查證,https://investors.gf.com/news-releases/news-release-details/globalfoundries-and-globalwafers-partnering-expand-semiconductor,supply
+amkor,tsmc,先進封裝服務協議,2026 年 6 月雙方宣布十年合作，台積電將向安靠採購亞利桑那州先進封裝服務。協議未列逐年實際出貨量。,已查證,https://ir.amkor.com/news-releases/news-release-details/tsmc-and-amkor-technology-announce-long-term-partnership,planned
+amkor,apple,封裝合作規劃,Apple 在 2023 年建廠公告中具名安靠，規劃交由其亞利桑那廠封裝台積電當地製造的 Apple 晶片。,一方稱,https://www.apple.com/newsroom/2023/11/apple-announces-expanded-partnership-with-amkor-for-silicon-packaging/,planned
+asml,tsmc,微影設備供應,台積電與 ASML 於 2010 年 2 月共同宣布，台積電將取得 TWINSCAN NXE:3100 EUV 微影設備，用於晶圓十二廠的新製程研發。,已查證,https://pr.tsmc.com/chinese/news/1604,supply
+mediatek,samsung,平板應用處理器,三星電子的 2024 年 Galaxy Tab S10 規格表具名聯發科天璣 9300+，適用於 S10 Ultra 及 S10+ 兩款平板。,已查證,https://news.samsung.com/global/galaxy-tab-s10-series-is-samsungs-ai-ready-tablet,product
+auo,samsung,具名零組件供應商,三星電子 2023 版供應商名單收錄友達及其新竹地址，該表未列出對應的面板型號。,已查證,https://www.samsung.com/sec/sustainability/policy-file/AYTGnGLaACIAIyAw/Supplier_List_2023.pdf,supply
+tsmc,sony,影像感測器合資開發,台積電與索尼半導體解決方案在 2026 年 8 月簽署正式協議，規劃在熊本合資製造次世代手機影像感測器。索尼主導感測器設計，台積電提供先進製程與製造技術，公告以 2029 年為量產目標。,已查證,https://pr.tsmc.com/english/news/3333,cooperation
+boe,asus,摺疊筆電面板,2022 年華碩 Zenbook 17 Fold OLED 使用京東方的 17.3 吋可摺疊觸控螢幕，京東方在合作公告具名說明產品與規格。,已查證,https://www.boe.com/en/company/dynamic-ee8fc9ca80804c5aa2aafe31bab4e53e,product
+psmc,tata-electronics,晶圓廠技術授權,2024 年 9 月塔塔電子與力積電完成 Dholera 晶圓廠正式協議，約定由力積電授權技術並支援新廠的設計、建造與製程移轉。,已查證,https://www.tataelectronics.com/w/manufacturing-corporation-psmc-complete-landmark-agreement-for-technology-transfer-to-build-india-s-first-semiconductor-fab,supply
+wistron,tata-electronics,印度子公司股權移轉,根據 Tata Sons 財報，塔塔電子於 2024 年 3 月 18 日取得緯創印度製造子公司 Wistron Infocomm Manufacturing (India) 的 100% 表決權。,已查證,https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Annual-Report-FY25.pdf#page=333,cooperation
+pegatron,tata-electronics,印度子公司股權移轉,塔塔電子於 2025 年 1 月 24 日取得和碩印度子公司 Pegatron Technology India 的 60% 表決權；此比例僅指印度子公司。,已查證,https://www.tata.com/content/dam/tata/pdf/fy25/Tata-Sons-Annual-Report-FY25.pdf#page=331,cooperation
+tel,tsmc,晶圓製造設備供應,台積電 2022 年 12 月亞利桑那廠到機公告將東京威力科創列為具名設備供應商；公告未拆列機種。,已查證,https://pr.tsmc.com/english/news/2977,supply
+shinetsu,tsmc,矽晶圓供應,台積電 2020 年供應商論壇以矽晶圓的量產支援表揚信越集團旗下信越半導體（Shin-Etsu Handotai）。信越化學母公司的微影材料關係另見公司頁。,已查證,https://pr.tsmc.com/english/news/2762,supply
+advantest,kyec,晶片測試設備採用,京元電子的 SoC 測試服務頁列愛德萬 V93000 PS5000 為可用機台，未逐一揭露受測晶片或機台數量。,已查證,https://www.kyec.com.tw/en/Solution/system-on-chip-soc,product
+advantest,tsmc,量產支援供應商,台積電 2026 年供應鏈管理論壇具名將愛德萬列入量產支援優良供應商，未列測試機型、廠別或訂單額。,已查證,https://pr.tsmc.com/english/news/3355,supply
+amat,advantest,測試與製程研發合作,愛德萬於 2026 年宣布加入美國應用材料的 EPIC 平台，規劃將測試創新中心與對方的加州製程研發中心串聯。,已查證,https://www.advantest.com/en/news/2026/20260421.html,cooperation
+tsmc,sk-hynix,HBM4 技術合作,雙方於 2024 年簽署備忘錄，合作開發 HBM4 底層邏輯晶片及整合 HBM 與運算晶片的先進封裝技術。,已查證,https://news.skhynix.com/en/sk-hynix-partners-with-tsmc-to-strengthen-hbm-technological-leadership/,cooperation
+sk-hynix,nvidia,AI 記憶體合作,2026 年 6 月雙方宣布多年技術合作，依 NVIDIA AI 平台規劃開發記憶體，範圍包括 Vera Rubin AI 超級電腦與 Vera CPU。,已查證,https://news.skhynix.com/en/multi-year-tech-partnership-with-nvidia/,cooperation
+sk-hynix,asus,記憶體供應,華碩 2026 會計年度主要直接供應商名錄將 SK HYNIX SEMICONDUCTOR 的南韓利川據點列入記憶體類別。名錄未揭露型號或採購額。,已查證,https://esg.asus.com/files/documents/ASUS_Supplier_List.pdf#page=5,supply
+sk-hynix,apple,具名供應商,Apple 2023 會計年度供應商名錄列出 SK hynix Incorporated 及生產據點，未披露個別記憶體料號。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf#page=20,supply
+lg-display,asus,顯示面板供應,華碩 2026 會計年度主要直接供應商名錄將 LG Display 南韓龜尾據點列入顯示類別，未指明面板型號或終端機種。,已查證,https://esg.asus.com/files/documents/ASUS_Supplier_List.pdf#page=4,supply
+lg-display,apple,具名供應商,Apple 2023 會計年度供應商名錄具名列出 LG Display Company Limited 與生產據點，未標示特定裝置、面板型號或供貨占比。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf#page=12,supply
+samsung-em,nvidia,封裝載板供應,NVIDIA 於 2026 年 11 月確認與三星電機修訂既有載板供應協議，將提升現有工廠的能力以支援加速運算平台生產。,已查證,https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout,supply
+samsung-em,apple,具名供應商,Apple 2023 會計年度名錄將 Samsung Electro-Mechanics 與 Samsung Electronics 分列。名錄沒有把採購對應至個別零件或機種。,已查證,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf#page=19,supply
+wistron,lenovo,筆電原始設計製造,聯想 2025 年 4 月名錄第 4 頁將緯創資通（重慶）列為筆電原始設計製造商。,已查證,https://www.lenovo.com/content/dam/lenovo/site-design/esg-document-library/global/corp-policies/gsc/List_of_Lenovo_Mfg_Sites_and_Suppliers.pdf#page=4,supply
+auo,lenovo,顯示零組件供應,聯想 2025 年 4 月名錄第 5 頁列出友達廈門廠，產品欄為顯示器件（Display）。,已查證,https://www.lenovo.com/content/dam/lenovo/site-design/esg-document-library/global/corp-policies/gsc/List_of_Lenovo_Mfg_Sites_and_Suppliers.pdf#page=5,supply
+tcl,lenovo,顯示零組件供應,聯想 2025 年 4 月名錄將蘇州華星光電顯示、蘇州華星光電技術及武漢華星光電技術列於 CSOT，並標示顯示器件。,已查證,https://www.lenovo.com/content/dam/lenovo/site-design/esg-document-library/global/corp-policies/gsc/List_of_Lenovo_Mfg_Sites_and_Suppliers.pdf,supply
+ememory,smic,嵌入式記憶體 IP 開發,2013 年 12 月的聯合公告記載，力旺與中芯自 2004 年起合作，並已推出用於中芯 0.18 與 0.13 微米製程的一次可程式化記憶體（OTP）方案。,已查證,https://www.ememory.com.tw/3-neo/News/2013-12-30/eMemory-and-SMIC-Expand-Partnership-in-eNVM-Technical-Development,cooperation
+tcl,asus,展會合作,TCL 華星於 2026 年 8 月公布 ChinaJoy 聯展名單，將華碩列為合作品牌；公告未列兩者間個別面板訂單。,一方稱,https://www.prnewswire.com/news-releases/tcl-csot-advances-into-professional-esports-and-powers-the-future-of-ai-computing-at-chinajoy-2026-302849711.html,cooperation
+tcl,acer,展會合作,TCL 華星在 2026 年 8 月的 ChinaJoy 展後公告列名宏碁參與聯展；公告未揭露特定面板機型或採購量。,一方稱,https://www.prnewswire.com/news-releases/tcl-csot-advances-into-professional-esports-and-powers-the-future-of-ai-computing-at-chinajoy-2026-302849711.html,cooperation
+winbond,apple,具名供應商,Apple 2023 會計年度供應商名單列有華邦電，製造據點包括台灣。Apple 未逐家列明供應品項及訂單量。,一方稱,https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf,supply
+yageo,intel,品牌客戶名錄,國巨 2024 年 11 月投資人簡報第 11 頁將英特爾列於品牌客戶一欄。同頁將代工和通路客戶分列，未說明該品牌由誰下單、料號及數量。,一方稱,https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%20Corporation_202411-C_20241105.pdf#page=11,cooperation
+yageo,nvidia,品牌客戶名錄,國巨 2024 年 11 月投資人簡報第 11 頁將輝達列於品牌客戶一欄。同頁將代工和通路客戶分列，未說明該品牌由誰下單、料號及數量。,一方稱,https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%20Corporation_202411-C_20241105.pdf#page=11,cooperation
+yageo,google,品牌客戶名錄,國巨 2024 年 11 月投資人簡報第 11 頁將谷歌列於品牌客戶一欄。同頁將代工和通路客戶分列，未說明該品牌由誰下單、料號及數量。,一方稱,https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%20Corporation_202411-C_20241105.pdf#page=11,cooperation
+yageo,microsoft,品牌客戶名錄,國巨 2024 年 11 月投資人簡報第 11 頁將微軟列於品牌客戶一欄。同頁將代工和通路客戶分列，未說明該品牌由誰下單、料號及數量。,一方稱,https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%20Corporation_202411-C_20241105.pdf#page=11,cooperation
+yageo,dell,品牌客戶名錄,國巨 2024 年 11 月投資人簡報第 11 頁將戴爾列於品牌客戶一欄。同頁將代工和通路客戶分列，未說明該品牌由誰下單、料號及數量。,一方稱,https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%20Corporation_202411-C_20241105.pdf#page=11,cooperation
+quanta,meta,伺服器 ODM 合作,Facebook（現 Meta）在 2017 年公開 Big Basin AI 訓練系統，點名廣達旗下雲達 QCT 為共同開發的 ODM 夥伴。當時公布的版本搭載八顆 NVIDIA Tesla P100 GPU。,已查證,https://engineering.fb.com/2017/03/08/data-center-engineering/introducing-big-basin-our-next-generation-ai-hardware/,cooperation
+quanta,microsoft,資料倉儲系統共同開發,Microsoft 與廣達旗下雲達 QCT 合作設計、測試並提供 Microsoft Analytics Platform System by QCT。這套機櫃式系統將運算與儲存節點整合在一起，供企業部署資料倉儲。,已查證,https://download.microsoft.com/download/9/A/D/9ADA0043-14DF-4C98-B47A-09AD7E4078C3/Microsoft_Analytics_Platform_System_by_QCT_Datasheet.pdf#page=1,cooperation
+quanta,google,機櫃供電原型合作,Google 在 2018 年開放運算計畫（OCP）峰會公開 Flatbed 48V 機櫃供電設計進度。第 10 頁點名廣達共同開發 Tractor 電路板組件的早期原型，當時仍在驗證。,已查證,https://www.opencompute.org/files/External-2018-OCP-Summit-Google-48V-Update-Flatbed-and-STC-20180321.pdf#page=10,cooperation
+foxconn,meta,交換器設計指定零件,Meta 於 2025 年發布的分散式網路交換器 DSF 規格 v3.0，在 Netlake CPU 子卡設計中指定 Foxconn 的 COMe 連接器，料號 QT5HB26-32104-3H。文件披露的是連接器選型，未披露伺服器整機代工或採購量。,已查證,https://www.opencompute.org/documents/ocp-base-specification-meta-dsf-spec-3-0-pdf/#page=15,product
+ase,mediatek,資料中心封測夥伴,聯發科於 2026 年公布的資料中心解決方案簡報，將日月光列為台灣的委外封裝測試（OSAT）夥伴，同欄也列有矽品與京元電子。簡報未披露個別封裝製程、訂單額或客戶排名。,已查證,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Data%20Center%20Solutions%20Overview.pdf?hsLang=en#page=4,cooperation
+foxconn,innolux,歷史直接持股,群創 2023 年報所列 2024 年 4 月 2 日股東資料中，鴻海直接持有群創 1.40% 股份。此處記錄當日直接持股。,已查證,https://www.innolux.com/Uploads/22/2023%E5%85%AC%E5%8F%B8%E5%B9%B4%E5%A0%B1_5239e8.pdf#page=95,cooperation
+vis,tsmc,矽中介層製造,台積電 2026 年股權處分公告列出委託世界先進生產矽中介層的合作。公告未區分終端客戶、機型或數量。,一方稱,https://pr.tsmc.com/chinese/news/3314,supply
+tsmc,vis,氮化鎵製程技術授權,台積電在同一公告中具名揭露，向世界先進授權氮化鎵（GaN）製程技術。授權與委外生產分開記錄。,一方稱,https://pr.tsmc.com/chinese/news/3314,supply
+novatek,auo,面板驅動 IC（2019 年報）,友達 2019 年度 Form 20-F 的主要原物料供應商表，在驅動 IC 欄列出聯詠與瑞鼎。表格按公司名稱排序，未揭露各家採購比重或面板型號。,已查證,https://www.auo.com/upload/media/ir/2019_%2020_F_with_financials_and_disclaimer.pdf#page=43,supply
+novatek,innolux,面板驅動 IC（2020 年揭露）,群創在 2020 年 1 月 15 日的可轉債發行說明書中，將聯詠、奇景及天鈺列為驅動 IC 的主要來源。文件揭露三家合計供應情況，各家採購占比與面板型號未公布。,已查證,https://links.sgx.com/FileOpen/Innolux_2020.01.15%20-%20Project%20Innovate%20-%20Final%20OC.ashx?App=Prospectus&FileID=41936#page=64,supply
+auo,apple,Apple 歷史供應商（2014 年採購）,Apple 的 2015 年版供應商名單記錄 2014 年採購，列出友達及其蘇州工業園區據點。名單未區分友達供應的產品線或 Mac 機型。,一方稱,https://www.apple.com/anzsea/supplier-responsibility/pdf/Apple_Supplier_List_2015.pdf#page=2,supply
+innolux,apple,Apple 歷史供應商（2013 年版名單）,Apple 於 2013 年版供應商名單中，以群創當時使用的英文名稱 Chimei Innolux Corporation 列出苗栗竹南、桃園平鎮等製造據點。該名單未對應到 MacBook Air 或其他機型。,一方稱,https://thetyee.ca/News/2014/03/27/Apple_Supplier_List_.pdf#page=5,supply
+ase,novatek,客戶永續獎項（2022）,日月光高雄廠 2022 年永續報告書第 4.4 節「客戶滿意」在客戶頒獎圖表中列出聯詠。可確認當年有客戶關係，公開內容未說明聯詠委託的晶片、封裝型式或測試項目。,一方稱,https://ase.aseglobal.com/public/downloads/ch/2022-asekh-csr-report.pdf#page=64,supply
+innolux,dell,顯示器／LCD 供應（FY2025）,Dell 於 2025 年 12 月公布的 FY2025 供應商名單，把群創列在直接材料供應商類別，品項為顯示器／LCD，並具名多處工廠。名單未指定終端機型或採購量。,已查證,https://www.delltechnologies.com/asset/pl-pl/solutions/business-solutions/briefs-summaries/dell-public-supplier-list.pdf#page=24,supply
+nanya,microsoft,具名硬體供應商（美國子公司，FY2021）,微軟按 2021 會計年度市售硬體產品採購支出列出前 100 家生產供應商，名單列有南亞科技美國子公司 Nanya Technology Corporation USA。文件未分列產品型號、採購金額或終端客戶用途。,一方稱,https://ia903204.us.archive.org/11/items/microsoft-sustainability-reports-archive/Microsoft%20Sustainability%20Reports/Responsible%20Sourcing/FY21_Top-100-Production-Suppliers.pdf#page=1,supply
+nanya,qualcomm,資料中心策略合作（Dragonfly）,2026 年 6 月 24 日，高通發布 Dragonfly 資料中心產品路線圖。在高通公布的合作夥伴聲明中，南亞科技總經理李培瑛具名確認與 Qualcomm Technologies 的策略合作，談及 AI 與次世代資料中心技術。聲明未指定 DRAM 型號、採購方或出貨量。,已查證,https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/DragonflyPartnerQuoteSheet.pdf#page=5,cooperation
+psmc,novatek,歷史顯示驅動 IC 合作（鉅晶電子）,晶合集成 2021 年上市問詢回覆記載，聯詠曾與力晶科技及其子公司鉅晶電子合作 300 奈米大螢幕驅動 IC。鉅晶電子於 2018 年更名為力積電。文件另列力晶科技的 150 奈米手機晶片及合肥晶合的訂單，未單列力積電這項合作的合約金額或近期出貨。,一方稱,https://static.sse.com.cn/stock/disclosure/announcement/c/202108/000872_20210806_IU5R.pdf#page=97,cooperation
