@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261213-us-tw">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-logos">
   <style>
     dialog.drawer { margin: 0 0 0 auto; padding: 0; left: auto; max-width: 100%; max-height: 100%; border: 0; color: inherit; }
     dialog.drawer[open] { transform: none; }
@@ -38,7 +38,7 @@
     <div class="filters" id="gBand"><span class="label">篩選</span></div>
     <div class="filters"><button class="chip" id="toggleExt" aria-pressed="false">顯示外部關係節點</button></div>
     <p id="graphFallback" class="small" hidden>互動圖暫未載入，可展開下方關係清單，或從公司列表查個別企業。</p>
-    <div class="graph-wrap"><div id="chainChart" role="img" aria-label="供需關係圖，文字資料見下方關係清單"></div><div class="legend" id="legend"></div></div>
+    <div class="graph-wrap"><div class="graph-scroll" tabindex="0" role="region" aria-label="供需關係圖，可左右捲動"><div id="chainChart" role="img" aria-label="供需關係圖，文字資料見下方關係清單"></div></div><div class="legend" id="legend"></div></div>
     <details id="relationList"><summary id="relationCount">查看關係清單</summary><ul id="relationRows"></ul></details>
   </section>
   <section class="page-section" id="us-tw" aria-labelledby="us-tw-title">
@@ -80,7 +80,7 @@
   <div class="inner" id="drawerScroll"><button class="close" id="drawerClose" autofocus>關閉 ✕</button><div id="drawerBody"></div></div></dialog>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=20261213-map"></script>
+<script src="assets/site.js?v=20261213-logos"></script>
 <script src="assets/drawer-size.js"></script>
 <script>
 (function(){
@@ -112,6 +112,29 @@
   }
 
   /* ---------- 關係圖 ---------- */
+  var graphInset = { left: 60, right: 60, top: 30, bottom: 40 };
+  function graphSymbol(id, external) {
+    var logo = graphLogos[id];
+    if (!logo) return { symbol: "circle", symbolSize: external ? 12 : 24 };
+    var scale = Math.min((external ? 48 : 66) / logo.width, (external ? 20 : 32) / logo.height);
+    // ECharts first paints an image inside a unit square. Apply its aspect ratio exactly once.
+    return { symbol: "image://" + logo.url, symbolSize: [logo.width * scale, logo.height * scale], symbolKeepAspect: false };
+  }
+  function fitGraphCoordinates(nodes) {
+    var surface = document.getElementById("chainChart");
+    var width = surface.clientWidth - graphInset.left - graphInset.right;
+    var height = surface.clientHeight - graphInset.top - graphInset.bottom;
+    if (!(width > 0 && height > 0) || !nodes.length) return;
+    var xs = nodes.map(function(n) { return n.x; }), ys = nodes.map(function(n) { return n.y; });
+    var left = Math.min.apply(null, xs), top = Math.min.apply(null, ys);
+    var spanX = Math.max.apply(null, xs) - left, spanY = Math.max.apply(null, ys) - top;
+    // The graph's view maps both these extents to its plot box. Keep both axis scales identical
+    // so the canvas transform cannot stretch a node on resize or after filtering.
+    nodes.forEach(function(n) {
+      if (spanX) n.x = (n.x - left) * width / spanX;
+      if (spanY) n.y = (n.y - top) * height / spanY;
+    });
+  }
   function graphData(){
     var cols = D.segments.filter(function(s){ return D.companies.some(function(c){ return c.segment_id === s.id; }); });
     var colW = 150, nodes = [], links = [], stack = {};
@@ -122,11 +145,10 @@
     D.companies.forEach(function(c){
       var i = cols.findIndex(function(s){ return s.id === c.segment_id; });
       stack[c.segment_id] = (stack[c.segment_id] || 0) + 1;
-      nodes.push({ id: c.id, name: c.name_zh, x: i*colW, y: stack[c.segment_id]*80, company: c,
-        symbol: graphLogos[c.id] ? "image://" + graphLogos[c.id] : "circle", symbolKeepAspect: true, symbolSize: graphLogos[c.id] ? 34 : 24,
+      nodes.push(Object.assign({ id: c.id, name: c.name_zh, x: i*colW, y: stack[c.segment_id]*80, company: c,
         itemStyle: { color: BAND_COLOR[bandOf(c)], borderColor: "#fff", borderWidth: 2 },
         label: { show: true, position: "bottom", fontSize: 11.5, color: "#192d36", distance: 4,
-          backgroundColor: "#fff", borderColor: BAND_COLOR[bandOf(c)], borderWidth: 1, borderRadius: 3, padding: [2, 4] } });
+          backgroundColor: "#fff", borderColor: BAND_COLOR[bandOf(c)], borderWidth: 1, borderRadius: 3, padding: [2, 4] } }, graphSymbol(c.id, false)));
     });
     var extUsed = {};
     D.relations.forEach(function(r){
@@ -143,10 +165,9 @@
       D.external_nodes.forEach(function(n){
         var side = extUsed[n.id]; if (!side) return;
         var left = side === "L";
-        nodes.push({ id: n.id, name: n.name_zh, x: left ? -colW : cols.length*colW, y: (left ? ++L : ++R) * 34, external: true,
-          symbol: graphLogos[n.id] ? "image://" + graphLogos[n.id] : "circle", symbolKeepAspect: true, symbolSize: graphLogos[n.id] ? 23 : 12,
+        nodes.push(Object.assign({ id: n.id, name: n.name_zh, x: left ? -colW : cols.length*colW, y: (left ? ++L : ++R) * 34, external: true,
           itemStyle: { color: "#fff", borderColor: "#8a9aa3", borderWidth: 2 },
-          label: { show: true, position: left ? "left" : "right", fontSize: 10.5, color: "#536a72" } });
+          label: { show: true, position: left ? "left" : "right", fontSize: 10.5, color: "#536a72" } }, graphSymbol(n.id, true)));
       });
     }
     if (gBand !== "全部") {
@@ -156,6 +177,7 @@
       nodes = nodes.filter(function(n){ return n.header || keep[n.id]; });
       links = links.filter(function(l){ return keep[l.source] === 1 || keep[l.target] === 1; });
     }
+    fitGraphCoordinates(nodes);
     return { nodes: nodes, links: links };
   }
   function renderChart(){
@@ -168,7 +190,13 @@
     document.getElementById("graphFallback").hidden = !!window.echarts;
     document.getElementById("chainChart").hidden = !window.echarts;
     if (!window.echarts) return;
-    if (!chart) { chart = echarts.init(document.getElementById("chainChart")); window.addEventListener("resize", function(){ chart.resize(); }); }
+    if (!chart) {
+      chart = echarts.init(document.getElementById("chainChart"));
+      window.addEventListener("resize", function(){
+        chart.resize();
+        chart.setOption({ series: [{ data: graphData().nodes }] });
+      });
+    }
     chart.setOption({
       tooltip: { trigger: "item", confine: true, formatter: function(p){
         if (p.dataType === "edge") return "<b>" + S.esc(nameOf(p.data.source)) + (p.data.directional ? " → " : " 與 ") + S.esc(nameOf(p.data.target)) + "</b><br>" + S.esc(p.data.value) + "（" + S.esc(p.data.verified) + "）<br><span style='font-size:11px'>" + S.esc(p.data.detail) + "</span>";
@@ -178,7 +206,7 @@
         var ext = extById[p.data.id];
         return (ext && graphLogos[ext.id] ? S.companyMark(ext) + ' ' : '') + S.esc(p.data.name);
       }, extraCssText: "max-width:320px;white-space:normal;" },
-      series: [{ type: "graph", layout: "none", roam: true, left: 30, right: 30, top: 30, bottom: 40, draggable: true, data: g.nodes, links: g.links,
+      series: [{ type: "graph", layout: "none", roam: true, left: graphInset.left, right: graphInset.right, top: graphInset.top, bottom: graphInset.bottom, draggable: true, data: g.nodes, links: g.links,
         lineStyle: { color: "#9fb0b7", width: 1, opacity: .7, curveness: .15 }, edgeSymbol: ["none", "arrow"], edgeSymbolSize: 6,
         emphasis: { focus: "adjacency", lineStyle: { width: 2.2, color: "#e2ac56", opacity: 1 } } }]
     }, true);
@@ -194,7 +222,9 @@
       var img = new Image();
       var url = S.logoURL(c);
       img.onload = img.onerror = function(event) {
-        if (event.type === "load" && img.naturalWidth) graphLogos[c.id] = url;
+        if (event.type === "load" && img.naturalWidth > 0 && img.naturalHeight > 0) {
+          graphLogos[c.id] = { url: url, width: img.naturalWidth, height: img.naturalHeight };
+        }
         remaining--;
         if (!remaining && chart) chart.setOption({ series: [{ data: graphData().nodes }] });
       };

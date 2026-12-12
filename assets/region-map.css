@@ -20,6 +20,9 @@
 #atlas-detail { font-size: .94rem; line-height: 1.75; color: #e2edeb; }
 #atlas-selected p { margin: 0; }
 #atlas-link { margin-top: .4rem; color: #f6ce83; font-size: .91rem; font-weight: 700; }
+#atlas-companies { display: flex; flex-wrap: wrap; gap: .45rem .75rem; margin: .25rem 0; padding: 0; list-style: none; }
+#atlas-companies[hidden] { display: none; }
+#atlas-companies .company-link { color: #fff; font-size: .85rem; }
 .atlas-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .4rem; margin-top: 1rem; }
 .atlas-choices button { display: flex; flex-direction: column; align-items: start; gap: .05rem; border: 1px solid var(--line); border-radius: .35rem; text-align: start; background: var(--card); color: var(--ink); padding: .45rem .7rem; font: inherit; cursor: pointer; }
 .atlas-choices b { font-size: .95rem; }

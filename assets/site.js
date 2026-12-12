@@ -57,7 +57,7 @@
   function companyMark(company) {
     var letters = Array.from(company.name_zh || company.id).slice(0, 2).join("");
     var url = logoURL(company);
-    var image = url ? '<img src="' + esc(url) + '" alt="" decoding="async" width="48" height="48">' : '';
+    var image = url ? '<img src="' + esc(url) + '" alt="" decoding="async">' : '';
     return '<span class="company-mark" aria-hidden="true">' + image + '<span>' + esc(letters) + '</span></span>';
   }
 

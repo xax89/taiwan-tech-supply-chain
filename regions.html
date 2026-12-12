@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=20261213-map">
-  <link rel="stylesheet" href="assets/region-map.css">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-logos">
+  <link rel="stylesheet" href="assets/region-map.css?v=20261213-east">
   <style>
     .capacity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; margin:1rem 0; }
     .capacity-grid figure { margin:0; padding:.8rem 1rem; border:1px solid var(--line); border-radius:6px; background:var(--card); }
@@ -45,6 +45,7 @@
       <h3 id="atlas-name">台灣</h3>
       <p id="atlas-role">晶片設計與晶圓代工</p>
       <p id="atlas-detail">聯發科設計系統單晶片，台積電承接受託製造。</p>
+      <ul id="atlas-companies" aria-label="相關公司檔案" hidden></ul>
       <a id="atlas-link" href="#r-台灣">查看台灣的企業、政策與來源 →</a>
     </div>
   </div>
@@ -67,9 +68,9 @@
 </div>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=20261213-map"></script>
+<script src="assets/site.js?v=20261213-logos"></script>
 <script src="assets/region-map-geometry.js"></script>
-<script src="assets/region-map.js"></script>
+<script src="assets/region-map.js?v=20261213-east"></script>
 <script>
 (function(){
   var S = Site;
