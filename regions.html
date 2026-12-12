@@ -29,11 +29,11 @@
 <div class="hero"><div class="shell">
   <div class="kicker">國家與區域</div>
   <h1>各國在全球分工中的位置</h1>
-  <p>從晶圓廠的位置、公司的分工與政府投資，看七個國家及區域如何參與同一條供應鏈。</p>
+  <p>從地圖上的十個地點比較各國的產業角色，再到下方七組區域資料查晶圓廠位置、公司分工與政府投資。</p>
 </div></div>
 <section class="shell page-section" id="industry-atlas" aria-labelledby="atlas-title">
   <h2 id="atlas-title">全球硬體產業分工地圖</h2>
-  <p class="lead">點選地圖上的國家或下方的產業環節，可查看當地代表企業、製造據點與投資計畫。</p>
+  <p class="lead">點選國家可查看當地企業、製造據點與投資計畫。地圖也收錄在當地設廠的外商，下方各區的公司名單則依營運總部分組。</p>
   <div class="atlas-layout">
     <figure aria-label="全球產業分工地圖">
       <svg id="industry-map" viewBox="0 0 950 423" role="group" aria-labelledby="map-title map-desc">
@@ -103,7 +103,7 @@
         field("強項環節", r.strengths, "strengths") +
         field("代表公司", r.key_companies, "key_companies") +
         field("產業政策", r.policies, "policies") +
-        (cos.length ? '<dt>本站收錄公司</dt><dd><ul class="mini-list">'+cos.map(function(c){ return '<li>'+S.companyLink(c)+'</li>'; }).join("")+'</ul></dd>' : '') +
+        (cos.length ? '<dt>總部設於本區的收錄公司</dt><dd><ul class="mini-list">'+cos.map(function(c){ return '<li>'+S.companyLink(c)+'</li>'; }).join("")+'</ul></dd>' : '') +
         '<dt>相關事件</dt><dd>'+(evs.length ? '<ul class="event-links">'+evs.map(function(e){ return '<li><span class="d">'+S.esc(e.date_label)+'</span><a href="events.html#'+e.id+'">'+S.esc(e.title)+'</a></li>'; }).join("")+'</ul>' : '<span class="small">尚無</span>')+'</dd>' +
         (r.notes ? '<dt>補充</dt><dd>'+S.md(r.notes)+'</dd>' : '') +
         (missing.length ? '<dt>待補</dt><dd><div class="todo">' + missing.map(function(m){ return '<b>'+m[0]+'</b>'; }).join("、") + '　<span class="small">（填在 <code>data/regions.csv</code> 的 ' + missing.map(function(m){ return '<code>'+m[1]+'</code>'; }).join("、") + ' 欄）</span></div></dd>' : '') +

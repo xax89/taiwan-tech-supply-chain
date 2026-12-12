@@ -19,6 +19,24 @@
     #relationRows li { margin-block: .65rem; }
     #graph details { margin: 1rem 0; }
     #graph summary { cursor: pointer; }
+    .bilat-analysis { margin: 1.25rem 0; border-block: 1px solid var(--line); padding: 1rem 0; }
+    .bilat-analysis h3 { margin: 0; }
+    .bilat-analysis p { margin: .2rem 0 .65rem; }
+    .bilat-mix-row { width: 100%; min-height: 2.9rem; display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(4rem, 1.5fr) 7rem;
+      align-items: center; gap: 1rem; text-align: left; padding: .45rem .6rem; border: 1px solid transparent; border-radius: .35rem; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+    .bilat-mix-row:hover:not(:disabled), .bilat-mix-row[aria-pressed="true"] { background: #edf5f5; border-color: var(--link); }
+    .bilat-mix-row:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; }
+    .bilat-mix-row:disabled { color: var(--muted); cursor: default; }
+    .bilat-mix-label { min-width: 0; font-weight: 700; }
+    .bilat-mix-label small { display: block; font-size: .78rem; line-height: 1.45; color: var(--muted); font-weight: 400; overflow-wrap: anywhere; }
+    .bilat-mix-track { height: .55rem; background: #e1e8e6; border-radius: 1rem; overflow: hidden; }
+    .bilat-mix-track i { display: block; height: 100%; background: var(--link); }
+    .bilat-mix-value { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bilat-analysis .chip { margin-top: .45rem; }
+    @media (max-width: 600px) {
+      .bilat-mix-row { grid-template-columns: minmax(0,1fr) auto; gap: .3rem .5rem; padding: .45rem .25rem; }
+      .bilat-mix-track { grid-column: 1 / -1; grid-row: 2; }
+    }
   </style>
   <script src="assets/echarts/echarts.min.js" defer></script>
 </head>
@@ -51,6 +69,12 @@
       <label>關係類型<select id="bilatType"><option value="">全部類型</option></select></label>
       <label>證據狀態<select id="bilatEvidence"><option value="">全部狀態</option><option value="已查證">已查證且附來源</option><option value="一方稱">一方稱且附來源</option><option value="missing">待補來源</option></select></label>
     </div>
+    <section class="bilat-analysis" id="bilatAnalysis" aria-labelledby="bilatAnalysisTitle" hidden>
+      <h3 id="bilatAnalysisTitle">台美關係如何分工</h3>
+      <p id="bilatScope" class="small"></p>
+      <div id="bilatMix" role="group" aria-label="選擇分工，查看下方公司名單"></div>
+      <button class="chip" id="bilatAllGroups" type="button" aria-controls="bilatRows" hidden>查看全部分工</button>
+    </section>
     <div class="bilateral-paging">
       <p id="bilatCount" class="small" aria-live="polite"></p>
       <div id="bilatPages" hidden><button class="chip" id="bilatPrevious" type="button">上一頁</button> <button class="chip" id="bilatNext" type="button">下一頁</button></div>
@@ -243,14 +267,19 @@
     var previous = document.getElementById("bilatPrevious");
     var next = document.getElementById("bilatNext");
     var page = 0, pageSize = 6, records = [];
+    var activeGroup = "", allGroups = document.getElementById("bilatAllGroups");
+    var groupLabels = { "tw-us": "台灣供應美國", "us-tw": "美國供應台灣", cooperation: "技術合作、名錄與企業關聯",
+      product: "機型與平台用料", planned: "預約產能與服務協議", other: "其他或待釐清關係" };
 
     D.relations.forEach(function(r) {
       var from = byId[r.from] || extById[r.from], to = byId[r.to] || extById[r.to];
       if (!from || !to) return;
       var taiwanFirst = from.country === "台灣" && to.country === "美國";
       if (!taiwanFirst && !(from.country === "美國" && to.country === "台灣")) return;
+      var direction = hasSupplyDirection(r) ? (taiwanFirst ? "tw-us" : "us-tw") : "neutral";
+      var group = direction === "neutral" ? r.nature : direction;
       records.push({ row: r, taiwan: taiwanFirst ? from : to, usa: taiwanFirst ? to : from,
-        direction: hasSupplyDirection(r) ? (taiwanFirst ? "tw-us" : "us-tw") : "neutral",
+        direction: direction, group: Object.hasOwn(groupLabels, group) ? group : "other",
         evidence: hasSource(r.source) ? r.verified : "missing" });
     });
     var priority = { "已查證": 0, "一方稱": 1, missing: 2 };
@@ -268,6 +297,47 @@
     fillOptions(taiwanSelect, records.map(function(x){ return x.taiwan.id; }), nameOf);
     fillOptions(companySelect, records.map(function(x){ return x.usa.id; }), nameOf);
     fillOptions(typeSelect, records.map(function(x){ return x.row.type; }), function(type){ return type; });
+
+    var groupButtons = {};
+    Object.keys(groupLabels).forEach(function(group) {
+      if (group === "other" && !records.some(function(x){ return x.group === group; })) return;
+      var button = document.createElement("button");
+      button.type = "button"; button.className = "bilat-mix-row";
+      button.setAttribute("aria-controls", "bilatRows");
+      button.onclick = function(){ activeGroup = activeGroup === group ? "" : group; page = 0; render(); };
+      document.getElementById("bilatMix").appendChild(button);
+      groupButtons[group] = button;
+    });
+    allGroups.onclick = function(){
+      var previousGroup = activeGroup;
+      activeGroup = ""; page = 0; render();
+      if (groupButtons[previousGroup]) groupButtons[previousGroup].focus();
+    };
+    function updateAnalysis(filtered) {
+      var total = filtered.length;
+      var countryCount = function(key){ return new Set(filtered.map(function(x){ return x[key].id; })).size; };
+      document.getElementById("bilatScope").textContent = total ?
+        "以目前符合篩選的 "+total+" 筆站內台美關係紀錄為分母，涵蓋台灣 "+countryCount("taiwan")+" 家、美國 "+countryCount("usa")+" 家公司。點選分工可查看公司與來源。" :
+        "目前篩選的站內台美關係為 0 筆，沒有可計算的比重。";
+      Object.keys(groupButtons).forEach(function(group) {
+        var matches = filtered.filter(function(x){ return x.group === group; });
+        var types = new Map();
+        matches.forEach(function(x){ types.set(x.row.type, (types.get(x.row.type) || 0) + 1); });
+        var examples = Array.from(types.keys()).sort(function(a,b){
+          return types.get(b)-types.get(a) || a.localeCompare(b, "zh-Hant");
+        }).slice(0,2).join("、");
+        var share = total ? 100 * matches.length / total : 0;
+        var button = groupButtons[group];
+        button.disabled = !matches.length;
+        button.setAttribute("aria-pressed", String(activeGroup === group));
+        button.innerHTML = '<span class="bilat-mix-label">'+S.esc(groupLabels[group])+
+          (examples ? '<small>'+S.esc(examples)+'</small>' : '')+'</span>'+
+          '<span class="bilat-mix-track" aria-hidden="true"><i style="width:'+share+'%"></i></span>'+
+          '<span class="bilat-mix-value">'+matches.length+' 筆'+(total ? ' · '+Number(share.toFixed(1))+'%' : '')+'</span>';
+      });
+      allGroups.hidden = !activeGroup;
+      document.getElementById("bilatAnalysis").hidden = false;
+    }
 
     function companyCell(c) {
       var body = S.companyMark(c) + S.esc(c.name_zh);
@@ -293,15 +363,18 @@
           (!typeSelect.value || x.row.type === typeSelect.value) &&
           (!evidenceSelect.value || x.evidence === evidenceSelect.value);
       });
-      var start = page * pageSize, visible = filtered.slice(start, start + pageSize);
-      document.getElementById("bilatCount").textContent = filtered.length ? "顯示第 "+(start+1)+"–"+(start+visible.length)+" 筆，共 "+filtered.length+" 筆" : "共 0 筆";
-      document.getElementById("bilatPages").hidden = filtered.length <= pageSize;
+      updateAnalysis(filtered);
+      var listed = activeGroup ? filtered.filter(function(x){ return x.group === activeGroup; }) : filtered;
+      var start = page * pageSize, visible = listed.slice(start, start + pageSize);
+      var prefix = activeGroup ? groupLabels[activeGroup]+" · " : "";
+      document.getElementById("bilatCount").textContent = prefix + (listed.length ? "顯示第 "+(start+1)+"–"+(start+visible.length)+" 筆，共 "+listed.length+" 筆" : "共 0 筆");
+      document.getElementById("bilatPages").hidden = listed.length <= pageSize;
       previous.disabled = page === 0;
-      next.disabled = start + visible.length >= filtered.length;
+      next.disabled = start + visible.length >= listed.length;
       list.innerHTML = visible.map(rowHtml).join("") || '<li class="small">目前篩選下沒有符合的關係。</li>';
     }
     [taiwanSelect, companySelect, directionSelect, typeSelect, evidenceSelect].forEach(function(select) {
-      select.onchange = function(){ page = 0; render(); };
+      select.onchange = function(){ activeGroup = ""; page = 0; render(); };
     });
     previous.onclick = function(){ if (!previous.disabled) { page--; render(); } };
     next.onclick = function(){ if (!next.disabled) { page++; render(); } };

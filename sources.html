@@ -73,7 +73,7 @@
     </section>
     <section class="page-section" id="open-evidence">
       <h2>哪些公司關係還待查？</h2>
-      <p>下表保留曾收錄的配對、回查到的資料，以及恢復連線所需的證據。有公開資料具名的合作或交易，可在<a href="companies.html#relationList">公司關係清單</a>找到對應來源與查證標示。</p>
+      <p>下表逐項記錄哪些說法仍缺證據。同一對公司可能有多種關係，例如群創年報可核對鴻海當時的直接持股，但子公司身分與直接供貨仍待補證。已列入關係圖的紀錄可在<a href="companies.html#relationList">公司關係清單</a>查看來源與查證標示。</p>
       <details><summary id="gap-count">展開待查紀錄</summary>
         <div class="tablescroll"><table>
           <thead><tr><th scope="col">公司配對</th><th scope="col">查核結果</th><th scope="col">待補證據</th><th scope="col">查核線索</th></tr></thead>
@@ -115,7 +115,7 @@
   S.loadAll(["company_facts","relations","events","changelog","segments","regions","companies","external_nodes","themes","evidence_gaps"]).then(function(d){
     function cnt(arr){ var ok = 0, w = 0; arr.forEach(function(x){ if (x.verified === "已查證") ok++; else w++; }); return [ok, w]; }
     var f = cnt(d.company_facts), r = cnt(d.relations), e = cnt(d.events);
-    document.getElementById("vstats").innerHTML = [["公司事實", f], ["供需關係", r], ["政策與事件", e]].map(function(x){
+    document.getElementById("vstats").innerHTML = [["公司事實", f], ["公司關係", r], ["政策與事件", e]].map(function(x){
       return '<div class="stat"><b>'+x[1][0]+' / '+(x[1][0]+x[1][1])+'</b><span>'+x[0]+'已查證</span></div>';
     }).join("");
     function linked(value) { return /^https?:\/\/[^\s/]+/i.test((value || "").trim()); }
