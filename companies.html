@@ -19,6 +19,10 @@
     #relationRows li { margin-block: .65rem; }
     #graph details { margin: 1rem 0; }
     #graph summary { cursor: pointer; }
+    .relation-dates { display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: .25rem 0; }
+    .relation-dates div { max-width: 100%; overflow-wrap: anywhere; }
+    .relation-dates dt, .relation-dates dd { display: inline; margin: 0; }
+    .relation-dates dt { font-weight: 700; margin-inline-end: .45em; }
     .bilat-analysis { margin: 1.25rem 0; border-block: 1px solid var(--line); padding: 1rem 0; }
     .bilat-analysis h3 { margin: 0; }
     .bilat-analysis p { margin: .2rem 0 .65rem; }
@@ -52,12 +56,15 @@
 <div class="shell">
   <section class="page-section" id="graph">
     <h2>供需關係圖</h2>
-    <p class="lead">由左到右依價值鏈排列。點收錄公司可開啟詳細資料。箭頭由資料所列供應方指向客戶；合作、平台採用、企業關聯與證據仍不足的紀錄使用無箭頭虛線。每筆紀錄的查證狀態與出處可在下方清單查閱。</p>
+    <p class="lead">由左到右依價值鏈排列。點選公司節點或展開下方清單，可查交易或合作期間、證據首次公開日與原始來源。箭頭由供應方指向客戶，合作、平台採用、企業關聯與證據仍不足的紀錄以虛線表示。</p>
     <div class="filters" id="gBand"><span class="label">篩選</span></div>
     <div class="filters"><button class="chip" id="toggleExt" aria-pressed="false">顯示外部關係節點</button></div>
     <p id="graphFallback" class="small" hidden>互動圖暫未載入，可展開下方關係清單，或從公司列表查個別企業。</p>
     <div class="graph-wrap"><div class="graph-scroll" tabindex="0" role="region" aria-label="供需關係圖，可左右捲動"><div id="chainChart" role="img" aria-label="供需關係圖，文字資料見下方關係清單"></div></div><div class="legend" id="legend"></div></div>
-    <details id="relationList"><summary id="relationCount">查看關係清單</summary><ul id="relationRows"></ul></details>
+    <details id="relationList"><summary id="relationCount">查看關係清單</summary>
+      <p class="small">交易或合作發生期間依文件揭露的交易、合作或驗證時間填寫。若僅有名錄或手冊的版本日期，交易期間保留待查。證據首次公開日指這筆紀錄所引用文件的公開日期，依原始資料列到年、月或日。</p>
+      <ul id="relationRows"></ul>
+    </details>
   </section>
   <section class="page-section" id="us-tw" aria-labelledby="us-tw-title">
     <h2 id="us-tw-title">台美供應鏈關係</h2>
@@ -124,10 +131,25 @@
     });
   }
 
-  function hasSource(value){ return /^https?:\/\/[^\s/]+(?:[/?#]|$)/i.test(String(value || "").trim()); }
-  function sourceLabel(value){
+  function hasSource(value){
+    if (!/^https?:\/\//i.test(String(value || "").trim())) return false;
+    try { return Boolean(new URL(value).hostname); } catch { return false; }
+  }
+  function sourceLabel(value, label){
     if (!hasSource(value)) return S.esc(value || "待查公開來源");
-    return '<a href="'+S.esc(value.trim())+'" target="_blank" rel="noopener">查看來源</a>';
+    return '<a href="'+S.esc(value.trim())+'" target="_blank" rel="noopener">'+S.esc(label || "查看來源")+'</a>';
+  }
+  function relationDates(r){
+    var dateSource = (r.date_source || "").trim();
+    var dateLink = hasSource(dateSource) && dateSource !== (r.source || "").trim() ?
+      '（'+sourceLabel(dateSource, "日期來源")+'）' : "";
+    return '<dl class="relation-dates small"><div><dt>交易或合作發生期間</dt><dd>'+S.esc(r.event_period || "待查")+
+      (r.event_period && !r.first_public_date ? dateLink : "")+
+      '</dd></div><div><dt>證據首次公開日</dt><dd>'+S.esc(r.first_public_date || "待查")+
+      (r.first_public_date ? dateLink : "")+'</dd></div></dl>';
+  }
+  function profileLink(id, label){
+    return '<a href="#c-'+encodeURIComponent(id)+'" data-profile="'+S.esc(id)+'">'+label+'</a>';
   }
   function hasSupplyDirection(r){
     if (r.nature) return r.nature === "supply";
@@ -208,8 +230,8 @@
     var g = graphData();
     document.getElementById("relationCount").textContent = "查看關係清單（" + g.links.length + " 筆）";
     document.getElementById("relationRows").innerHTML = g.links.map(function(l){
-      return "<li><b>" + S.esc(nameOf(l.source)) + (l.directional ? " 供應給 " : " 與 ") + S.esc(nameOf(l.target)) +
-        "</b> · " + S.esc(l.value) + " " + S.verifiedTag(l.verified) + "<br>" + S.esc(l.detail) + " · " + sourceLabel(l.record.source) + "</li>";
+      return "<li><b>" + profileLink(l.source, S.esc(nameOf(l.source))) + (l.directional ? " 供應給 " : " 與 ") + profileLink(l.target, S.esc(nameOf(l.target))) +
+        "</b> · " + S.esc(l.value) + " " + S.verifiedTag(l.verified) + "<br>" + S.esc(l.detail) + relationDates(l.record) + sourceLabel(l.record.source) + "</li>";
     }).join("") || "<li>此篩選範圍尚無關係紀錄。</li>";
     document.getElementById("graphFallback").hidden = !!window.echarts;
     document.getElementById("chainChart").hidden = !window.echarts;
@@ -222,8 +244,8 @@
       });
     }
     chart.setOption({
-      tooltip: { trigger: "item", confine: true, formatter: function(p){
-        if (p.dataType === "edge") return "<b>" + S.esc(nameOf(p.data.source)) + (p.data.directional ? " → " : " 與 ") + S.esc(nameOf(p.data.target)) + "</b><br>" + S.esc(p.data.value) + "（" + S.esc(p.data.verified) + "）<br><span style='font-size:11px'>" + S.esc(p.data.detail) + "</span>";
+      tooltip: { trigger: "item", confine: true, enterable: true, formatter: function(p){
+        if (p.dataType === "edge") return "<b>" + S.esc(nameOf(p.data.source)) + (p.data.directional ? " → " : " 與 ") + S.esc(nameOf(p.data.target)) + "</b><br>" + S.esc(p.data.value) + "（" + S.esc(p.data.verified) + "）<br><span style='font-size:11px'>" + S.esc(p.data.detail) + "</span>" + relationDates(p.data.record);
         if (p.data.header) return "";
         var c = p.data.company;
         if (c) return S.companyMark(c) + ' <b>' + S.esc(c.name_zh) + '</b> · ' + S.esc(c.country) + ' · ' + S.esc(c.ticker) + '<br>' + S.esc(c.niche);
@@ -235,7 +257,7 @@
         emphasis: { focus: "adjacency", lineStyle: { width: 2.2, color: "#e2ac56", opacity: 1 } } }]
     }, true);
     chart.off("click");
-    chart.on("click", function(p){ if (p.dataType === "node" && p.data.company) openDrawer(p.data.company.id); });
+    chart.on("click", function(p){ if (p.dataType === "node" && !p.data.header) openDrawer(p.data.id); });
   }
 
   // Update just the nodes when their local images are ready. Missing images keep their sector symbol.
@@ -341,7 +363,7 @@
 
     function companyCell(c) {
       var body = S.companyMark(c) + S.esc(c.name_zh);
-      var name = byId[c.id] ? '<a href="#c-'+encodeURIComponent(c.id)+'" data-profile="'+S.esc(c.id)+'">'+body+'</a>' : '<span>'+body+'</span>';
+      var name = profileLink(c.id, body);
       var role = seg[c.segment_id] ? " · "+seg[c.segment_id].name : "";
       return '<div class="bilateral-company"><small>'+S.esc(c.country+role)+'</small>'+name+'</div>';
     }
@@ -353,7 +375,7 @@
       return '<li><div class="bilateral-pair">'+companyCell(record.taiwan)+
         '<span class="bilateral-arrow" role="img" aria-label="'+direction[1]+'" title="'+direction[1]+'">'+direction[0]+'</span>'+
         companyCell(record.usa)+'</div><div class="bilateral-detail"><b>'+S.esc(r.type)+'</b> '+S.verifiedTag(r.verified)+
-        '<p>'+S.esc(r.detail)+'</p><span class="small">'+sourceLabel(r.source)+'</span></div></li>';
+        '<p>'+S.esc(r.detail)+'</p>'+relationDates(r)+'<span class="small">'+sourceLabel(r.source)+'</span></div></li>';
     }
     function render() {
       var filtered = records.filter(function(x) {
@@ -378,13 +400,6 @@
     });
     previous.onclick = function(){ if (!previous.disabled) { page--; render(); } };
     next.onclick = function(){ if (!next.disabled) { page++; render(); } };
-    list.addEventListener("click", function(event) {
-      var link = event.target.closest("a[data-profile]");
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      link.focus();
-      openDrawer(link.getAttribute("data-profile"));
-    });
     render();
   }
 
@@ -408,29 +423,42 @@
 
   /* ---------- 詳細資料抽屜 ---------- */
   var drawer = document.getElementById("drawer"), returnHash = "", opener = null;
+  document.getElementById("content").addEventListener("click", function(event) {
+    var link = event.target.closest("a[data-profile]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    link.focus();
+    openDrawer(link.getAttribute("data-profile"));
+  });
   function ul(s){ var a = S.list(s); return a.length ? "<ul>" + a.map(function(x){ return "<li>"+S.esc(x)+"</li>"; }).join("") + "</ul>" : '<p class="small">待補</p>'; }
   function openDrawer(id){
-    var c = byId[id]; if (!c) return;
-    var s = seg[c.segment_id] || {};
+    var c = byId[id] || extById[id]; if (!c) return;
+    var s = seg[c.segment_id];
     var facts = D.company_facts.filter(function(f){ return f.company_id === id; });
+    var gaps = D.evidence_gaps.filter(function(g){ return g.company_a === id || g.company_b === id; });
     var out = D.relations.filter(function(r){ return r.from === id && hasSupplyDirection(r); });
     var inn = D.relations.filter(function(r){ return r.to === id && hasSupplyDirection(r); });
     var otherRelations = D.relations.filter(function(r){ return (r.from === id || r.to === id) && !hasSupplyDirection(r); });
     function rel(r, other){
       var company = byId[other] || extById[other];
       var mark = company && (byId[other] || S.logoURL(company)) ? S.companyMark(company) : '';
-      return '<div class="rel">'+mark+'<b>'+S.esc(nameOf(other))+'</b>　<span class="small">'+S.esc(r.type)+'</span> '+S.verifiedTag(r.verified)+'<br><span class="small">'+S.esc(r.detail)+'　'+sourceLabel(r.source)+'</span></div>';
+      return '<div class="rel">'+mark+'<b>'+profileLink(other, S.esc(nameOf(other)))+'</b>　<span class="small">'+S.esc(r.type)+'</span> '+S.verifiedTag(r.verified)+'<br><span class="small">'+S.esc(r.detail)+'</span>'+relationDates(r)+'<span class="small">'+sourceLabel(r.source)+'</span></div>';
     }
     document.getElementById("drawerBody").innerHTML =
-      '<div class="tags"><a class="tag band-'+s.band+'" href="value-chain.html#seg-'+s.id+'">'+S.esc(s.band)+' · '+S.esc(s.name)+'</a><span class="tag">'+S.esc(c.country)+'</span></div>' +
-      '<div class="company-heading">'+S.companyMark(c)+'<div><h2 id="drawerTitle">'+S.esc(c.name_zh)+'</h2><p class="small">'+S.esc(c.name_full !== c.name_zh ? c.name_full + " · " : "")+S.esc(c.name_en)+(c.ticker ? " · 股票代碼 "+S.esc(c.ticker) : "")+'</p></div></div>' +
-      '<p style="margin-top:.7rem">'+S.esc(c.overview)+'</p>' +
-      '<div class="company-profile-columns"><section><h4>核心產品</h4>'+ul(c.core_products)+'</section><section><h4>主要客戶</h4>'+ul(c.key_customers)+'</section><section><h4>主要供應商</h4>'+ul(c.key_suppliers)+'</section></div>' +
+      '<div class="tags">'+(s ? '<a class="tag band-'+s.band+'" href="value-chain.html#seg-'+s.id+'">'+S.esc(s.band)+' · '+S.esc(s.name)+'</a>' : '<span class="tag">'+S.esc(c.type || "外部關係節點")+'</span>')+'<span class="tag">'+S.esc(c.country)+'</span></div>' +
+      '<div class="company-heading">'+S.companyMark(c)+'<div><h2 id="drawerTitle">'+S.esc(c.name_zh)+'</h2><p class="small">'+S.esc(c.name_full && c.name_full !== c.name_zh ? c.name_full + " · " : "")+S.esc(c.name_en)+(c.ticker ? " · 股票代碼 "+S.esc(c.ticker) : "")+'</p></div></div>' +
+      (c.overview ? '<p style="margin-top:.7rem">'+S.esc(c.overview)+'</p>' : '') +
+      (byId[id] ? '<div class="company-profile-columns"><section><h4>核心產品</h4>'+ul(c.core_products)+'</section><section><h4>主要客戶</h4>'+ul(c.key_customers)+'</section><section><h4>主要供應商</h4>'+ul(c.key_suppliers)+'</section></div>' : '') +
       (out.length ? '<h4>供應給（'+out.length+'）</h4>'+out.map(function(r){ return rel(r, r.to); }).join("") : '') +
       (inn.length ? '<h4>供應來源（'+inn.length+'）</h4>'+inn.map(function(r){ return rel(r, r.from); }).join("") : '') +
       (otherRelations.length ? '<h4>合作、企業關聯或待查紀錄（'+otherRelations.length+'）</h4>'+otherRelations.map(function(r){ return rel(r, r.from === id ? r.to : r.from); }).join("") : '') +
       (facts.length ? '<h4>事實與來源</h4>'+facts.map(function(f){ return '<div class="fact">'+S.verifiedTag(f.verified)+' '+S.esc(f.fact)+'<span class="src">'+sourceLabel(f.source)+ '</span></div>'; }).join("") : '') +
-      '<p class="small" style="margin-top:1rem">資料建立日期 '+S.esc(c.data_date)+'</p>';
+      (gaps.length ? '<h4>待查問題（'+gaps.length+'）</h4><ul>'+gaps.map(function(g){
+        var other = g.company_a === id ? g.company_b : g.company_a;
+        var href = 'sources.html#gap-'+encodeURIComponent(g.company_a)+'-'+encodeURIComponent(g.company_b);
+        return '<li><a href="'+href+'">'+S.esc(nameOf(other))+' · '+S.esc(g.question)+'</a><br><span class="small">'+S.esc(g.missing)+'</span></li>';
+      }).join("")+'</ul>' : '') +
+      (c.data_date ? '<p class="small" style="margin-top:1rem">資料建立日期 '+S.esc(c.data_date)+'</p>' : '');
     if (!drawer.open) {
       returnHash = location.hash.startsWith("#c-") ? "" : location.hash;
       opener = document.activeElement;
@@ -452,7 +480,7 @@
     target.focus();
   });
 
-  S.loadAll(["companies","company_facts","relations","external_nodes","segments"]).then(function(d){
+  S.loadAll(["companies","company_facts","relations","evidence_gaps","external_nodes","segments"]).then(function(d){
     var order = {}; d.segments.forEach(function(s, i){ order[s.id] = i; });
     d.companies.sort(function(a, b){ return (order[a.segment_id] - order[b.segment_id]) || a.ticker.localeCompare(b.ticker); });
     D = d;

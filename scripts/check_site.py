@@ -97,17 +97,35 @@ for name, field, targets in [
     ("relations", "from", nodes), ("relations", "to", nodes), ("glossary", "segment_id", ids["segments"]),
 ]:
     references(data[name], field, targets, name)
-pairs = {(r["from"], r["to"]) for r in data["relations"]}
+pairs = {(r["from"], r["to"]): r["type"] for r in data["relations"]}
 if len(pairs) != len(data["relations"]):
     errors.append("Duplicate directed pair in relations")
 for relation in data["relations"]:
     if relation["nature"] not in {"supply", "cooperation", "planned", "product"}:
         errors.append(f"Missing relationship classification for {relation['from']} / {relation['to']}")
+    if not {"event_period", "first_public_date"}.issubset(relation):
+        errors.append("relations.csv: missing date columns")
+        break
+    disclosed = relation["first_public_date"]
+    date_source = relation.get("date_source", "")
+    if date_source and (not (relation["event_period"] or disclosed) or not urlsplit(date_source).netloc
+                        or urlsplit(date_source).scheme not in {"http", "https"}):
+        errors.append(f"Invalid date source for {relation['from']} / {relation['to']}")
+    if disclosed:
+        try:
+            if not re.fullmatch(r"[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?", disclosed):
+                raise ValueError
+            parts = disclosed.split("-")
+            year, month, day = (parts + ["01", "01"])[:3]
+            date(int(year), int(month), int(day))
+        except ValueError:
+            errors.append(f"Invalid evidence publication date for {relation['from']} / {relation['to']}: {disclosed!r}")
 for field in ("company_a", "company_b"):
     references(data["evidence_gaps"], field, nodes, "evidence_gaps")
 for gap in data["evidence_gaps"]:
-    if (gap["company_a"], gap["company_b"]) in pairs:
-        errors.append("Pending pair also appears in published relations")
+    published_type = pairs.get((gap["company_a"], gap["company_b"]), "")
+    if gap.get("distinct_from_type", "") != published_type or (published_type and gap["question"] == published_type):
+        errors.append(f"Review the distinction between pending and published claims for {gap['company_a']} / {gap['company_b']}")
     if not all(gap[field].strip() for field in ("review", "missing", "source", "checked")):
         errors.append(f"Incomplete evidence review: {gap['company_a']} / {gap['company_b']}")
 for event in data["events"]:
@@ -129,6 +147,8 @@ anchors = {name: set(page.ids) for name, page in pages.items()}
 for name, kind, prefix in [("value-chain.html","segments","seg-"), ("regions.html","regions","r-"),
                            ("events.html","events",""), ("companies.html","companies","c-")]:
     anchors[name].update(prefix + item for item in ids[kind])
+anchors["companies.html"].update("c-" + item for item in ids["external_nodes"])
+anchors["sources.html"].update("gap-" + gap["company_a"] + "-" + gap["company_b"] for gap in data["evidence_gaps"])
 for name, page in pages.items():
     if len(page.ids) != len(set(page.ids)):
         errors.append(f"{name}: duplicate static ID")
