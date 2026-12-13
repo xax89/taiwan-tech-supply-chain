@@ -73,7 +73,7 @@
     </section>
     <section class="page-section" id="open-evidence">
       <h2>哪些公司關係還待查？</h2>
-      <p>下表逐項記錄哪些說法仍缺證據。同一對公司可能有多種關係，例如群創年報可核對鴻海當時的直接持股，但子公司身分與直接供貨仍待補證。已列入關係圖的紀錄可在<a href="companies.html#relationList">公司關係清單</a>查看來源與查證標示。</p>
+      <p>下表列出每項待查說法與缺少的證據。同一對公司可能涉及不同零件或交易。例如廣達手冊列有台達電源供應器，另一款板載模組的出貨情形仍待查。已收錄的項目可到<a href="companies.html#relationList">公司關係清單</a>查閱。</p>
       <details><summary id="gap-count">展開待查紀錄</summary>
         <div class="tablescroll"><table>
           <thead><tr><th scope="col">公司配對</th><th scope="col">查核結果</th><th scope="col">待補證據</th><th scope="col">查核線索</th></tr></thead>
@@ -129,8 +129,17 @@
     document.getElementById("evidence-gap-rows").innerHTML = d.evidence_gaps.map(function(row) {
       var pair = companyNames[row.company_a] + "、" + companyNames[row.company_b];
       var source = linked(row.source) ? '<a href="' + S.esc(row.source) + '" target="_blank" rel="noopener">查看線索</a>' : "";
-      return '<tr><th scope="row">' + S.esc(pair) + '</th><td>' + S.esc(row.review) + '</td><td>' + S.esc(row.missing) + '</td><td>' + source + '</td></tr>';
+      return '<tr id="gap-' + S.esc(row.company_a) + '-' + S.esc(row.company_b) + '"><th scope="row">' + S.esc(pair) + '<br><small>' + S.esc(row.question) + '</small></th><td>' + S.esc(row.review) + '</td><td>' + S.esc(row.missing) + '</td><td>' + source + '</td></tr>';
     }).join("");
+    function showLinkedGap() {
+      if (!location.hash.startsWith("#gap-")) return;
+      var row = document.getElementById(location.hash.slice(1));
+      if (!row) return;
+      row.closest("details").open = true;
+      row.scrollIntoView();
+    }
+    showLinkedGap();
+    window.addEventListener("hashchange", showLinkedGap);
     function linkedFields(rows, fields) {
       return rows.reduce(function(count, row) {
         return count + fields.filter(function(field) { return /\[[^\]]+\]\(https?:\/\//.test(row[field]); }).length;
@@ -145,6 +154,8 @@
       ["區域核心欄位附來源", "regions.html", linkedFields(d.regions, ["strengths","key_companies","policies"]), 3 * d.regions.length],
       ["公司事實附來源網址", "companies.html", countRows(d.company_facts, function(f) { return linked(f.source); }), d.company_facts.length],
       ["公司關係附來源網址", "companies.html#relationList", countRows(d.relations, function(r) { return linked(r.source); }), d.relations.length],
+      ["公司關係已知交易或合作期間", "companies.html#relationList", complete(d.relations, ["event_period"]), d.relations.length],
+      ["公司關係已知證據首次公開日", "companies.html#relationList", complete(d.relations, ["first_public_date"]), d.relations.length],
       ["事件附影響說明", "events.html", complete(d.events, ["impact"]), d.events.length],
       ["事件附企業因應說明", "events.html", complete(d.events, ["response"]), d.events.length],
       ["趨勢附可追查的原始來源", "trends.html", countRows(d.themes, function(t) {
